@@ -39,8 +39,8 @@
                         <div style="font-size: 2.2rem; font-weight: 800; color: var(--primary);">25k+</div>
                         <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Moves Completed</div>
                     </div>
-                    <div style="padding: 20px; background: #ffedd5; border-radius: var(--radius-md);">
-                        <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary);">99.8%</div>
+                    <div style="padding: 20px; background: #fdf6e3; border-radius: var(--radius-md);">
+                        <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-text);">99.8%</div>
                         <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Damage-Free Moves</div>
                     </div>
                     <div style="padding: 20px; background: #ecfdf5; border-radius: var(--radius-md);">

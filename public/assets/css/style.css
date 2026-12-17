@@ -2,29 +2,31 @@
    Global Variables & Design Tokens
    ========================================================================== */
 :root {
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --primary-light: #e0f2fe;
-  --secondary: #f97316;
-  --secondary-dark: #ea580c;
-  --dark: #0f172a;
-  --dark-surface: #1e293b;
-  --light-bg: #f8fafc;
-  --border-color: #e2e8f0;
-  --text-main: #334155;
-  --text-muted: #64748b;
+  --primary: #e0000f;
+  --primary-dark: #a10000;
+  --primary-light: #fff5f5;
+  --secondary: #e0b840;
+  --secondary-light: #f0d870;
+  --secondary-dark: #c89820;
+  --secondary-text: #8a6a10;
+  --dark: #101010;
+  --dark-surface: #1c1c1c;
+  --light-bg: #f9f9f9;
+  --border-color: #e6e6e6;
+  --text-main: #333333;
+  --text-muted: #666666;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
 
-  --bc-bg: #f8fafc;
-  --bc-border: #e2e8f0;
-  --bc-title-color: #0f172a;
-  --bc-link-color: #64748b;
-  --bc-link-hover: #ff7a16;
-  --bc-active-color: #1e293b;
-  --bc-sep-color: #94a3b8;
-  --bc-desc-color: #64748b;
+  --bc-bg: #f9f9f9;
+  --bc-border: #e6e6e6;
+  --bc-title-color: #101010;
+  --bc-link-color: #666666;
+  --bc-link-hover: #e0000f;
+  --bc-active-color: #333333;
+  --bc-sep-color: #999999;
+  --bc-desc-color: #666666;
 }
 
 * {
@@ -77,22 +79,22 @@ a {
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+  box-shadow: 0 4px 14px rgba(224, 0, 15, 0.3);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+  box-shadow: 0 6px 20px rgba(224, 0, 15, 0.4);
   color: #ffffff;
 }
 .btn-secondary {
   background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+  color: #101010;
+  box-shadow: 0 4px 14px rgba(200, 152, 32, 0.35);
 }
 .btn-secondary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
-  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(200, 152, 32, 0.45);
+  color: #101010;
 }
 
 /* ==========================================================================
@@ -100,7 +102,7 @@ a {
    ========================================================================== */
 .site-topbar {
   background: var(--dark);
-  color: #94a3b8;
+  color: #aaaaaa;
   font-size: 0.85rem;
   padding: 8px 0;
   border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -147,7 +149,7 @@ a {
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  box-shadow: 0 4px 12px rgba(2,132,199,0.3);
+  box-shadow: 0 4px 12px rgba(224, 0, 15,0.3);
 }
 .nav-links {
   display: flex;
@@ -183,7 +185,7 @@ a {
    Page Banner
    ========================================================================== */
 .page-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%);
+  background: linear-gradient(135deg, #101010 0%, #2a0a0a 60%, #a10000 100%);
   color: #ffffff;
   padding: 55px 0 60px;
   text-align: center;
@@ -195,7 +197,7 @@ a {
   margin-bottom: 12px;
 }
 .page-banner p {
-  color: #cbd5e1;
+  color: #cccccc;
   font-size: 1.1rem;
   max-width: 650px;
   margin: 0 auto 16px;
@@ -208,9 +210,9 @@ a {
   padding: 6px 16px;
   border-radius: 50px;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #aaaaaa;
 }
-.breadcrumbs a { color: #38bdf8; }
+.breadcrumbs a { color: #ff8080; }
 
 /* ==========================================================================
    Section Layouts
@@ -292,7 +294,7 @@ a {
 }
 .form-control:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(224, 0, 15, 0.15);
 }
 
 /* ==========================================================================
@@ -300,7 +302,7 @@ a {
    ========================================================================== */
 .site-footer {
   background: var(--dark);
-  color: #94a3b8;
+  color: #aaaaaa;
   padding: 60px 0 25px;
   margin-top: auto;
 }
@@ -460,7 +462,7 @@ a {
   position: relative;
   overflow: hidden;
   height: 220px;
-  background: #f1f5f9;
+  background: #f4f4f4;
 }
 .gallery-thumb {
   width: 100%;
@@ -476,7 +478,7 @@ a {
    Tracking Module Timeline Styles
    ========================================================================== */
 .tracking-timeline {
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid #e6e6e6;
 }
 .timeline-item {
   padding-left: 15px;
@@ -489,7 +491,7 @@ a {
   height: 14px;
   border-radius: 50%;
   border: 3px solid #ffffff;
-  box-shadow: 0 0 0 2px #cbd5e1;
+  box-shadow: 0 0 0 2px #cccccc;
 }
 
 /* ==========================================================================
@@ -505,7 +507,7 @@ a {
 .blog-thumb-wrap {
   height: 210px;
   overflow: hidden;
-  background: #f1f5f9;
+  background: #f4f4f4;
 }
 .blog-thumb {
   width: 100%;
@@ -530,7 +532,7 @@ a {
 .rating-stars .star-radio:checked ~ .star-label,
 .rating-stars .star-label:hover,
 .rating-stars .star-label:hover ~ .star-label {
-  color: #f59e0b !important;
+  color: var(--secondary) !important;
 }
 .cursor-pointer {
   cursor: pointer;

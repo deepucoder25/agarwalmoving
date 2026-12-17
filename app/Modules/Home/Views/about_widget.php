@@ -1,7 +1,7 @@
 <section class="section" style="background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
     <div class="container">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; align-items: center;">
-            <div style="background: linear-gradient(135deg, #0284c7, #0f172a); border-radius: 20px; padding: 45px 35px; color: #fff;">
+            <div style="background: linear-gradient(135deg, #e0000f, #101010); border-radius: 20px; padding: 45px 35px; color: #fff;">
                 <span style="display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;">About Our Brand</span>
                 <h3 style="font-size: 2rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px;">Reliable & Careful Moving For 15+ Years</h3>
                 <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
@@ -9,11 +9,11 @@
                 </p>
                 <div style="display: flex; gap: 30px;">
                     <div>
-                        <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8;">25,000+</div>
+                        <div style="font-size: 1.8rem; font-weight: 800; color: #ff8080;">25,000+</div>
                         <div style="font-size: 0.82rem; color: #94a3b8;">Happy Customers</div>
                     </div>
                     <div>
-                        <div style="font-size: 1.8rem; font-weight: 800; color: #fb923c;">500+</div>
+                        <div style="font-size: 1.8rem; font-weight: 800; color: #f0d870;">500+</div>
                         <div style="font-size: 0.82rem; color: #94a3b8;">Cities Connected</div>
                     </div>
                 </div>

@@ -30,8 +30,8 @@
                             <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">100%</div>
                             <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Insured Transit</div>
                         </div>
-                        <div style="background: #ffedd5; padding: 16px; border-radius: var(--radius-md); text-align: center;">
-                            <div style="font-size: 1.6rem; font-weight: 800; color: var(--secondary);">0%</div>
+                        <div style="background: #fdf6e3; padding: 16px; border-radius: var(--radius-md); text-align: center;">
+                            <div style="font-size: 1.6rem; font-weight: 800; color: var(--secondary-text);">0%</div>
                             <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Damage Guarantee</div>
                         </div>
                         <div style="background: #ecfdf5; padding: 16px; border-radius: var(--radius-md); text-align: center;">

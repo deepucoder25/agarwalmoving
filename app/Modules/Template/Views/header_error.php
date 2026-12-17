@@ -7,7 +7,7 @@
         color-scheme: light;
         font-family: Arial, Helvetica, sans-serif;
         color: #172033;
-        background: #f5f7fb;
+        background: #f9f9f9;
     }
 
     * {
@@ -20,7 +20,7 @@
         display: grid;
         place-items: center;
         padding: 24px;
-        background: radial-gradient(circle at top, #e8efff, #f5f7fb 55%);
+        background: radial-gradient(circle at top, #fff5f5, #f9f9f9 55%);
     }
 
     .error-card {
@@ -35,7 +35,7 @@
 
     .error-code {
         margin: 0;
-        color: #2457d6;
+        color: #e0000f;
         font-size: clamp(5rem, 18vw, 8rem);
         font-weight: 800;
         line-height: 1;
@@ -60,7 +60,7 @@
         margin-top: 28px;
         padding: 13px 22px;
         color: #fff;
-        background: #2457d6;
+        background: #e0000f;
         border-radius: 8px;
         font-weight: 700;
         text-decoration: none;

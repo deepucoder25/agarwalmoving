@@ -34,7 +34,7 @@
                     style="background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 45px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); font-size: 0.95rem; line-height: 1.8; color: #334155;">
 
                     <div
-                        style="background: #eff6ff; border-left: 4px solid var(--primary); padding: 18px 22px; border-radius: 6px; margin-bottom: 35px;">
+                        style="background: #fff5f5; border-left: 4px solid var(--primary); padding: 18px 22px; border-radius: 6px; margin-bottom: 35px;">
                         <p style="margin: 0; color: #1e3a8a; font-size: 0.95rem;">
                             <strong>Privacy Commitment:</strong> At
                             <strong><?= esc($comp['company3'] ?? 'QuickRelocation') ?></strong>, we are committed to

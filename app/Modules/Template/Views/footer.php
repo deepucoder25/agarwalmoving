@@ -62,7 +62,7 @@
             <div>
                 <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Head Office</h4>
                 <p style="margin-bottom: 10px; font-size: 0.9rem; color: #cbd5e1;"><?= esc($address ?? '') ?></p>
-                <p style="margin-bottom: 10px;"><a <?= $phonehtml ?? '' ?> style="color: #38bdf8; font-weight: 700;"><?= esc($phone ?? '') ?></a></p>
+                <p style="margin-bottom: 10px;"><a <?= $phonehtml ?? '' ?> style="color: #ff4d4d; font-weight: 700;"><?= esc($phone ?? '') ?></a></p>
                 <p style="margin-bottom: 10px;"><a href="<?= esc($mailhtml ?? '') ?>" style="color: #cbd5e1;"><?= esc($mail ?? '') ?></a></p>
                 <?php if (!empty($whatsapphtml)): ?>
                 <p style="margin-top: 15px;">
