@@ -1,0 +1,4 @@
+# Upload folder me koi script na chale
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|pl|py|cgi|sh|s?html?)(\.|$)">
+    Require all denied
+</FilesMatch>
