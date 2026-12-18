@@ -4,8 +4,12 @@
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# /admin par Apache "/" jod kar /public wale URL par redirect na kare
+# /admin par Apache "/" jod kar /public wale URL par redirect na kare.
+# Sirf admin ke liye: baaki URL (jaise bina "/" wala /agarwalmoving) ko Apache "/" wale URL par bhej de,
+# warna woh 403 Access Denied deta hai.
 <IfModule mod_dir.c>
-    DirectorySlash Off
+    <If "%{REQUEST_URI} =~ m#/admin(/|$)#">
+        DirectorySlash Off
+    </If>
 </IfModule>
 Options -Indexes

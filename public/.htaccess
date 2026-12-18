@@ -17,8 +17,10 @@ Options -Indexes
 	# RewriteBase /
 
 	# Redirect Trailing Slashes...
+	# Uses the URL the browser asked for (THE_REQUEST), not the internal /public/... path,
+	# so /about/ goes to /about and not to /public/about
 	RewriteCond %{REQUEST_FILENAME} !-d
-	RewriteCond %{REQUEST_URI} (.+)/$
+	RewriteCond %{THE_REQUEST} \s([^?\s]+?)/+(\?\S*)?\s
 	RewriteRule ^ %1 [L,R=301]
 
 	# Rewrite "www.example.com -> example.com"

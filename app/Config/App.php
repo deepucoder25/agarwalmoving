@@ -25,7 +25,11 @@ class App extends BaseConfig
         // Exact CI3 dynamic base_url auto-detection:
         // Automatically handles localhost and live server seamlessly!
         if (!empty($_SERVER['HTTP_HOST'])) {
-            $scheme = (isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] === 'on' || $_SERVER['HTTPS'] === '1')) ? 'https://' : 'http://';
+            // HTTPS: direct, on port 443, or behind a proxy / Cloudflare that sends X-Forwarded-Proto
+            $isHttps = (isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] === 'on' || $_SERVER['HTTPS'] === '1'))
+                || (($_SERVER['SERVER_PORT'] ?? '') == 443)
+                || (strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+            $scheme = $isHttps ? 'https://' : 'http://';
             $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
             if (preg_match('#/public$#i', $scriptDir)) {
                 $scriptDir = preg_replace('#/public$#i', '', $scriptDir);
