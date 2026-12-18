@@ -438,15 +438,7 @@
                 </li>
             <?php endif; ?>
 
-            <?php if (is_visible($menu_labels, 'label_contacts')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="c" ui-sref="contact" href="#/contact" title="Contact Messages (Alt+C)">
-                        <i class="fa fa-envelope menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_contacts', 'Contacts') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
+            <?php // Contacts menu removed: contact page enquiries are saved in Bookings ?>
 
             <?php if (is_visible($menu_labels, 'label_reviews')): ?>
                 <li ui-sref-active="active">

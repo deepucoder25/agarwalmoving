@@ -102,38 +102,6 @@ function get_label($labels, $key, $default) {
             </div>
         </div>
 
-        <!-- 3. Contacts -->
-        <div class="stat-glass-card card-orange" ui-sref="contact">
-            <div class="card-top">
-                <div class="icon-3d icon-orange">
-                    <i class="fa fa-envelope"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">CONTACTS</div>
-                <div class="stat-num">{{contact !== undefined ? contact : 0}}</div>
-                <div class="stat-caption">Customer messages</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f97316" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#f97316" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,26 Q 35,32 70,18 T 110,24 T 140,10 L 140,40 L 0,40 Z" fill="url(#orangeGrad)"/>
-                    <path d="M 0,26 Q 35,32 70,18 T 110,24 T 140,10" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
         <!-- 4. Reviews -->
         <div class="stat-glass-card card-pink" ui-sref="reviews">
             <div class="card-top">
@@ -438,7 +406,7 @@ function get_label($labels, $key, $default) {
 /* 8 Modern Stat Cards Row (Desktop: Single Row of 8 Cards) */
 .stats-row {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 14px;
     position: relative;

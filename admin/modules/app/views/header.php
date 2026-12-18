@@ -961,9 +961,6 @@
                             <a href="#/booking" class="notif-quick-link" onclick="closeNotifBox()"><i
                                     class="fa fa-calendar"></i> Bookings</a>
                             <span class="notif-link-dot">•</span>
-                            <a href="#/contact" class="notif-quick-link" onclick="closeNotifBox()"><i
-                                    class="fa fa-envelope"></i> Contacts</a>
-                            <span class="notif-link-dot">•</span>
                             <a href="#/logs" class="notif-quick-link" onclick="closeNotifBox()"><i
                                     class="fa fa-list"></i> Logs</a>
                         </div>
@@ -1130,7 +1127,7 @@
             function renderNotificationsFallback() {
                 var fallback = [
                     { id: 'b_sample_1', title: 'New Booking from Rahul Sharma', desc: 'House Shifting: Mumbai → Delhi', time: '10 mins ago', link: '#/booking', icon: 'fa-calendar-check-o', bg_color: 'notif-icon-blue' },
-                    { id: 'c_sample_2', title: 'Inquiry from Priya Verma', desc: 'Office relocation quote requested', time: '2 hours ago', link: '#/contact', icon: 'fa-envelope-o', bg_color: 'notif-icon-purple' },
+                    { id: 'c_sample_2', title: 'Inquiry from Priya Verma', desc: 'Office relocation quote requested', time: '2 hours ago', link: '#/booking', icon: 'fa-envelope-o', bg_color: 'notif-icon-purple' },
                     { id: 'b_sample_3', title: 'New Booking from Amit Kumar', desc: 'Vehicle transport inquiry', time: '5 hours ago', link: '#/booking', icon: 'fa-calendar-check-o', bg_color: 'notif-icon-blue' }
                 ];
                 cachedNotifications = fallback;

@@ -32,6 +32,10 @@ class Contacts_mdl extends Model
         return true;
     }
 
+    /**
+     * Contact page form. Saved in the same `bookings` table as the quote forms, so every
+     * enquiry shows up in one place in the admin (Bookings). "[Contact page]" marks where it came from.
+     */
     public function contact(): bool
     {
         $msg = $this->post('message');
@@ -40,14 +44,13 @@ class Contacts_mdl extends Model
         }
 
         $row = [
-            'name'    => $this->post('name'),
-            'phone'   => $this->post('phone'),
-            'message' => $msg,
-            'email'   => $this->post('email'),
+            'name'  => $this->post('name'),
+            'email' => $this->post('email'),
+            'phone' => $this->post('phone'),
+            'msg'   => trim('[Contact page] ' . $msg),
         ];
 
-        // Insert contact data into the database
-        if (!$this->db->table('contacts')->insert($row)) {
+        if (!$this->db->table('bookings')->insert($row)) {
             return false;
         }
 
