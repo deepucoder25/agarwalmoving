@@ -31,7 +31,7 @@
 
         <div class="ag-tag-rows">
             <label class="ag-tag-field">
-                <small>PASSENGER NAME</small>
+                <small>YOUR NAME</small>
                 <input type="text" name="name" placeholder="Your full name" required autocomplete="name">
             </label>
             <label class="ag-tag-field">

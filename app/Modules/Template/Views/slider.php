@@ -31,7 +31,7 @@ $ribbon  = (new \Modules\Services\Models\ServiceModel())->getAll();
                 </button>
                 <a href="<?= esc($telLink) ?>" class="ag-phone-link">
                     <span class="ag-phone-ring"><i class="bi bi-telephone-fill"></i></span>
-                    <span><small>Talk to a human</small><?= esc($phone ?? '') ?></span>
+                    <span><small>Call us 24x7</small><?= esc($phone ?? '') ?></span>
                 </a>
             </div>
 

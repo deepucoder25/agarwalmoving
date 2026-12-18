@@ -104,7 +104,6 @@ body.modal-open { overflow: hidden; }
   .modal-dialog { max-width: 500px; margin: 1.75rem auto; }
   .modal-dialog-centered { min-height: calc(100% - 3.5rem); }
 }
-@media (prefers-reduced-motion: reduce) { .fade, .modal.fade .modal-dialog { transition: none; } }
 
 /* ==========================================================================
    Agarwal Moving: Theme ("paper, stamps & road")
@@ -1112,7 +1111,7 @@ main + .ag-ticket-zone { background: transparent; }
   *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
+    /* hover and click transitions stay on: they are small, and without them the site feels jumpy */
   }
   .ag-float-box { display: none; }
   .ag-scribble path { stroke-dashoffset: 0; }
@@ -2504,7 +2503,7 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* 5. faq */
 .ag-cv-faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
-.ag-cv-faq-side { position: sticky; top: 120px; }
+.ag-cv-faq-side { position: sticky; top: 160px; }
 .ag-cv-faq-side p { margin: 0 0 22px; color: var(--ag-muted); }
 .ag-cv-faq-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -2517,7 +2516,7 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* City page: long-text sections (pricing, monsoon) */
 .ag-cv-prose { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
-.ag-cv-prose-side { position: sticky; top: 120px; }
+.ag-cv-prose-side { position: sticky; top: 160px; }
 .ag-cv-prose-body p { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.8; color: var(--ag-ink); }
 .ag-cv-prose-body p:last-child { margin-bottom: 0; }
 .ag-cv-prose-body .ag-textlink { margin-top: 6px; }
@@ -2601,3 +2600,35 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
    to keep the weight of the previous icons */
 .bi-arrow-right::before, .bi-arrow-left::before, .bi-arrow-up::before,
 .bi-chevron-down::before, .bi-x-lg::before { -webkit-text-stroke: .05em currentColor; }
+
+/* ---------- Home: FAQ widget (Home/Views/faqs_widget.php) ---------- */
+.ag-faq-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
+.ag-faq-side { position: sticky; top: 160px; }
+.ag-faq-side h2 { margin: 0 0 18px; }
+.ag-faq-side p { max-width: 420px; margin: 0 0 28px; font-size: 1.05rem; line-height: 1.7; color: var(--ag-muted); }
+.ag-faq-side-btns { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
+@media (max-width: 991px) {
+  .ag-faq-grid { grid-template-columns: 1fr; gap: 36px; }
+  .ag-faq-side { position: static; }
+}
+
+/* ---------- Smoother interactions, site-wide ----------
+   Same look as before; hovers, presses, popups and FAQ answers just move a little slower and softer.
+   These small transitions stay on for everyone, including devices set to reduce motion. */
+:root { --ag-ease-soft: cubic-bezier(.22, .8, .24, 1); }
+a { transition: color .3s ease; }
+.ag-btn { transition: transform .35s var(--ag-ease-soft), box-shadow .35s var(--ag-ease-soft), color .4s ease; }
+.ag-btn::before { transition: transform .5s var(--ag-ease-soft); }
+.ag-btn:active { transition-duration: .18s; }
+.ag-btn i, .ag-textlink i { transition: transform .4s var(--ag-ease-soft); }
+.ag-card, .ag-tile, .ag-chip, .ag-loc-boxes a, .ag-cv-svc, .ag-chero-cards li,
+.ag-loc-pin, .ag-loc-go, .ag-cv-svc-ico, .ag-cv-svc-go, .ag-photo-tall img {
+  transition-duration: .4s;
+  transition-timing-function: var(--ag-ease-soft);
+}
+.ag-faq details { transition: box-shadow .35s ease; }
+.ag-faq summary { cursor: pointer; }
+.ag-faq summary::after { transition: transform .4s var(--ag-ease-soft), background-color .3s ease, color .3s ease; }
+.fade { transition: opacity .3s ease; }
+.modal.fade .modal-dialog { transition: transform .4s var(--ag-ease-soft); }
+

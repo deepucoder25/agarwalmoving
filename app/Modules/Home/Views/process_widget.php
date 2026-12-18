@@ -18,7 +18,7 @@ $steps = [
                 <?php foreach ($steps as $i => $s): ?>
                     <li class="ag-sign" data-reveal>
                         <div class="ag-sign-board">
-                            <span class="ag-sign-km">KM <?= $i * 25 ?></span>
+                            <span class="ag-sign-km">STEP <?= $i + 1 ?></span>
                             <i class="bi <?= $s['icon'] ?>"></i>
                             <h3><?= esc($s['title']) ?></h3>
                             <p><?= esc($s['desc']) ?></p>

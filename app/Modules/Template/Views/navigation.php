@@ -9,7 +9,8 @@ $isActive    = static fn(bool $cond): string => $cond ? 'is-active' : '';
 <!-- Top strip -->
 <div class="ag-strip">
     <div class="container ag-strip-inner">
-        <p class="ag-strip-note"><span class="ag-dot"></span> Open 24x7 &middot; Airoli, Navi Mumbai</p>
+        <?php // City pages show the city being served; every other page shows the office location ?>
+        <p class="ag-strip-note"><span class="ag-dot"></span> Open 24x7 &middot; <?= !empty($cityName) ? 'Serving ' . esc($cityName) . (!empty($stateName) && $stateName !== $cityName ? ', ' . esc($stateName) : '') : 'Airoli, Navi Mumbai' ?></p>
         <div class="ag-strip-links">
             <a href="<?= esc($telLink) ?>"><i class="bi bi-telephone-fill"></i> <?= esc($phone ?? '') ?></a>
             <a href="<?= esc($mailhtml ?? '') ?>" class="ag-hide-sm"><i class="bi bi-envelope"></i> <?= esc($mail ?? '') ?></a>

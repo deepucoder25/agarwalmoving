@@ -5,3 +5,4 @@
 <?= view('Modules\Home\Views\why_choose_widget') ?>
 <?= view('Modules\Home\Views\pricing_widget') ?>
 <?= view('Modules\Home\Views\reviews_widget', ['reviews' => $reviews ?? []]) ?>
+<?= view('Modules\Home\Views\faqs_widget', ['phone' => $phone ?? '']) ?>

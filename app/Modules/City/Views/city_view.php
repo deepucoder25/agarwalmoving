@@ -52,7 +52,7 @@ $faqs = array_merge($faqs, [
             <div class="ag-chero-actions">
                 <a href="<?= esc($telLink) ?>" class="ag-phone-link">
                     <span class="ag-phone-ring"><i class="bi bi-telephone-fill"></i></span>
-                    <span><small>Talk to a human</small><?= esc($phone ?? '') ?></span>
+                    <span><small>Call us 24x7</small><?= esc($phone ?? '') ?></span>
                 </a>
                 <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="bi bi-whatsapp"></i> <span>WhatsApp photos</span></a>
             </div>

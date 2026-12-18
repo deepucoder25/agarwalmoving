@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
             m.removeAttribute('aria-modal');
             if (bd && bd.parentNode) bd.parentNode.removeChild(bd);
             if (!openModal) body.classList.remove('modal-open');
-        }, quick || reduce ? 0 : 300);
+        }, quick ? 0 : 400);
         if (!quick && lastFocus && lastFocus.focus) lastFocus.focus();
     }
     on(doc, 'click', function (e) {
@@ -207,6 +207,46 @@ document.addEventListener("DOMContentLoaded", function () {
         if (e.target === openModal || (e.target.closest && e.target.closest('[data-bs-dismiss="modal"]'))) modalClose(openModal);
     });
     on(doc, 'keydown', function (e) { if (e.key === 'Escape' && openModal) modalClose(openModal); });
+
+    /* FAQ accordions (.ag-faq): the answer slides open and closed, and opening one question
+       closes the others in the same list. */
+    function faqSlide(d, open) {
+        var b = d.querySelector('details > div');
+        if (d._anim) { d._anim.cancel(); d._anim = null; }
+        clearTimeout(d._timer);
+        d._closing = false;
+        if (!b || !b.animate) { d.open = open; return; }
+        if (open) d.open = true;
+        var h = b.scrollHeight + 'px';
+        b.style.overflow = 'hidden';
+        var a = b.animate(open
+            ? [{ height: '0px', opacity: 0 }, { height: h, opacity: 1 }]
+            : [{ height: h, opacity: 1 }, { height: '0px', opacity: 0 }],
+            { duration: 380, easing: 'cubic-bezier(.22, .8, .24, 1)' });
+        d._anim = a;
+        d._closing = !open;
+        function done() {
+            if (d._anim !== a) return;              // a newer click took over
+            clearTimeout(d._timer);
+            d._anim = null; d._closing = false; b.style.overflow = '';
+            if (!open) d.open = false;
+        }
+        a.onfinish = done;
+        d._timer = setTimeout(done, 420);           // in case the animation never reports back (hidden tab)
+        a.oncancel = function () { b.style.overflow = ''; };
+    }
+    on(doc, 'click', function (e) {
+        var s = e.target.closest ? e.target.closest('.ag-faq > details > summary') : null;
+        if (!s) return;
+        e.preventDefault();
+        var d = s.parentNode, opening = !d.open || d._closing;
+        if (opening) {
+            Array.prototype.forEach.call(d.parentNode.children, function (x) {
+                if (x !== d && x.tagName === 'DETAILS' && x.open && !x._closing) faqSlide(x, false);
+            });
+        }
+        faqSlide(d, opening);
+    });
 
     /* Close buttons for alerts: data-hide="id" */
     on(doc, 'click', function (e) {
