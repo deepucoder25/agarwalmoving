@@ -90,6 +90,7 @@ $body = ob_get_clean();
 ]) ?>
 
 <?= view('Modules\Template\Views\article', [
+    'top'          => view('Modules\Template\Views\photo', ['name' => 'crew-loading-packed-furniture-into-truck', 'alt' => 'Crew member loading packed furniture into a container truck', 'caption' => 'Loading packed furniture into the truck outside a customer\'s building.']),
     'body'         => $body,
     'faqs'         => $faqs,
     'faqTitle'     => 'Questions about us',

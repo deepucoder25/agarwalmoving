@@ -149,6 +149,7 @@ $body = ob_get_clean();
 </section>
 
 <?= view('Modules\Template\Views\article', [
+    'top'          => view('Modules\Template\Views\photo', ['name' => 'crew-with-packed-furniture-and-paperwork', 'alt' => 'Crew member and customer with packed furniture and the move paperwork', 'caption' => 'Going through the paperwork with the customer before loading.']),
     'body'         => $body,
     'faqs'         => $faqs,
     'faqTitle'     => 'Questions about our services',

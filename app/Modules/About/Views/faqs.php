@@ -132,6 +132,7 @@ $body = ob_get_clean();
 ]) ?>
 
 <?= view('Modules\Template\Views\article', [
+    'top'          => view('Modules\Template\Views\photo', ['name' => 'packed-furniture-ready-for-pickup', 'alt' => 'Furniture packed in corrugated sheet and cartons, standing in an empty room', 'caption' => 'Furniture packed and waiting for pickup.']),
     'body'         => $body,
     'updated'      => 'December 2026',
     'phone'        => $phone ?? '',

@@ -126,6 +126,22 @@ $faqs = array_merge($faqs, [
     </div>
 </section>
 
+<?php /* ---------- Photos from our moves ---------- */ ?>
+<section class="ag-cv">
+    <div class="container">
+        <div class="ag-cv-head">
+            <span class="ag-eyebrow">Photos</span>
+            <h2 class="ag-cv-title">From our moves</h2>
+        </div>
+        <div class="ag-cv-photos">
+            <?= view('Modules\Template\Views\photo', ['name' => 'fridge-and-wrapped-furniture-in-truck', 'alt' => 'Refrigerator carton and wrapped furniture loaded side by side in a truck', 'caption' => 'Fridge and furniture loaded upright', 'class' => 'ag-photo-tall']) ?>
+            <?= view('Modules\Template\Views\photo', ['name' => 'packed-cartons-ready-at-home', 'alt' => 'Labelled cartons stacked in a home before loading', 'caption' => 'Cartons labelled and stacked', 'class' => 'ag-photo-tall']) ?>
+            <?= view('Modules\Template\Views\photo', ['name' => 'wrapped-goods-and-bubble-wrap-in-truck', 'alt' => 'Wrapped bundles and rolls of bubble wrap inside a truck', 'caption' => 'Wrapped goods in the truck', 'class' => 'ag-photo-tall']) ?>
+            <?= view('Modules\Template\Views\photo', ['name' => 'furniture-wrapped-in-stretch-film', 'alt' => 'A piece of furniture wrapped in corrugated sheet and stretch film', 'caption' => 'Furniture wrapped in stretch film', 'class' => 'ag-photo-tall']) ?>
+        </div>
+    </div>
+</section>
+
 <?php /* ---------- 3. Services ---------- */ ?>
 <section class="ag-cv">
     <div class="container">
@@ -213,7 +229,10 @@ $faqs = array_merge($faqs, [
             <a href="<?= site_url('blog/moving-house-in-the-mumbai-monsoon') ?>" class="ag-textlink">Read our monsoon moving guide <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <figure class="ag-cv-figure">
-            <img src="<?= base_url('assets/uploads/blog/moving-house-in-the-mumbai-monsoon.webp') ?>" alt="Moving truck and boxes wrapped in plastic in the rain" width="1200" height="630" loading="lazy" decoding="async">
+            <picture>
+                <source media="(max-width: 575px)" srcset="<?= base_url('assets/uploads/blog/monsoon-move-goods-wrapped-in-plastic-in-truck-sm.webp') ?>" width="600" height="315">
+                <img src="<?= base_url('assets/uploads/blog/monsoon-move-goods-wrapped-in-plastic-in-truck.webp') ?>" alt="Bundles wrapped in plastic and a roll of bubble wrap loaded in a closed truck" width="1200" height="630" loading="lazy" decoding="async">
+            </picture>
         </figure>
     </div>
 </section>

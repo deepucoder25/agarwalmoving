@@ -30,6 +30,19 @@ if (!function_exists('blog_image_url')) {
     }
 }
 
+if (!function_exists('blog_image_sm_url')) {
+    /** Mobile copy of a blog image ("name-sm.webp" next to it), or '' if there is none */
+    function blog_image_sm_url(?string $image): string
+    {
+        if (empty($image) || preg_match('#^https?://#i', $image)) {
+            return '';
+        }
+        $path = 'assets/uploads/blog/' . pathinfo(basename($image), PATHINFO_FILENAME) . '-sm.webp';
+
+        return is_file(FCPATH . $path) ? base_url($path) : '';
+    }
+}
+
 if (!function_exists('city_slug')) {
     /** City name se URL-safe slug: "Ara (Bhojpur)" => "ara-bhojpur" */
     function city_slug(string $name): string

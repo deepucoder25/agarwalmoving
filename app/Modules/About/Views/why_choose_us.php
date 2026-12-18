@@ -115,6 +115,7 @@ $body = ob_get_clean();
 <?= view('Modules\Home\Views\why_choose_widget') ?>
 
 <?= view('Modules\Template\Views\article', [
+    'top'          => view('Modules\Template\Views\photo', ['name' => 'bubble-wrap-rolls-and-cartons', 'alt' => 'Rolls of bubble wrap and flat cartons ready for packing', 'caption' => 'Packing material for a move: bubble wrap rolls and flat cartons.']),
     'body'         => $body,
     'faqs'         => $faqs,
     'faqTitle'     => 'Questions people ask before choosing',

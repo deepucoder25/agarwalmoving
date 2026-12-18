@@ -30,7 +30,9 @@ if ($body === strip_tags($body)) {
 $imgUrl  = !empty($post->image) ? blog_image_url($post->image) : '';
 
 $top = $imgUrl !== ''
-    ? '<figure class="ag-feature-img"><img src="' . esc($imgUrl) . '" alt="' . esc($post->title ?? '') . '" width="1200" height="630" fetchpriority="high"></figure>'
+    ? '<figure class="ag-feature-img"><picture>'
+      . (($sm = blog_image_sm_url($post->image)) ? '<source media="(max-width: 575px)" srcset="' . esc($sm) . '" width="600" height="315">' : '')
+      . '<img src="' . esc($imgUrl) . '" alt="' . esc($post->title ?? '') . '" width="1200" height="630" fetchpriority="high"></picture></figure>'
     : '';
 
 $sidenav = [];

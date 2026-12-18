@@ -753,6 +753,11 @@ h4 {
   animation: ag-bump .5s ease-in-out infinite alternate;
 }
 @keyframes ag-bump { to { translate: 0 -3px; } }
+/* Real photo inside the postcard (replaces the drawn sunset and truck) */
+.ag-postcard-photo { background: var(--ag-paper-2); }
+.ag-postcard-photo::before, .ag-postcard-photo::after { content: none; }
+.ag-postcard-photo picture { display: block; height: 100%; }
+.ag-postcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .ag-postcard .ag-hand { margin: 10px 4px 0; font-size: 1.1rem; color: var(--ag-ink); }
 .ag-passport {
   position: absolute;
@@ -2218,6 +2223,8 @@ select.ag-input { appearance: none; -webkit-appearance: none; padding-right: 40p
 .ag-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .ag-feature-img { margin-bottom: 26px; border: 2px solid var(--ag-ink); border-radius: 14px; overflow: hidden; }
 .ag-feature-img img { width: 100%; height: auto; display: block; }
+.ag-media-img picture { display: block; height: 100%; }
+.ag-feature-img picture { display: block; }
 
 /* Reviews */
 .ag-rcard { height: 100%; }
@@ -2660,4 +2667,28 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 @media (max-width: 575px) {
   .ag-cv-stats li { padding: 22px 8px; }
+}
+
+/* ---------- Photos (Template/Views/photo.php) ---------- */
+.ag-photo { margin: 0; }
+.ag-photo picture { display: block; overflow: hidden; border: 2px solid var(--ag-ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ag-ink); background: var(--ag-paper-2); }
+.ag-photo img { display: block; width: 100%; height: auto; }
+.ag-photo figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: var(--ag-muted); }
+.ag-article > .ag-photo { margin-bottom: 26px; }
+/* Top photo on article pages: a short, wide frame so it does not push the text down */
+.ag-article > .ag-photo picture { aspect-ratio: 2 / 1; }
+.ag-article > .ag-photo img { height: 100%; object-fit: cover; object-position: center; }
+.ag-photo-tall picture { aspect-ratio: 3 / 4; }
+.ag-photo-tall img { height: 100%; object-fit: cover; transition: transform .5s var(--ag-ease); }
+.ag-photo-tall:hover img { transform: scale(1.04); }
+.ag-photo-tall figcaption { font-weight: 600; color: var(--ag-ink); }
+.ag-cv-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.ag-cv-photos .ag-photo:nth-child(even) picture { box-shadow: 6px 6px 0 var(--ag-red); }
+@media (max-width: 991px) { .ag-cv-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) {
+  .ag-cv-photos { gap: 14px; }
+  .ag-photo picture { border-radius: 12px; box-shadow: 4px 4px 0 var(--ag-ink); }
+  .ag-cv-photos .ag-photo:nth-child(even) picture { box-shadow: 4px 4px 0 var(--ag-red); }
+  .ag-photo figcaption { font-size: .82rem; margin-top: 8px; }
+  .ag-article > .ag-photo picture { aspect-ratio: 16 / 10; }
 }

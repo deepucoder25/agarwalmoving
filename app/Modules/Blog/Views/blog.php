@@ -16,7 +16,10 @@
                         <article class="ag-card ag-media">
                             <?php if (!empty($b->image)): ?>
                                 <a href="<?= $link ?>" class="ag-media-img" tabindex="-1" aria-hidden="true">
-                                    <img src="<?= blog_image_url($b->image) ?>" alt="" width="1200" height="630" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+                                    <picture>
+                                        <?php if ($sm = blog_image_sm_url($b->image)): ?><source media="(max-width: 575px)" srcset="<?= $sm ?>" width="600" height="315"><?php endif; ?>
+                                        <img src="<?= blog_image_url($b->image) ?>" alt="<?= esc($b->title ?? '') ?>" width="1200" height="630" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+                                    </picture>
                                 </a>
                             <?php endif; ?>
                             <div class="ag-media-body">
