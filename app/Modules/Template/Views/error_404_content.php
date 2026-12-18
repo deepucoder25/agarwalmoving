@@ -9,11 +9,11 @@
                 The page you asked for is not here. It may have moved, or the link may be wrong.
             <?php endif; ?>
         </p>
-        <a href="<?= site_url('/') ?>" class="ag-btn ag-btn-red"><span>Go to the homepage</span> <i class="fa-solid fa-house"></i></a>
+        <a href="<?= site_url('/') ?>" class="ag-btn ag-btn-red"><span>Go to the homepage</span> <i class="bi bi-house-door-fill"></i></a>
         <ul class="ag-chips">
-            <li><a class="ag-chip" href="<?= site_url('services') ?>"><i class="fa-solid fa-truck"></i> Services</a></li>
-            <li><a class="ag-chip" href="<?= site_url('tracking') ?>"><i class="fa-solid fa-location-crosshairs"></i> Track shipment</a></li>
-            <li><a class="ag-chip" href="<?= site_url('contact') ?>"><i class="fa-solid fa-phone"></i> Contact us</a></li>
+            <li><a class="ag-chip" href="<?= site_url('services') ?>"><i class="bi bi-truck"></i> Services</a></li>
+            <li><a class="ag-chip" href="<?= site_url('tracking') ?>"><i class="bi bi-crosshair"></i> Track shipment</a></li>
+            <li><a class="ag-chip" href="<?= site_url('contact') ?>"><i class="bi bi-telephone-fill"></i> Contact us</a></li>
         </ul>
     </div>
 </section>

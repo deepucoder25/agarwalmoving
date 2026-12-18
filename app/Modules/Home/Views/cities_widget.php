@@ -20,7 +20,7 @@ $more = ['maharashtra' => 'Maharashtra', 'kerala' => 'Kerala', 'punjab' => 'Punj
 
         <div class="ag-board" data-reveal>
             <div class="ag-board-head">
-                <span><i class="fa-solid fa-truck-fast"></i> DEPARTURES</span>
+                <span><i class="bi bi-truck"></i> DEPARTURES</span>
                 <span class="ag-board-clock" data-ag-clock>--:--</span>
             </div>
             <div class="ag-board-row ag-board-labels" aria-hidden="true">
@@ -41,7 +41,7 @@ $more = ['maharashtra' => 'Maharashtra', 'kerala' => 'Kerala', 'punjab' => 'Punj
             <?php foreach ($more as $slug => $name): ?>
                 <a href="<?= state_url($slug) ?>"><?= esc($name) ?></a>
             <?php endforeach; ?>
-            <a href="<?= site_url('city') ?>" class="ag-board-all">All locations <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= site_url('city') ?>" class="ag-board-all">All locations <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </section>

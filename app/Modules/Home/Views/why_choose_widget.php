@@ -14,7 +14,7 @@ $advantages = [
             <span class="ag-eyebrow ag-eyebrow-gold" data-reveal><?= $eyebrow ?? '04 &mdash; Why us' ?></span>
             <h2 data-reveal>Six promises<br>we <em>keep</em>.</h2>
             <p class="ag-hand ag-why-note" data-reveal>the honest bits &darr;</p>
-            <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal" data-reveal><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+            <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal" data-reveal><span>Get free quote</span> <i class="bi bi-arrow-right"></i></button>
         </div>
         <ol class="ag-promises">
             <?php foreach ($advantages as $i => $w): ?>
@@ -24,7 +24,7 @@ $advantages = [
                         <h3><?= esc($w['title']) ?></h3>
                         <p><?= esc($w['desc']) ?></p>
                     </div>
-                    <i class="fa-solid fa-arrow-right ag-promise-arrow" aria-hidden="true"></i>
+                    <i class="bi bi-arrow-right ag-promise-arrow" aria-hidden="true"></i>
                 </li>
             <?php endforeach; ?>
         </ol>

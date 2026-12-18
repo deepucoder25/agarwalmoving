@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 const errorDiv = document.createElement("div");
                 errorDiv.className = "field-error-msg";
-                errorDiv.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${message}`;
+                errorDiv.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${message}`;
                 
                 // Find the wrapper (either .field-wrap, .form-group, or parent)
                 const wrapper = inputEl.closest(".field-wrap") || inputEl.closest(".form-group") || inputEl.parentElement;
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(data => {
 
                 if (data.trim() === "1") {
-                    data = "<div class='ag-alert ag-alert-ok'><i class='fa-solid fa-circle-check'></i><div>Thank you. We have your request and will call you shortly.</div></div>";
+                    data = "<div class='ag-alert ag-alert-ok'><i class='bi bi-check-circle-fill'></i><div>Thank you. We have your request and will call you shortly.</div></div>";
                     form.reset();
                 }
 
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .catch(err => {
                 if (resultBox) {
-                    resultBox.innerHTML = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Something went wrong. Please refresh the page and try again, or call us.</div></div>";
+                    resultBox.innerHTML = "<div class='ag-alert ag-alert-err'><i class='bi bi-exclamation-triangle-fill'></i><div>Something went wrong. Please refresh the page and try again, or call us.</div></div>";
                 }
             });
 
@@ -217,10 +217,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Review form: posts with photos, then adds the new card to the list */
     function esc(v) { var d = doc.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; }
-    function alertHtml(tone, icon, msg) { return '<div class="ag-alert ag-alert-' + tone + '"><i class="fa-solid ' + icon + '"></i><div>' + msg + '</div></div>'; }
+    function alertHtml(tone, icon, msg) { return '<div class="ag-alert ag-alert-' + tone + '"><i class="bi ' + icon + '"></i><div>' + msg + '</div></div>'; }
     function reviewCard(r) {
         var n = parseInt(r.stars, 10) || 5, stars = '', mail = '';
-        for (var i = 1; i <= 5; i++) stars += '<i class="fa-' + (i <= n ? 'solid' : 'regular') + ' fa-star"></i>';
+        for (var i = 1; i <= 5; i++) stars += '<i class="bi bi-star' + (i <= n ? '-fill' : '') + '"></i>';
         if (r.email) {
             var p = String(r.email).split('@'), u = p[0], dm = p[1] || '';
             mail = u.length > 3 ? u.substr(0, 2) + new Array(u.length - 2).join('*') + u.slice(-1) + '@' + dm : '***@' + dm;
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
         el.setAttribute('data-stars', n);
         el.innerHTML =
             '<div class="ag-rcard-top"><span class="ag-stars" role="img" aria-label="' + n + ' out of 5 stars">' + stars + '</span><span class="ag-rcard-new">Just now</span></div>' +
-            (r.city ? '<h3 class="ag-rcard-place"><i class="fa-solid fa-location-dot"></i>' + esc(r.city) + '</h3>' : '') +
+            (r.city ? '<h3 class="ag-rcard-place"><i class="bi bi-geo-alt-fill"></i>' + esc(r.city) + '</h3>' : '') +
             '<p class="ag-rcard-text">' + esc(r.r_desc) + '</p>' +
             '<div class="ag-rcard-who"><span class="ag-avatar" aria-hidden="true">' + esc((r.name || 'C').charAt(0).toUpperCase()) + '</span>' +
             '<div><b>' + esc(r.name || 'Customer') + '</b><small>' + esc(mail) + '</small></div></div>';
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
         on(form, 'submit', function (e) {
             e.preventDefault();
             var need = ['name', 'email', 'review'].filter(function (k) { var f = form.elements[k]; return !f || !f.value.trim(); });
-            if (need.length) { box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', 'Please fill in your name, email and review.'); return; }
+            if (need.length) { box.innerHTML = alertHtml('err', 'bi-exclamation-triangle-fill', 'Please fill in your name, email and review.'); return; }
             var fd = new FormData(form);
             fd.append('ajax', '1');
             btn.disabled = true;
@@ -251,9 +251,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 .then(function (res) { return res.json(); })
                 .then(function (d) {
                     btn.disabled = false;
-                    if (d.status !== 'success') { box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', esc(d.message || 'Your review could not be sent.')); return; }
+                    if (d.status !== 'success') { box.innerHTML = alertHtml('err', 'bi-exclamation-triangle-fill', esc(d.message || 'Your review could not be sent.')); return; }
                     var msg = esc(d.message || 'Thank you. Your review has been posted.');
-                    box.innerHTML = alertHtml('ok', 'fa-circle-check', msg);
+                    box.innerHTML = alertHtml('ok', 'bi-check-circle-fill', msg);
                     var page = doc.getElementById('pageSuccessAlert'), txt = doc.getElementById('pageSuccessText');
                     if (page && txt) { txt.innerHTML = msg; page.classList.remove('is-hidden'); }
                     var list = doc.getElementById('reviewsList'), empty = doc.getElementById('initialEmptyAlert');
@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 })
                 .catch(function () {
                     btn.disabled = false;
-                    box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', 'Your review could not be sent. Please try again.');
+                    box.innerHTML = alertHtml('err', 'bi-exclamation-triangle-fill', 'Your review could not be sent. Please try again.');
                 });
         });
     });

@@ -11,26 +11,26 @@
                 <h2 class="ag-h2">Customer reviews</h2>
                 <p class="ag-muted">Filter by rating, or add your own after your move.</p>
             </div>
-            <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#reviewModal"><span>Write a review</span> <i class="fa-solid fa-pen"></i></button>
+            <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#reviewModal"><span>Write a review</span> <i class="bi bi-pencil-fill"></i></button>
         </div>
 
         <ul class="ag-chips ag-review-filter">
             <li><a href="<?= site_url('reviews') ?>" class="ag-chip<?= empty($star_filter) ? ' is-active' : '' ?>">All reviews</a></li>
             <?php for ($s = 5; $s >= 1; $s--): ?>
-                <li><a href="<?= site_url('reviews') . '?star=' . $s ?>" class="ag-chip<?= ($star_filter === $s) ? ' is-active' : '' ?>"><?= $s ?> <i class="fa-solid fa-star" aria-hidden="true"></i><span class="visually-hidden"> stars</span></a></li>
+                <li><a href="<?= site_url('reviews') . '?star=' . $s ?>" class="ag-chip<?= ($star_filter === $s) ? ' is-active' : '' ?>"><?= $s ?> <i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden"> stars</span></a></li>
             <?php endfor; ?>
         </ul>
 
         <div id="pageSuccessAlert" class="ag-alert ag-alert-ok is-hidden" role="status">
-            <i class="fa-solid fa-circle-check"></i><span id="pageSuccessText"></span>
-            <button type="button" class="ag-alert-close" data-hide="pageSuccessAlert" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <i class="bi bi-check-circle-fill"></i><span id="pageSuccessText"></span>
+            <button type="button" class="ag-alert-close" data-hide="pageSuccessAlert" aria-label="Close"><i class="bi bi-x-lg"></i></button>
         </div>
 
-        <?php foreach (['success' => ['ok', 'fa-circle-check'], 'error' => ['err', 'fa-triangle-exclamation']] as $key => [$tone, $icon]): ?>
+        <?php foreach (['success' => ['ok', 'bi-check-circle-fill'], 'error' => ['err', 'bi-exclamation-triangle-fill']] as $key => [$tone, $icon]): ?>
             <?php if (session()->getFlashdata($key)): ?>
                 <div class="ag-alert ag-alert-<?= $tone ?>" role="status" id="flash-<?= $key ?>">
-                    <i class="fa-solid <?= $icon ?>"></i><span><?= esc(session()->getFlashdata($key)) ?></span>
-                    <button type="button" class="ag-alert-close" data-hide="flash-<?= $key ?>" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                    <i class="bi <?= $icon ?>"></i><span><?= esc(session()->getFlashdata($key)) ?></span>
+                    <button type="button" class="ag-alert-close" data-hide="flash-<?= $key ?>" aria-label="Close"><i class="bi bi-x-lg"></i></button>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
@@ -64,14 +64,14 @@
                             <span class="ag-stars" role="img" aria-label="<?= $starsCount ?> out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
                                 <meta itemprop="ratingValue" content="<?= $starsCount ?>">
                                 <?php for ($i = 1; $i <= 5; $i++): ?>
-                                    <i class="fa-<?= ($i <= $starsCount) ? 'solid' : 'regular' ?> fa-star"></i>
+                                    <i class="bi bi-star<?= ($i <= $starsCount) ? '-fill' : '' ?>"></i>
                                 <?php endfor; ?>
                             </span>
                             <small class="ag-muted"><?= esc($pDate) ?></small>
                         </div>
 
                         <?php if (!empty($r->r_title) || !empty($r->city)): ?>
-                            <h3 class="ag-rcard-place"><i class="fa-solid fa-location-dot"></i><?= esc($r->city ?: $r->r_title) ?></h3>
+                            <h3 class="ag-rcard-place"><i class="bi bi-geo-alt-fill"></i><?= esc($r->city ?: $r->r_title) ?></h3>
                         <?php endif; ?>
 
                         <p class="ag-rcard-text" itemprop="reviewBody"><?= nl2br(esc($r->r_desc ?? '')) ?></p>
@@ -95,7 +95,7 @@
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="ag-empty" id="initialEmptyAlert">
-                    <i class="fa-regular fa-star"></i>
+                    <i class="bi bi-star"></i>
                     <h2 class="ag-h3"><?= empty($star_filter) ? 'No reviews yet' : 'No reviews with this rating' ?></h2>
                     <p>If we have moved you, tell others how it went.</p>
                     <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#reviewModal"><span>Write a review</span></button>

@@ -7,10 +7,10 @@
                 <h2>Notes from people<br><em>we've moved.</em></h2>
             </div>
             <div class="ag-notes-ctrl">
-                <a href="<?= site_url('reviews') ?>" class="ag-textlink">Read all reviews <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="<?= site_url('reviews') ?>" class="ag-textlink">Read all reviews <i class="bi bi-arrow-right"></i></a>
                 <div class="ag-notes-nav">
-                    <button type="button" aria-label="Previous review" data-notes-prev><i class="fa-solid fa-arrow-left"></i></button>
-                    <button type="button" aria-label="Next review" data-notes-next><i class="fa-solid fa-arrow-right"></i></button>
+                    <button type="button" aria-label="Previous review" data-notes-prev><i class="bi bi-arrow-left"></i></button>
+                    <button type="button" aria-label="Next review" data-notes-next><i class="bi bi-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -23,7 +23,7 @@
                     <article class="ag-note ag-note-<?= $i % 3 ?>"<?= $loop ? ' aria-hidden="true"' : '' ?>>
                         <span class="ag-note-tape" aria-hidden="true"></span>
                         <div class="ag-note-stars" role="img" aria-label="<?= $stars ?> out of 5 stars">
-                            <?php for ($s = 1; $s <= 5; $s++): ?><i class="fa-<?= $s <= $stars ? 'solid' : 'regular' ?> fa-star"></i><?php endfor; ?>
+                            <?php for ($s = 1; $s <= 5; $s++): ?><i class="bi bi-star<?= $s <= $stars ? '-fill' : '' ?>"></i><?php endfor; ?>
                         </div>
                         <?php if (!empty($r->r_title)): ?><h3><?= esc($r->r_title) ?></h3><?php endif; ?>
                         <p>&ldquo;<?= esc(mb_strimwidth((string) ($r->r_desc ?? ''), 0, 180, '…')) ?>&rdquo;</p>

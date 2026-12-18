@@ -3,102 +3,6 @@
    (single file: base styles + site theme. Prefix for theme classes: ag-)
    ========================================================================== */
 
-/* ==========================================================================
-   Web fonts (were two blocking <link> files; same files, loaded from here)
-   Google Fonts: Bricolage Grotesque, DM Sans, JetBrains Mono (latin, latin-ext)
-   ========================================================================== */
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHEVA.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHEVA.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6h9Q.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6h9Q.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6h9Q.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tTNFOVgaY.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tTOlOV.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
-/* Icons: only the Font Awesome icons this site uses.
- * Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com
- * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
- * Copyright 2024 Fonticons, Inc.
- * New icon? Add its line, e.g. .fa-bell:before{content:"\f0f3"} (code from fontawesome.com). */
-.fa{font-family:var(--fa-style-family,"Font Awesome 6 Free");font-weight:var(--fa-style,900)}
-.fa,.fa-brands,.fa-regular,.fa-solid{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
-.fa-regular,.fa-solid{font-family:"Font Awesome 6 Free"}
-.fa-brands{font-family:"Font Awesome 6 Brands"}
-.fa-flag-checkered:before{content:"\f11e"}
-.fa-comments:before{content:"\f086"}
-.fa-clipboard-list:before{content:"\f46d"}
-.fa-circle-exclamation:before{content:"\f06a"}
-.fa-lock:before{content:"\f023"}
-.fa-user:before{content:"\f007"}
-.fa-key:before{content:"\f084"}
-.fa-star:before{content:"\f005"}
-.fa-circle-play:before{content:"\f144"}
-.fa-circle-check:before{content:"\f058"}
-.fa-box-open:before{content:"\f49e"}
-.fa-palette:before{content:"\f53f"}
-.fa-shield-halved:before{content:"\f3ed"}
-.fa-couch:before{content:"\f4b8"}
-.fa-newspaper:before{content:"\f1ea"}
-.fa-arrow-right:before{content:"\f061"}
-.fa-route:before{content:"\f4d7"}
-.fa-wine-glass:before{content:"\f4e3"}
-.fa-eye:before{content:"\f06e"}
-.fa-pen:before{content:"\f304"}
-.fa-house-chimney:before{content:"\e3af"}
-.fa-comment-dots:before{content:"\f4ad"}
-.fa-location-crosshairs:before{content:"\f601"}
-.fa-phone:before{content:"\f095"}
-.fa-arrow-left:before{content:"\f060"}
-.fa-envelope:before{content:"\f0e0"}
-.fa-circle-info:before{content:"\f05a"}
-.fa-camera:before{content:"\f030"}
-.fa-truck:before{content:"\f0d1"}
-.fa-clock:before{content:"\f017"}
-.fa-map-pin:before{content:"\f276"}
-.fa-images:before{content:"\f302"}
-.fa-house:before{content:"\f015"}
-.fa-angle-down:before{content:"\f107"}
-.fa-car:before{content:"\f1b9"}
-.fa-star-of-life:before{content:"\f621"}
-.fa-location-dot:before{content:"\f3c5"}
-.fa-boxes-stacked:before{content:"\f468"}
-.fa-magnifying-glass:before{content:"\f002"}
-.fa-suitcase-rolling:before{content:"\f5c1"}
-.fa-arrow-up:before{content:"\f062"}
-.fa-truck-fast:before{content:"\f48b"}
-.fa-xmark:before{content:"\f00d"}
-.fa-truck-moving:before{content:"\f4df"}
-.fa-warehouse:before{content:"\f494"}
-.fa-award:before{content:"\f559"}
-.fa-building:before{content:"\f1ad"}
-.fa-clock-rotate-left:before{content:"\f1da"}
-.fa-calendar:before{content:"\f133"}
-.fa-briefcase:before{content:"\f0b1"}
-.fa-triangle-exclamation:before{content:"\f071"}
-.fa-paper-plane:before{content:"\f1d8"}
-.fa-earth-asia:before{content:"\f57e"}
-.fa-file-invoice:before{content:"\f570"}
-.fa-video:before{content:"\f03d"}
-:host,:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}
-@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2) format("woff2")}
-.fa-brands{font-weight:400}
-.fa-linkedin-in:before{content:"\f0e1"}
-.fa-facebook-f:before{content:"\f39e"}
-.fa-x-twitter:before{content:"\e61b"}
-.fa-instagram:before{content:"\f16d"}
-.fa-whatsapp:before{content:"\f232"}
-.fa-youtube:before{content:"\f167"}
-:host,:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}
-@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2) format("woff2")}
-.fa-regular{font-weight:400}
-:host,:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}
-@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2) format("woff2")}
-.fa-solid{font-weight:900}
 
 /* ==========================================================================
    Global Variables & Design Tokens
@@ -355,7 +259,7 @@ h4 {
   clip-path: inset(0 0 0 0);
 }
 .ag-menu > ul > li > a.is-active { color: var(--ag-red); }
-.ag-menu > ul > li > a .fa-angle-down { font-size: .75rem; transition: transform .25s; }
+.ag-menu > ul > li > a .bi-chevron-down { font-size: .75rem; transition: transform .25s; }
 .ag-menu-top,
 .ag-menu-call {
   display: none;
@@ -381,7 +285,7 @@ h4 {
   visibility: visible;
   transform: none;
 }
-.ag-drop-wrap:hover > a .fa-angle-down { transform: rotate(180deg); }
+.ag-drop-wrap:hover > a .bi-chevron-down { transform: rotate(180deg); }
 .ag-drop-title { font-family: var(--ag-hand); font-size: 1rem; font-weight: 700; color: var(--ag-red); margin: 0 0 8px 6px; }
 .ag-drop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .ag-drop a { display: flex; align-items: center; gap: 12px; border-radius: 10px; font-weight: 600; color: var(--ag-ink); }
@@ -1286,7 +1190,7 @@ main + .ag-ticket-zone { background: transparent; }
     display: none;
   }
   .ag-drop-wrap.is-open .ag-drop { display: block; }
-  .ag-drop-wrap.is-open > a .fa-angle-down { transform: rotate(180deg); }
+  .ag-drop-wrap.is-open > a .bi-chevron-down { transform: rotate(180deg); }
   .ag-drop-title { display: none; }
   .ag-menu-call {
     display: flex;
@@ -2080,7 +1984,7 @@ a.ag-card:hover, .ag-card-hover:hover { transform: translate(-3px, -3px); box-sh
 /* Lists */
 .ag-checks { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
 .ag-checks li { position: relative; padding-left: 30px; line-height: 1.55; }
-.ag-checks li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ag-red); color: #fff; font-size: .62rem; display: flex; align-items: center; justify-content: center; }
+.ag-checks li::before { content: ''; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ag-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z'/%3E%3C/svg%3E") center / 10px no-repeat; }
 .ag-steps { list-style: none; padding: 0; margin: 0; counter-reset: agstep; display: grid; gap: 14px; }
 .ag-steps li { counter-increment: agstep; position: relative; padding: 4px 0 4px 52px; line-height: 1.6; }
 .ag-steps li::before { content: counter(agstep, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ag-ink); background: var(--ag-gold); font-family: var(--ag-mono); font-size: .8rem; display: flex; align-items: center; justify-content: center; }
@@ -2101,8 +2005,8 @@ a.ag-card:hover, .ag-card-hover:hover { transform: translate(-3px, -3px); box-sh
 .ag-tile-text { flex: 1; min-width: 0; }
 .ag-tile-text b { display: block; font-family: var(--ag-display); font-size: 1.02rem; line-height: 1.2; }
 .ag-tile-text small { color: var(--ag-muted); }
-.ag-tile > .fa-arrow-right { color: var(--ag-red); transition: transform .2s var(--ag-ease); }
-.ag-tile:hover > .fa-arrow-right { transform: translateX(4px); }
+.ag-tile > .bi-arrow-right { color: var(--ag-red); transition: transform .2s var(--ag-ease); }
+.ag-tile:hover > .bi-arrow-right { transform: translateX(4px); }
 
 /* Forms (inner pages) */
 .ag-form { display: grid; gap: 16px; }
@@ -2357,8 +2261,8 @@ figure.ag-card { margin: 0; }
 
 /* Reviews page extras */
 .ag-review-filter { margin-bottom: 26px; }
-.ag-chip .fa-star { color: var(--ag-gold-dk); }
-.ag-chip:hover .fa-star, .ag-chip.is-active .fa-star { color: var(--ag-gold); }
+.ag-chip .bi-star-fill { color: var(--ag-gold-dk); }
+.ag-chip:hover .bi-star-fill, .ag-chip.is-active .bi-star-fill { color: var(--ag-gold); }
 fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ag-file-label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
 .ag-input-file { padding: 10px 12px; font-size: .88rem; }
@@ -2407,7 +2311,7 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* Side note inside an article */
 .ag-note { margin: 22px 0; padding: 16px 18px 16px 52px; position: relative; background: #fff7e0; border: 2px solid var(--ag-ink); border-radius: 12px; font-size: .97rem; }
-.ag-note::before { content: '\f05a'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 18px; top: 16px; color: var(--ag-gold-dk); font-size: 1.1rem; }
+.ag-note::before { content: ''; position: absolute; left: 18px; top: 16px; width: 1.1rem; height: 1.1rem; background-color: var(--ag-gold-dk); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2'/%3E%3C/svg%3E") center/contain no-repeat; }
 .ag-note p:last-child { margin-bottom: 0; }
 
 /* Tables inside articles (scroll sideways on phones) */
@@ -2500,11 +2404,11 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ag-chero-tag { display: inline-flex; max-width: 100%; margin: 0 0 22px; border: 2px solid var(--ag-ink); border-radius: 999px; overflow: hidden; background: #fff; box-shadow: 3px 3px 0 var(--ag-ink); font-family: var(--ag-mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
 .ag-chero-tag ol { display: flex; flex-wrap: wrap; align-items: stretch; list-style: none; margin: 0; padding: 0; }
 .ag-chero-tag li { display: inline-flex; align-items: center; }
-.ag-chero-tag li + li::before { content: "\f105"; padding: 0 2px 0 4px; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .7rem; color: var(--ag-red); }
+.ag-chero-tag li + li::before { content: ''; flex-shrink: 0; width: .7rem; height: .7rem; margin: 0 2px 0 4px; background-color: var(--ag-red); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center/contain no-repeat; }
 .ag-chero-tag a, .ag-chero-crumb { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: var(--ag-ink); }
 .ag-chero-tag li:first-child a { padding-left: 14px; background: var(--ag-ink); color: #fff; }
 .ag-chero-tag li:first-child a i { color: var(--ag-gold); }
-.ag-chero-tag li:first-child + li::before { padding-left: 10px; }
+.ag-chero-tag li:first-child + li::before { margin-left: 10px; }
 .ag-chero-tag a:hover { color: var(--ag-red-text); }
 .ag-chero-tag li:first-child a:hover { background: var(--ag-red-text); color: #fff; }
 .ag-chero-tag li[aria-current] { gap: 6px; padding: 7px 14px 7px 8px; font-weight: 700; color: var(--ag-red-text); }
@@ -2692,3 +2596,8 @@ fieldset.ag-rating-row { border: 0; margin: 0; padding: 0; min-width: 0; }
   .ag-photo figcaption { font-size: .82rem; margin-top: 8px; }
   .ag-article > .ag-photo picture { aspect-ratio: 16 / 10; }
 }
+
+/* Bootstrap Icons (loaded from the CDN in header.php): arrows, chevron and close drawn a little heavier,
+   to keep the weight of the previous icons */
+.bi-arrow-right::before, .bi-arrow-left::before, .bi-arrow-up::before,
+.bi-chevron-down::before, .bi-x-lg::before { -webkit-text-stroke: .05em currentColor; }

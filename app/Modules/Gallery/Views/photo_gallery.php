@@ -25,7 +25,7 @@
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="ag-empty">
-                    <i class="fa-regular fa-images"></i>
+                    <i class="bi bi-images"></i>
                     <h2 class="ag-h3">No photos yet</h2>
                     <p>Photos will be added soon.</p>
                 </div>

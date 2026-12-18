@@ -24,7 +24,7 @@ $recent  = $recent_posts ?? [];
         <h2 class="ag-h3">Planning a move?</h2>
         <p>Call us with your dates and a rough list of items. We will set up a free survey and send a written price.</p>
         <?php if (!empty($phone)): ?>
-            <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-gold"><i class="fa-solid fa-phone"></i> <span><?= esc($phone) ?></span></a>
+            <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-gold"><i class="bi bi-telephone-fill"></i> <span><?= esc($phone) ?></span></a>
         <?php endif; ?>
         <a href="<?= site_url('contact') ?>" class="ag-btn ag-btn-ghost"><span>Send an enquiry</span></a>
     </div>

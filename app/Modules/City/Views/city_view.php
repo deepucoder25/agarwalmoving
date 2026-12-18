@@ -30,10 +30,10 @@ $faqs = array_merge($faqs, [
         <div class="ag-chero-copy">
             <nav class="ag-chero-tag" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="<?= site_url('/') ?>"><i class="bi bi-house-door-fill"></i> Home</a></li>
                     <li><a href="<?= site_url('city') ?>">Locations</a></li>
                     <li><span class="ag-chero-crumb"><?= $state ?></span></li>
-                    <li aria-current="page"><i class="fa-solid fa-location-dot"></i> <?= $city ?></li>
+                    <li aria-current="page"><i class="bi bi-geo-alt-fill"></i> <?= $city ?></li>
                 </ol>
             </nav>
             <h1>Packers and movers in
@@ -44,17 +44,17 @@ $faqs = array_merge($faqs, [
             <p class="ag-chero-lead">Moving <?= $inMumbai ? 'within or out of' : 'to or from' ?> <?= $city ?>? We handle the packing, the truck and the paperwork, with a written price before anything is packed.</p>
 
             <ul class="ag-chero-cards">
-                <li><span><i class="fa-solid fa-clipboard-list"></i></span><b>Free survey</b><small>At home or video</small></li>
-                <li><span><i class="fa-solid fa-file-invoice"></i></span><b>Written quote</b><small>Every cost listed</small></li>
-                <li><span><i class="fa-solid fa-shield-halved"></i></span><b>Insured transit</b><small>Optional cover</small></li>
+                <li><span><i class="bi bi-card-checklist"></i></span><b>Free survey</b><small>At home or video</small></li>
+                <li><span><i class="bi bi-file-earmark-text-fill"></i></span><b>Written quote</b><small>Every cost listed</small></li>
+                <li><span><i class="bi bi-shield-shaded"></i></span><b>Insured transit</b><small>Optional cover</small></li>
             </ul>
 
             <div class="ag-chero-actions">
                 <a href="<?= esc($telLink) ?>" class="ag-phone-link">
-                    <span class="ag-phone-ring"><i class="fa-solid fa-phone"></i></span>
+                    <span class="ag-phone-ring"><i class="bi bi-telephone-fill"></i></span>
                     <span><small>Talk to a human</small><?= esc($phone ?? '') ?></span>
                 </a>
-                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp photos</span></a>
+                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="bi bi-whatsapp"></i> <span>WhatsApp photos</span></a>
             </div>
         </div>
         <div class="ag-chero-form">
@@ -84,7 +84,7 @@ $faqs = array_merge($faqs, [
             <p>The way a move is done is the same wherever it starts or ends: we look at the goods first, give the price in writing, pack everything properly, and deliver to your door. Call us with the addresses and the date, and we will tell you plainly how the pickup will be arranged and what the price includes.</p>
         </div>
         <div class="ag-cv-card">
-            <h3 class="ag-h3"><i class="fa-solid fa-file-invoice"></i> What the written quote covers</h3>
+            <h3 class="ag-h3"><i class="bi bi-file-earmark-text-fill"></i> What the written quote covers</h3>
             <ul class="ag-checks">
                 <li>Packing material: cartons, bubble wrap, stretch film</li>
                 <li>Packing at <?= $city ?> and unpacking at the new place</li>
@@ -92,7 +92,7 @@ $faqs = array_merge($faqs, [
                 <li>Furniture taken apart and put back together</li>
                 <li>A numbered inventory list you sign at loading</li>
             </ul>
-            <p class="ag-cv-note"><i class="fa-solid fa-circle-info"></i> Transit insurance is optional and quoted separately.</p>
+            <p class="ag-cv-note"><i class="bi bi-info-circle-fill"></i> Transit insurance is optional and quoted separately.</p>
         </div>
     </div>
 </section>
@@ -150,14 +150,14 @@ $faqs = array_merge($faqs, [
                 <span class="ag-eyebrow">What we do</span>
                 <h2 class="ag-cv-title">Services in <em><?= $city ?></em></h2>
             </div>
-            <a href="<?= site_url('services') ?>" class="ag-textlink">All services <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= site_url('services') ?>" class="ag-textlink">All services <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="ag-cv-services">
             <?php foreach ($services as $svc): ?>
                 <a href="<?= site_url('services/' . $svc['slug']) ?>" class="ag-cv-svc">
-                    <span class="ag-cv-svc-ico"><i class="fa-solid <?= esc($svc['icon']) ?>"></i></span>
+                    <span class="ag-cv-svc-ico"><i class="bi <?= esc($svc['icon']) ?>"></i></span>
                     <span class="ag-cv-svc-txt"><b><?= esc($svc['title']) ?></b><small><?= esc($svc['blurb']) ?></small></span>
-                    <i class="fa-solid fa-arrow-right ag-cv-svc-go" aria-hidden="true"></i>
+                    <i class="bi bi-arrow-right ag-cv-svc-go" aria-hidden="true"></i>
                 </a>
             <?php endforeach; ?>
         </div>
@@ -171,7 +171,7 @@ $faqs = array_merge($faqs, [
             <span class="ag-eyebrow">Pricing</span>
             <h2 class="ag-cv-title" id="price">What decides the price of a move from <em><?= $city ?></em></h2>
             <div class="ag-cv-tip">
-                <i class="fa-solid fa-circle-info"></i>
+                <i class="bi bi-info-circle-fill"></i>
                 <p>Send photos of each room on WhatsApp before the survey. It gives a closer first estimate.</p>
             </div>
         </div>
@@ -200,7 +200,7 @@ $faqs = array_merge($faqs, [
             <h2 class="ag-cv-title">Local and long-distance moves</h2>
             <p>A move within <?= $city ?> is usually packed and delivered in a day, depending on the amount of goods and the buildings at both ends.</p>
             <p>A move to another city or state takes longer because the goods spend time on the road. The packing is stronger, the load is tied down for the journey, and the paperwork travels with the truck: a consignment note and the inventory list.</p>
-            <a href="<?= site_url('services/domestic-shifting') ?>" class="ag-textlink">About domestic shifting <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= site_url('services/domestic-shifting') ?>" class="ag-textlink">About domestic shifting <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="ag-cv-card ag-cv-list" id="before">
             <span class="ag-eyebrow">Checklist</span>
@@ -226,7 +226,7 @@ $faqs = array_merge($faqs, [
             <p>Rain is hardest on cardboard. A carton left in the rain for a few minutes goes soft at the corners and can give way once other cartons are stacked on it. In the wet months, mattresses and sofas should go into plastic covers, and cartons with clothes, books or electronics need an extra layer of stretch film. Ask for a closed truck. A tarpaulin on an open truck can work loose on the way.</p>
             <p>Wooden furniture needs the opposite care. If it is already damp, wrapping it tightly in plastic traps the moisture and mould can start. It should be wiped dry before it is wrapped, and unwrapped soon after it reaches the new home.</p>
             <p>Keep a back-up date. If the India Meteorological Department puts your area on an orange or red alert for moving day, it is usually better to move the date. With 48 hours' notice, the date can be changed at no charge.</p>
-            <a href="<?= site_url('blog/moving-house-in-the-mumbai-monsoon') ?>" class="ag-textlink">Read our monsoon moving guide <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= site_url('blog/moving-house-in-the-mumbai-monsoon') ?>" class="ag-textlink">Read our monsoon moving guide <i class="bi bi-arrow-right"></i></a>
         </div>
         <figure class="ag-cv-figure">
             <picture>
@@ -248,8 +248,8 @@ $faqs = array_merge($faqs, [
             <h2 class="ag-cv-title" id="faq-title">Questions about moving in <em><?= $city ?></em></h2>
             <p>Not answered here? Call us or send a message on WhatsApp.</p>
             <div class="ag-cv-faq-btns">
-                <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-red"><i class="fa-solid fa-phone"></i> <span><?= esc($phone ?? '') ?></span></a>
-                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
+                <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-red"><i class="bi bi-telephone-fill"></i> <span><?= esc($phone ?? '') ?></span></a>
+                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="bi bi-whatsapp"></i> <span>WhatsApp</span></a>
             </div>
         </div>
         <div class="ag-faq">
@@ -272,14 +272,14 @@ $faqs = array_merge($faqs, [
                     <span class="ag-eyebrow">Nearby</span>
                     <h2 class="ag-cv-title">Other <?= $placeWord ?> in <em><?= $state ?></em></h2>
                 </div>
-                <a href="<?= state_url($stateSlug) ?>" class="ag-textlink">All <?= $placeWord ?> in <?= $state ?> <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="<?= state_url($stateSlug) ?>" class="ag-textlink">All <?= $placeWord ?> in <?= $state ?> <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="ag-loc<?= $inMumbai ? '' : ' ag-loc-alt' ?>">
                 <ul class="ag-loc-boxes">
                     <?php foreach ($nearbyCities as $nc):
                         $nName = is_array($nc) ? ($nc['nm'] ?? 'City') : (string) $nc;
                     ?>
-                        <li><a href="<?= city_url($stateSlug, $nName) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($nName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
+                        <li><a href="<?= city_url($stateSlug, $nName) ?>"><span class="ag-loc-pin"><i class="bi bi-geo-alt-fill"></i></span><span class="ag-loc-txt"><?= esc($nName) ?></span><i class="bi bi-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>

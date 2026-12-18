@@ -130,7 +130,7 @@ $body = ob_get_clean();
         <div class="ag-grid ag-grid-3 ag-article-lead-grid">
             <?php foreach ($services as $srv): ?>
                 <article class="ag-card">
-                    <span class="ag-card-ico"><i class="fa-solid <?= esc($srv['icon']) ?>"></i></span>
+                    <span class="ag-card-ico"><i class="bi <?= esc($srv['icon']) ?>"></i></span>
                     <h2 class="ag-h3"><a href="<?= site_url('services/' . $srv['slug']) ?>"><?= esc($srv['title']) ?></a></h2>
                     <p><?= esc($srv['desc']) ?></p>
                     <ul class="ag-checks">
@@ -140,7 +140,7 @@ $body = ob_get_clean();
                     </ul>
                     <div class="ag-card-foot">
                         <a href="<?= site_url('services/' . $srv['slug']) ?>" class="ag-btn ag-btn-ghost ag-btn-sm"><span>Read more</span></a>
-                        <button type="button" class="ag-btn ag-btn-red ag-btn-sm" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+                        <button type="button" class="ag-btn ag-btn-red ag-btn-sm" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a quote</span> <i class="bi bi-arrow-right"></i></button>
                     </div>
                 </article>
             <?php endforeach; ?>

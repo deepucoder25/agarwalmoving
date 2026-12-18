@@ -124,10 +124,10 @@ $body = ob_get_clean();
     'whatsapphtml' => $whatsapphtml ?? '',
     'sideTitle'    => 'About us',
     'sidenav'      => [
-        ['About us', site_url('about'), 'fa-circle-info', false],
-        ['Why choose us', site_url('why-choose-us'), 'fa-award', true],
-        ['FAQs', site_url('faqs'), 'fa-comments', false],
-        ['Reviews', site_url('reviews'), 'fa-star', false],
-        ['Our services', site_url('services'), 'fa-truck', false],
+        ['About us', site_url('about'), 'bi-info-circle-fill', false],
+        ['Why choose us', site_url('why-choose-us'), 'bi-award-fill', true],
+        ['FAQs', site_url('faqs'), 'bi-chat-square-text-fill', false],
+        ['Reviews', site_url('reviews'), 'bi-star-fill', false],
+        ['Our services', site_url('services'), 'bi-truck', false],
     ],
 ]) ?>

@@ -42,7 +42,7 @@ class Contacts extends BaseController
 
         if (!$this->validate($rules)) {
             $errors = $this->validator->getErrors();
-            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><ul>";
+            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='bi bi-exclamation-triangle-fill'></i><ul>";
             foreach ($errors as $err) {
                 $errorHtml .= "<li>" . esc($err) . "</li>";
             }
@@ -55,7 +55,7 @@ class Contacts extends BaseController
             return $this->response->setBody("1");
         }
 
-        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
+        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='bi bi-exclamation-triangle-fill'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
     }
 
     /**
@@ -68,7 +68,7 @@ class Contacts extends BaseController
 
         if (!$this->validate($rules)) {
             $errors = $this->validator->getErrors();
-            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><ul>";
+            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='bi bi-exclamation-triangle-fill'></i><ul>";
             foreach ($errors as $err) {
                 $errorHtml .= "<li>" . esc($err) . "</li>";
             }
@@ -81,7 +81,7 @@ class Contacts extends BaseController
             return $this->response->setBody("1");
         }
 
-        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
+        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='bi bi-exclamation-triangle-fill'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
     }
 
     private function enquiryRules(): array

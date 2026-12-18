@@ -35,7 +35,7 @@ $years = (int) preg_replace('/\D/', '', (string) ($experience ?? '0'));
                 <li><b>Today</b><span><?= esc($company3 ?? '') ?>: domestic &amp; international relocation</span></li>
             </ol>
 
-            <a href="<?= site_url('about') ?>" class="ag-textlink" data-reveal>Read the full story <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= site_url('about') ?>" class="ag-textlink" data-reveal>Read the full story <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </section>

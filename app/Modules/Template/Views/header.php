@@ -144,12 +144,14 @@
     </script>
 
 
-    <!-- Fonts and icon fonts are declared in style.css; open the connections early -->
+    <!-- Fonts: Google Fonts (Bricolage Grotesque for headings, DM Sans for text, JetBrains Mono for labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <!-- Fonts needed for the first screen: fetch them now, not after style.css is read -->
-    <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap">
+
+    <!-- Icons: Bootstrap Icons (https://icons.getbootstrap.com), used as <i class="bi bi-NAME"></i> -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') . '?v=' . filemtime(FCPATH . 'assets/css/style.css') ?>">

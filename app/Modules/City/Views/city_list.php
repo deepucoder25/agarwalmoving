@@ -13,7 +13,7 @@
                 <?php foreach ($cities as $c):
                     $cityName = is_array($c) ? ($c['nm'] ?? 'City') : (string) $c;
                 ?>
-                    <li><a href="<?= city_url($stateSlug, $cityName) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($cityName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
+                    <li><a href="<?= city_url($stateSlug, $cityName) ?>"><span class="ag-loc-pin"><i class="bi bi-geo-alt-fill"></i></span><span class="ag-loc-txt"><?= esc($cityName) ?></span><i class="bi bi-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>

@@ -16,14 +16,14 @@ $photos = !empty($r->r_img) ? array_filter(array_map('trim', explode(',', $r->r_
             <div class="ag-rcard-top">
                 <span class="ag-stars" role="img" aria-label="<?= $starsCount ?> out of 5 stars">
                     <?php for ($i = 1; $i <= 5; $i++): ?>
-                        <i class="fa-<?= ($i <= $starsCount) ? 'solid' : 'regular' ?> fa-star"></i>
+                        <i class="bi bi-star<?= ($i <= $starsCount) ? '-fill' : '' ?>"></i>
                     <?php endfor; ?>
                 </span>
                 <small class="ag-muted"><?= esc($pDate) ?></small>
             </div>
 
             <?php if (!empty($r->r_title) || !empty($r->city)): ?>
-                <h2 class="ag-rcard-place"><i class="fa-solid fa-location-dot"></i><?= esc($r->city ?: $r->r_title) ?></h2>
+                <h2 class="ag-rcard-place"><i class="bi bi-geo-alt-fill"></i><?= esc($r->city ?: $r->r_title) ?></h2>
             <?php endif; ?>
 
             <p class="ag-quote-lg"><?= nl2br(esc($r->r_desc ?? '')) ?></p>
@@ -42,7 +42,7 @@ $photos = !empty($r->r_img) ? array_filter(array_map('trim', explode(',', $r->r_
                     <b><?= esc($r->name ?? 'Customer') ?></b>
                     <small>Customer</small>
                 </div>
-                <a href="<?= site_url('reviews') ?>" class="ag-btn ag-btn-ghost"><i class="fa-solid fa-arrow-left"></i> <span>All reviews</span></a>
+                <a href="<?= site_url('reviews') ?>" class="ag-btn ag-btn-ghost"><i class="bi bi-arrow-left"></i> <span>All reviews</span></a>
             </div>
         </article>
     </div>

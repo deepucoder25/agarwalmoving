@@ -10,10 +10,10 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
 <section class="ag-page">
     <div class="container">
         <?php if (!empty($success)): ?>
-            <div class="ag-alert ag-alert-ok"><i class="fa-solid fa-circle-check"></i><div><?= esc($success) ?></div></div>
+            <div class="ag-alert ag-alert-ok"><i class="bi bi-check-circle-fill"></i><div><?= esc($success) ?></div></div>
         <?php endif; ?>
         <?php if (!empty($error)): ?>
-            <div class="ag-alert ag-alert-err"><i class="fa-solid fa-triangle-exclamation"></i><div><?= esc($error) ?></div></div>
+            <div class="ag-alert ag-alert-err"><i class="bi bi-exclamation-triangle-fill"></i><div><?= esc($error) ?></div></div>
         <?php endif; ?>
 
         <div class="ag-split">
@@ -41,7 +41,7 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
                     <div class="ag-field">
                         <textarea name="message" rows="4" maxlength="180" placeholder="From and to city, date, rough list of items" class="ag-input"></textarea>
                     </div>
-                    <button type="submit" class="ag-btn ag-btn-red"><span>Send enquiry</span> <i class="fa-solid fa-paper-plane"></i></button>
+                    <button type="submit" class="ag-btn ag-btn-red"><span>Send enquiry</span> <i class="bi bi-send-fill"></i></button>
                     <div id="contactformresults" class="ag-form-result"></div>
                 </form>
             </div>
@@ -50,17 +50,17 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
                 <div class="ag-panel ag-panel-paper">
                     <h2 class="ag-h3">Office and phone</h2>
                     <ul class="ag-info">
-                        <li><span class="ag-info-ico"><i class="fa-solid fa-location-dot"></i></span><div><b>Address</b><span><?= esc($address ?? '') ?></span></div></li>
-                        <li><span class="ag-info-ico"><i class="fa-solid fa-phone"></i></span><div><b>Phone</b><a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></div></li>
-                        <li><span class="ag-info-ico"><i class="fa-regular fa-envelope"></i></span><div><b>Email</b><a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></div></li>
-                        <li><span class="ag-info-ico"><i class="fa-regular fa-clock"></i></span><div><b>Hours</b><span><?= esc($workingHours ?? '') ?></span></div></li>
+                        <li><span class="ag-info-ico"><i class="bi bi-geo-alt-fill"></i></span><div><b>Address</b><span><?= esc($address ?? '') ?></span></div></li>
+                        <li><span class="ag-info-ico"><i class="bi bi-telephone-fill"></i></span><div><b>Phone</b><a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></div></li>
+                        <li><span class="ag-info-ico"><i class="bi bi-envelope"></i></span><div><b>Email</b><a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></div></li>
+                        <li><span class="ag-info-ico"><i class="bi bi-clock"></i></span><div><b>Hours</b><span><?= esc($workingHours ?? '') ?></span></div></li>
                     </ul>
                 </div>
 
                 <div class="ag-cta-card">
                     <h2 class="ag-h3">Prefer WhatsApp?</h2>
                     <p>Send your moving date and a few photos of your goods. It is often the quickest way to get a first estimate.</p>
-                    <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>Start a WhatsApp chat</span></a>
+                    <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="bi bi-whatsapp"></i> <span>Start a WhatsApp chat</span></a>
                 </div>
             </div>
         </div>

@@ -22,7 +22,7 @@
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="ag-empty">
-                    <i class="fa-solid fa-video"></i>
+                    <i class="bi bi-camera-video-fill"></i>
                     <h2 class="ag-h3">No videos yet</h2>
                     <p>Videos will be added soon.</p>
                 </div>

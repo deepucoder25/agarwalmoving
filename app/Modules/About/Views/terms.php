@@ -11,7 +11,7 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
 <section class="ag-page ag-page-alt">
     <div class="container ag-narrow">
         <article class="ag-panel">
-            <p class="ag-meta"><span><i class="fa-regular fa-calendar"></i>Effective from: October 2026</span></p>
+            <p class="ag-meta"><span><i class="bi bi-calendar3"></i>Effective from: October 2026</span></p>
 
             <div class="ag-prose">
                 <p class="ag-doc-note">By accepting a quote, signing the consignment note (G.R. / bilty) or using any service of <?= $company ?>, you agree to the terms below.</p>
@@ -61,9 +61,9 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
             </div>
 
             <ul class="ag-info">
-                <li><span class="ag-info-ico"><i class="fa-regular fa-envelope"></i></span><div><b>Email</b><a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></div></li>
-                <li><span class="ag-info-ico"><i class="fa-solid fa-phone"></i></span><div><b>Customer care</b><a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></div></li>
-                <li><span class="ag-info-ico"><i class="fa-solid fa-location-dot"></i></span><div><b>Head office</b><span><?= esc($address ?? '') ?></span></div></li>
+                <li><span class="ag-info-ico"><i class="bi bi-envelope"></i></span><div><b>Email</b><a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></div></li>
+                <li><span class="ag-info-ico"><i class="bi bi-telephone-fill"></i></span><div><b>Customer care</b><a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></div></li>
+                <li><span class="ag-info-ico"><i class="bi bi-geo-alt-fill"></i></span><div><b>Head office</b><span><?= esc($address ?? '') ?></span></div></li>
             </ul>
         </article>
     </div>

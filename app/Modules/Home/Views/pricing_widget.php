@@ -54,8 +54,8 @@ $prices = [
         </div>
 
         <div class="ag-price-foot" data-reveal>
-            <p><i class="fa-solid fa-circle-info"></i> Indicative ranges. Final cost depends on volume of goods, floor &amp; lift access, packing material and date. GST and transit insurance extra.</p>
-            <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get exact quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+            <p><i class="bi bi-info-circle-fill"></i> Indicative ranges. Final cost depends on volume of goods, floor &amp; lift access, packing material and date. GST and transit insurance extra.</p>
+            <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get exact quote</span> <i class="bi bi-arrow-right"></i></button>
         </div>
     </div>
 </section>

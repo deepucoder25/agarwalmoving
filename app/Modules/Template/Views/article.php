@@ -31,10 +31,10 @@ $minutes = max(1, (int) round($words / 220));
         <article class="ag-article">
             <?= $top ?? '' ?>
             <p class="ag-meta">
-                <?php if (!empty($published)): ?><span><i class="fa-regular fa-calendar"></i><?= esc($published) ?></span><?php endif; ?>
-                <?php if (!empty($author)): ?><span><i class="fa-regular fa-user"></i><?= esc($author) ?></span><?php endif; ?>
-                <?php if (!empty($updated)): ?><span><i class="fa-regular fa-calendar"></i>Updated <?= esc($updated) ?></span><?php endif; ?>
-                <span><i class="fa-regular fa-clock"></i><?= $minutes ?> min read</span>
+                <?php if (!empty($published)): ?><span><i class="bi bi-calendar3"></i><?= esc($published) ?></span><?php endif; ?>
+                <?php if (!empty($author)): ?><span><i class="bi bi-person"></i><?= esc($author) ?></span><?php endif; ?>
+                <?php if (!empty($updated)): ?><span><i class="bi bi-calendar3"></i>Updated <?= esc($updated) ?></span><?php endif; ?>
+                <span><i class="bi bi-clock"></i><?= $minutes ?> min read</span>
             </p>
 
             <?php if (count($toc) > 2): ?>
@@ -81,8 +81,8 @@ $minutes = max(1, (int) round($words / 220));
                     <p>Tell us what is moving and where. We do a free survey and send the price in writing.</p>
                 </div>
                 <div class="ag-article-cta-btns">
-                    <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
-                    <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-ghost"><i class="fa-solid fa-phone"></i> <span><?= esc($phone ?? '') ?></span></a>
+                    <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a free quote</span> <i class="bi bi-arrow-right"></i></button>
+                    <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-ghost"><i class="bi bi-telephone-fill"></i> <span><?= esc($phone ?? '') ?></span></a>
                 </div>
             </div>
         </article>
@@ -91,9 +91,9 @@ $minutes = max(1, (int) round($words / 220));
             <div class="ag-cta-card">
                 <h2 class="ag-h3">Get a price in writing</h2>
                 <p>Free survey at your place or on a video call. The quote includes packing material and labour.</p>
-                <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
-                <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-ghost"><i class="fa-solid fa-phone"></i> <span>Call <?= esc($phone ?? '') ?></span></a>
-                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp photos</span></a>
+                <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get a free quote</span> <i class="bi bi-arrow-right"></i></button>
+                <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-ghost"><i class="bi bi-telephone-fill"></i> <span>Call <?= esc($phone ?? '') ?></span></a>
+                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="bi bi-whatsapp"></i> <span>WhatsApp photos</span></a>
             </div>
 
             <?php if ($sidenav): ?>
@@ -101,7 +101,7 @@ $minutes = max(1, (int) round($words / 220));
                     <h2 class="ag-h3"><?= esc($sideTitle ?? 'Related pages') ?></h2>
                     <ul class="ag-sidenav">
                         <?php foreach ($sidenav as [$label, $url, $icon, $active]): ?>
-                            <li><a href="<?= esc($url) ?>"<?= $active ? ' class="is-active" aria-current="page"' : '' ?>><i class="fa-solid <?= esc($icon) ?>"></i> <?= esc($label) ?></a></li>
+                            <li><a href="<?= esc($url) ?>"<?= $active ? ' class="is-active" aria-current="page"' : '' ?>><i class="bi <?= esc($icon) ?>"></i> <?= esc($label) ?></a></li>
                         <?php endforeach; ?>
                     </ul>
                 </nav>

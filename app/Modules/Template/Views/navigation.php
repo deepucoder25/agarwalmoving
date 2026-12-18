@@ -11,14 +11,14 @@ $isActive    = static fn(bool $cond): string => $cond ? 'is-active' : '';
     <div class="container ag-strip-inner">
         <p class="ag-strip-note"><span class="ag-dot"></span> Open 24x7 &middot; Airoli, Navi Mumbai</p>
         <div class="ag-strip-links">
-            <a href="<?= esc($telLink) ?>"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
-            <a href="<?= esc($mailhtml ?? '') ?>" class="ag-hide-sm"><i class="fa-regular fa-envelope"></i> <?= esc($mail ?? '') ?></a>
-            <a href="<?= site_url('tracking') ?>" class="ag-hide-sm"><i class="fa-solid fa-location-crosshairs"></i> Track</a>
+            <a href="<?= esc($telLink) ?>"><i class="bi bi-telephone-fill"></i> <?= esc($phone ?? '') ?></a>
+            <a href="<?= esc($mailhtml ?? '') ?>" class="ag-hide-sm"><i class="bi bi-envelope"></i> <?= esc($mail ?? '') ?></a>
+            <a href="<?= site_url('tracking') ?>" class="ag-hide-sm"><i class="bi bi-crosshair"></i> Track</a>
             <?php if (!empty($facebookhtml) && $facebookhtml !== '#'): ?>
-                <a href="<?= esc($facebookhtml) ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="<?= esc($facebookhtml) ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
             <?php endif; ?>
             <?php if (!empty($instagramhtml) && $instagramhtml !== '#'): ?>
-                <a href="<?= esc($instagramhtml) ?>" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="<?= esc($instagramhtml) ?>" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
             <?php endif; ?>
         </div>
     </div>
@@ -36,20 +36,20 @@ $isActive    = static fn(bool $cond): string => $cond ? 'is-active' : '';
         <nav class="ag-menu" id="agMenu" aria-label="Main menu">
             <div class="ag-menu-top">
                 <span class="ag-hand">Where to?</span>
-                <button type="button" class="ag-menu-x" aria-label="Close menu" data-ag-close><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="ag-menu-x" aria-label="Close menu" data-ag-close><i class="bi bi-x-lg"></i></button>
             </div>
             <ul>
                 <li><a href="<?= site_url('/') ?>" class="<?= $isActive($page === 'home') ?>">Home</a></li>
                 <li><a href="<?= site_url('about') ?>" class="<?= $isActive($page === 'about') ?>">About</a></li>
                 <li class="ag-drop-wrap">
-                    <a href="<?= site_url('services') ?>" class="<?= $isActive(strpos($page, 'service') === 0) ?>" aria-haspopup="true">Services <i class="fa-solid fa-angle-down"></i></a>
+                    <a href="<?= site_url('services') ?>" class="<?= $isActive(strpos($page, 'service') === 0) ?>" aria-haspopup="true">Services <i class="bi bi-chevron-down"></i></a>
                     <div class="ag-drop">
                         <p class="ag-drop-title">What are you moving?</p>
                         <ul>
                             <?php foreach ($navServices as $srv): ?>
                                 <li>
                                     <a href="<?= site_url('services/' . $srv['slug']) ?>">
-                                        <i class="fa-solid <?= esc($srv['icon']) ?>"></i>
+                                        <i class="bi <?= esc($srv['icon']) ?>"></i>
                                         <span><?= esc($srv['title']) ?></span>
                                     </a>
                                 </li>
@@ -64,12 +64,12 @@ $isActive    = static fn(bool $cond): string => $cond ? 'is-active' : '';
                 <li><a href="<?= site_url('photo-gallery') ?>" class="<?= $isActive(strpos($page, 'gallery') !== false) ?>">Gallery</a></li>
                 <li><a href="<?= site_url('contact') ?>" class="<?= $isActive($page === 'contact') ?>">Contact</a></li>
             </ul>
-            <a href="<?= esc($telLink) ?>" class="ag-menu-call"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
+            <a href="<?= esc($telLink) ?>" class="ag-menu-call"><i class="bi bi-telephone-fill"></i> <?= esc($phone ?? '') ?></a>
         </nav>
 
         <div class="ag-nav-cta">
             <button type="button" class="ag-btn ag-btn-red ag-btn-sm" data-bs-toggle="modal" data-bs-target="#qteModal">
-                <span>Free Quote</span> <i class="fa-solid fa-arrow-right"></i>
+                <span>Free Quote</span> <i class="bi bi-arrow-right"></i>
             </button>
             <button type="button" class="ag-burger" aria-label="Open menu" aria-controls="agMenu" data-ag-open>
                 <span></span><span></span>

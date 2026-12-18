@@ -10,11 +10,11 @@
             <?php foreach ($services as $i => $srv): ?>
                 <a href="<?= site_url('services/' . $srv['slug']) ?>" class="ag-svc" data-reveal>
                     <div class="ag-svc-head">
-                        <span class="ag-svc-icon"><i class="fa-solid <?= esc($srv['icon']) ?>"></i></span>
+                        <span class="ag-svc-icon"><i class="bi <?= esc($srv['icon']) ?>"></i></span>
                         <h3><?= esc($srv['title']) ?></h3>
                     </div>
                     <p><?= esc($srv['blurb'] ?? $srv['desc']) ?></p>
-                    <span class="ag-svc-more">Learn more <i class="fa-solid fa-arrow-right"></i></span>
+                    <span class="ag-svc-more">Learn more <i class="bi bi-arrow-right"></i></span>
                 </a>
             <?php endforeach; ?>
         </div>

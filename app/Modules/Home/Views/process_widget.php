@@ -1,9 +1,9 @@
 <?php
 $steps = [
-    ['icon' => 'fa-comments',        'title' => 'Say hello',        'desc' => 'Call, WhatsApp or fill the form. Tell us what, where and when.'],
-    ['icon' => 'fa-clipboard-list',  'title' => 'Free survey',      'desc' => 'We check your goods and give a clear, written quote.'],
-    ['icon' => 'fa-box-open',        'title' => 'Pack & load',      'desc' => 'Every item wrapped, labelled and loaded with care.'],
-    ['icon' => 'fa-key',             'title' => 'Unload & settle',  'desc' => 'Delivered to your door and placed where you want it.'],
+    ['icon' => 'bi-chat-square-text-fill',        'title' => 'Say hello',        'desc' => 'Call, WhatsApp or fill the form. Tell us what, where and when.'],
+    ['icon' => 'bi-card-checklist',  'title' => 'Free survey',      'desc' => 'We check your goods and give a clear, written quote.'],
+    ['icon' => 'bi-box-seam-fill',        'title' => 'Pack & load',      'desc' => 'Every item wrapped, labelled and loaded with care.'],
+    ['icon' => 'bi-key-fill',         'title' => 'Unload & settle',  'desc' => 'Delivered to your door and placed where you want it.'],
 ];
 ?>
 <section class="ag-sec ag-road-sec" id="agRoad">
@@ -19,7 +19,7 @@ $steps = [
                     <li class="ag-sign" data-reveal>
                         <div class="ag-sign-board">
                             <span class="ag-sign-km">KM <?= $i * 25 ?></span>
-                            <i class="fa-solid <?= $s['icon'] ?>"></i>
+                            <i class="bi <?= $s['icon'] ?>"></i>
                             <h3><?= esc($s['title']) ?></h3>
                             <p><?= esc($s['desc']) ?></p>
                         </div>
@@ -29,8 +29,8 @@ $steps = [
             </ol>
             <div class="ag-road" aria-hidden="true">
                 <span class="ag-road-dash"></span>
-                <span class="ag-road-truck"><i class="fa-solid fa-truck-moving"></i></span>
-                <span class="ag-road-flag"><i class="fa-solid fa-house-chimney"></i></span>
+                <span class="ag-road-truck"><i class="bi bi-truck"></i></span>
+                <span class="ag-road-flag"><i class="bi bi-house-fill"></i></span>
             </div>
         </div>
     </div>

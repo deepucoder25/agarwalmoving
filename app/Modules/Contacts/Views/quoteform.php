@@ -22,7 +22,7 @@
                 <small>FROM</small>
                 <input type="text" name="mfrom"<?= !empty($city) ? ' value="' . esc($city) . '"' : '' ?> placeholder="Navi Mumbai" autocomplete="address-level2">
             </label>
-            <span class="ag-tag-arrow" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i></span>
+            <span class="ag-tag-arrow" aria-hidden="true"><i class="bi bi-truck"></i></span>
             <label class="ag-tag-field">
                 <small>TO</small>
                 <input type="text" name="mto" placeholder="Anywhere" autocomplete="off">
@@ -49,7 +49,7 @@
             </label>
         </div>
 
-        <button type="submit" class="ag-btn ag-btn-ink ag-btn-block"><span>Get my free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+        <button type="submit" class="ag-btn ag-btn-ink ag-btn-block"><span>Get my free quote</span> <i class="bi bi-arrow-right"></i></button>
         <div id="resultHeroQuote" class="ag-form-result"></div>
 
         <div class="ag-tag-foot">

@@ -37,9 +37,9 @@ $top = $imgUrl !== ''
 
 $sidenav = [];
 foreach ($recent_posts ?? [] as $p) {
-    $sidenav[] = [$p->title ?? '', site_url('blog/' . (!empty($p->slug) ? $p->slug : $p->b_id)), 'fa-newspaper', false];
+    $sidenav[] = [$p->title ?? '', site_url('blog/' . (!empty($p->slug) ? $p->slug : $p->b_id)), 'bi-newspaper', false];
 }
-$sidenav[] = ['All articles', site_url('blog'), 'fa-arrow-left', false];
+$sidenav[] = ['All articles', site_url('blog'), 'bi-arrow-left', false];
 ?>
 <?= view('Modules\Template\Views\page_hero', [
     'crumbs'  => [['Blog', site_url('blog')], [$post->title ?? 'Article', null]],

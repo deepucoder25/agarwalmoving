@@ -3,12 +3,12 @@ $telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
 $waLink  = $whatsapphtml ?? ('https://wa.me/' . preg_replace('/[^0-9]/', '', $whatsapp ?? ''));
 $footSrv = (new \Modules\Services\Models\ServiceModel())->getAll();
 $socials = [
-    'facebookhtml'  => 'fa-facebook-f',
-    'instagramhtml' => 'fa-instagram',
-    'twitterhtml'   => 'fa-x-twitter',
-    'linkedinhtml'  => 'fa-linkedin-in',
-    'youtubehtml'   => 'fa-youtube',
-    'waLink'        => 'fa-whatsapp',
+    'facebookhtml'  => 'bi-facebook',
+    'instagramhtml' => 'bi-instagram',
+    'twitterhtml'   => 'bi-twitter-x',
+    'linkedinhtml'  => 'bi-linkedin',
+    'youtubehtml'   => 'bi-youtube',
+    'waLink'        => 'bi-whatsapp',
 ];
 ?>
 <!-- Ticket CTA -->
@@ -21,8 +21,8 @@ $socials = [
                 <p>Tell us where you're headed. We'll plan the rest: packing, paperwork, the truck and the timing.</p>
             </div>
             <div class="ag-ticket-stub">
-                <a href="<?= esc($telLink) ?>" class="ag-ticket-phone"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
-                <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+                <a href="<?= esc($telLink) ?>" class="ag-ticket-phone"><i class="bi bi-telephone-fill"></i> <?= esc($phone ?? '') ?></a>
+                <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get free quote</span> <i class="bi bi-arrow-right"></i></button>
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@ $socials = [
             <div class="ag-socials">
                 <?php foreach ($socials as $key => $icon): ?>
                     <?php $url = $$key ?? '#'; $isSet = !empty($url) && $url !== '#'; ?>
-                    <a href="<?= esc($isSet ? $url : '#') ?>"<?= $isSet ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= esc(ucfirst(str_replace('html', '', $key))) ?>"><i class="fa-brands <?= $icon ?>"></i></a>
+                    <a href="<?= esc($isSet ? $url : '#') ?>"<?= $isSet ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= esc(ucfirst(str_replace('html', '', $key))) ?>"><i class="bi <?= $icon ?>"></i></a>
                 <?php endforeach; ?>
             </div>
         </div>
@@ -71,10 +71,10 @@ $socials = [
         <div>
             <h3>Visit / Call</h3>
             <address class="ag-footer-contact">
-                <p><i class="fa-solid fa-location-dot"></i> <?= esc($address ?? '') ?></p>
-                <p><i class="fa-solid fa-phone"></i> <a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></p>
-                <p><i class="fa-regular fa-envelope"></i> <a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></p>
-                <p><i class="fa-regular fa-clock"></i> <?= esc($workingHours ?? '') ?></p>
+                <p><i class="bi bi-geo-alt-fill"></i> <?= esc($address ?? '') ?></p>
+                <p><i class="bi bi-telephone-fill"></i> <a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></p>
+                <p><i class="bi bi-envelope"></i> <a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></p>
+                <p><i class="bi bi-clock"></i> <?= esc($workingHours ?? '') ?></p>
             </address>
         </div>
     </div>
@@ -87,7 +87,7 @@ $socials = [
             <span>
                 <a href="<?= site_url('privacy-policy') ?>">Privacy</a>
                 <a href="<?= site_url('terms-and-conditions') ?>">Terms</a>
-                <a href="#top" class="ag-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+                <a href="#top" class="ag-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
             </span>
         </div>
     </div>
@@ -96,15 +96,15 @@ $socials = [
 <!-- Floating contact -->
 <div class="ag-floaters ag-floaters-left">
     <a href="<?= esc($waLink) ?>" target="_blank" rel="noopener" class="ag-fl ag-fl-wa" aria-label="Chat on WhatsApp">
-        <span class="ag-fl-tip">Chat on WhatsApp</span><i class="fa-brands fa-whatsapp"></i>
+        <span class="ag-fl-tip">Chat on WhatsApp</span><i class="bi bi-whatsapp"></i>
     </a>
 </div>
 <div class="ag-floaters">
     <button type="button" class="ag-fl ag-fl-quote" aria-label="Get Quote" data-bs-toggle="modal" data-bs-target="#qteModal">
-        <span class="ag-fl-tip">Get free quote</span><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+        <span class="ag-fl-tip">Get free quote</span><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
     </button>
     <a href="<?= esc($telLink) ?>" class="ag-fl ag-fl-call" aria-label="Call us">
-        <span class="ag-fl-tip">Call now</span><i class="fa-solid fa-phone"></i>
+        <span class="ag-fl-tip">Call now</span><i class="bi bi-telephone-fill"></i>
     </a>
 </div>
 

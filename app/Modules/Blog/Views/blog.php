@@ -24,13 +24,13 @@
                             <?php endif; ?>
                             <div class="ag-media-body">
                                 <p class="ag-meta">
-                                    <?php if ($dateStr !== ''): ?><span><i class="fa-regular fa-calendar"></i><?= esc($dateStr) ?></span><?php endif; ?>
-                                    <?php if (!empty($b->author)): ?><span><i class="fa-regular fa-user"></i><?= esc($b->author) ?></span><?php endif; ?>
+                                    <?php if ($dateStr !== ''): ?><span><i class="bi bi-calendar3"></i><?= esc($dateStr) ?></span><?php endif; ?>
+                                    <?php if (!empty($b->author)): ?><span><i class="bi bi-person"></i><?= esc($b->author) ?></span><?php endif; ?>
                                 </p>
                                 <h2 class="ag-h3"><a href="<?= $link ?>"><?= esc($b->title ?? '') ?></a></h2>
                                 <p><?= esc(mb_strimwidth(trim(strip_tags($b->description ?? '')), 0, 120, '…')) ?></p>
                                 <div class="ag-card-foot">
-                                    <a href="<?= $link ?>" class="ag-textlink">Read article <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="<?= $link ?>" class="ag-textlink">Read article <i class="bi bi-arrow-right"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -50,7 +50,7 @@
                 <?php endif; ?>
             <?php else: ?>
                 <div class="ag-empty">
-                    <i class="fa-regular fa-newspaper"></i>
+                    <i class="bi bi-newspaper"></i>
                     <h2 class="ag-h3">No articles yet</h2>
                     <p>We are writing the first few. Check back soon.</p>
                 </div>

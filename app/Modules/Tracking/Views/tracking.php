@@ -13,10 +13,10 @@
             <form id="trackingForm" class="ag-track-form" data-url="<?= site_url('tracking/track') ?>" novalidate>
                 <?= csrf_field() ?>
                 <div class="ag-field ag-field-ico">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="bi bi-search"></i>
                     <input type="text" id="trackingInput" name="trackingNumber" class="ag-input" placeholder="Tracking ID or LR number" required autocomplete="off">
                 </div>
-                <button class="ag-btn ag-btn-red" type="submit"><span>Track</span> <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="ag-btn ag-btn-red" type="submit"><span>Track</span> <i class="bi bi-arrow-right"></i></button>
             </form>
 
             <div id="trackingLoader" class="ag-loading is-hidden" role="status">
@@ -44,7 +44,7 @@
             </div>
 
             <div class="ag-block ag-panel">
-                <h2 class="ag-h3"><i class="fa-solid fa-clock-rotate-left"></i> Updates</h2>
+                <h2 class="ag-h3"><i class="bi bi-clock-history"></i> Updates</h2>
                 <ol id="timelineList" class="ag-tl"></ol>
             </div>
         </div>
