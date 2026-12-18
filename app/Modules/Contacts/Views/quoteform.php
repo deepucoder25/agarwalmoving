@@ -1,28 +1,59 @@
-<div class="ag-panel ag-quote-card">
-    <h2 class="ag-h3">Get a free quote</h2>
-    <p class="ag-muted">Tell us where you are moving. We call back with questions and send the price in writing.</p>
-    <form id="quoteform" class="ag-form ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="quoteformresults">
+<?php
+/**
+ * Luggage-tag quote form ("Moving pass").
+ * Used on the home page hero (slider.php) and on every city page (city_view.php).
+ * $city  optional: pre-fills the FROM field, e.g. "Bandra".
+ */
+?>
+<div class="ag-tag-wrap ag-d25" data-reveal>
+    <span class="ag-tag-string" aria-hidden="true"></span>
+    <form id="heroQuote" class="ag-tag ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="resultHeroQuote">
         <?= csrf_field() ?>
-        <div class="ag-form-row ag-form-row-keep">
-            <div class="ag-field ag-field-ico"><i class="fa-solid fa-user"></i><input type="text" name="name" class="ag-input" placeholder="Your name" required autocomplete="name"></div>
-            <div class="ag-field ag-field-ico"><i class="fa-solid fa-phone"></i><input type="tel" name="phone" class="ag-input" placeholder="Mobile number" required autocomplete="tel" inputmode="numeric"></div>
+        <span class="ag-tag-hole" aria-hidden="true"></span>
+        <span class="ag-stamp" aria-hidden="true">FREE<br><small>QUOTE</small></span>
+
+        <div class="ag-tag-head">
+            <span>MOVING PASS</span>
+            <span class="ag-tag-no">No. AM-<?= date('ymd') ?></span>
         </div>
-        <div class="ag-field ag-field-ico"><i class="fa-solid fa-envelope"></i><input type="email" name="email" class="ag-input" placeholder="Email address" autocomplete="email"></div>
-        <div class="ag-field ag-field-ico">
-            <i class="fa-solid fa-truck-fast"></i>
-            <select name="mtype" class="ag-input">
-                <option value="">Choose a service</option>
-                <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
-                    <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
-                <?php endforeach; ?>
-            </select>
+
+        <div class="ag-tag-route">
+            <label class="ag-tag-field">
+                <small>FROM</small>
+                <input type="text" name="mfrom"<?= !empty($city) ? ' value="' . esc($city) . '"' : '' ?> placeholder="Navi Mumbai" autocomplete="address-level2">
+            </label>
+            <span class="ag-tag-arrow" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i></span>
+            <label class="ag-tag-field">
+                <small>TO</small>
+                <input type="text" name="mto" placeholder="Anywhere" autocomplete="off">
+            </label>
         </div>
-        <div class="ag-form-row ag-form-row-keep">
-            <div class="ag-field ag-field-ico"><i class="fa-solid fa-location-dot"></i><input type="text" name="mfrom" class="ag-input" value="<?= esc($city ?? '') ?>" placeholder="From city"></div>
-            <div class="ag-field ag-field-ico"><i class="fa-solid fa-map-pin"></i><input type="text" name="mto" class="ag-input" placeholder="To city"></div>
+
+        <div class="ag-tag-rows">
+            <label class="ag-tag-field">
+                <small>PASSENGER NAME</small>
+                <input type="text" name="name" placeholder="Your full name" required autocomplete="name">
+            </label>
+            <label class="ag-tag-field">
+                <small>MOBILE</small>
+                <input type="tel" name="phone" placeholder="10 digit number" required autocomplete="tel" inputmode="numeric">
+            </label>
+            <label class="ag-tag-field">
+                <small>WHAT ARE WE MOVING?</small>
+                <select name="mtype">
+                    <option value="">Choose a service</option>
+                    <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
+                        <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
         </div>
-        <button type="submit" class="ag-btn ag-btn-red"><span>Get my quote</span> <i class="fa-solid fa-paper-plane"></i></button>
-        <p class="ag-form-note"><i class="fa-solid fa-lock"></i> We use your number only to talk about this move.</p>
-        <div id="quoteformresults" class="ag-form-result"></div>
+
+        <button type="submit" class="ag-btn ag-btn-ink ag-btn-block"><span>Get my free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="resultHeroQuote" class="ag-form-result"></div>
+
+        <div class="ag-tag-foot">
+            <span class="ag-hand">we'll call you back!</span>
+        </div>
     </form>
 </div>

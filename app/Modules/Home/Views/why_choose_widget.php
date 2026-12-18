@@ -11,7 +11,7 @@ $advantages = [
 <section class="ag-sec ag-why-sec">
     <div class="container ag-why-grid">
         <div class="ag-why-side">
-            <span class="ag-eyebrow ag-eyebrow-gold" data-reveal>04 &mdash; Why us</span>
+            <span class="ag-eyebrow ag-eyebrow-gold" data-reveal><?= $eyebrow ?? '04 &mdash; Why us' ?></span>
             <h2 data-reveal>Six promises<br>we <em>keep</em>.</h2>
             <p class="ag-hand ag-why-note" data-reveal>the honest bits &darr;</p>
             <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal" data-reveal><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>

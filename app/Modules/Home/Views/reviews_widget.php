@@ -3,7 +3,7 @@
     <div class="container">
         <div class="ag-split-head" data-reveal>
             <div>
-                <span class="ag-eyebrow">06 &mdash; Reviews</span>
+                <span class="ag-eyebrow"><?= $eyebrow ?? '06 &mdash; Reviews' ?></span>
                 <h2>Notes from people<br><em>we've moved.</em></h2>
             </div>
             <div class="ag-notes-ctrl">
