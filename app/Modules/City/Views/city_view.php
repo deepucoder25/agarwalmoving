@@ -1,150 +1,131 @@
-<div class="page-banner">
-    <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a> / 
-            <a href="<?= site_url('city') ?>">All States</a> / 
-            <a href="<?= site_url('city/' . $stateSlug) ?>"><?= esc($stateName) ?></a> / 
-            <span><?= esc($cityName) ?></span>
-        </div>
-        <h1>Best Packers and Movers in <?= esc($cityName) ?>, <?= esc($stateName) ?></h1>
-        <p>Reliable, hassle-free household shifting, office moving & vehicle transport with 100% transit insurance in <?= esc($cityName) ?>.</p>
-    </div>
-</div>
+<?php
+$services = (new \Modules\Services\Models\ServiceModel())->getAll();
+$city  = esc($cityName);
+$state = esc($stateName);
+$telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
 
-<section class="section">
-    <div class="container">
-        <div class="split-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start;">
-            
-            <!-- Main Content Area -->
-            <div>
-                <!-- 1. Intro Card -->
-                <div style="background: #ffffff; padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 35px;">
-                    <span class="section-badge">Local & Interstate Movers</span>
-                    <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--dark); margin-bottom: 16px;">Top-Rated Shifting Services in <?= esc($cityName) ?></h2>
-                    <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 20px;">
-                        Looking for trusted and affordable packers and movers in <strong><?= esc($cityName) ?>, <?= esc($stateName) ?></strong>? 
-                        <strong><?= esc($company3) ?></strong> is your verified relocation partner. Whether moving locally within <?= esc($cityName) ?> or relocating across India, our trained ground team ensures careful 5-layer packaging, safe transit, and punctual doorstep delivery.
-                    </p>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px;">
-                        <div style="background: var(--primary-light); padding: 16px; border-radius: var(--radius-md); text-align: center;">
-                            <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">100%</div>
-                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Insured Transit</div>
-                        </div>
-                        <div style="background: #fdf6e3; padding: 16px; border-radius: var(--radius-md); text-align: center;">
-                            <div style="font-size: 1.6rem; font-weight: 800; color: var(--secondary-text);">0%</div>
-                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Damage Guarantee</div>
-                        </div>
-                        <div style="background: #ecfdf5; padding: 16px; border-radius: var(--radius-md); text-align: center;">
-                            <div style="font-size: 1.6rem; font-weight: 800; color: #059669;">24x7</div>
-                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--dark);">Local Support</div>
-                        </div>
-                    </div>
-                </div>
+$faqs = [
+    ["Do you move goods from {$cityName} to Mumbai or Navi Mumbai?",
+     "Yes. Moves between {$cityName} and Mumbai or Navi Mumbai work in both directions. Call us with both addresses and the date, and we will explain how the pickup and delivery will be arranged and what it will cost."],
+    ["How long does a move between {$cityName} and Mumbai take?",
+     "It depends mainly on the road distance and on whether the truck carries only your goods. You get an expected delivery date in writing before the goods are loaded, and a tracking number to check the status."],
+    ["Can you move my car or bike to or from {$cityName}?",
+     "Yes. Cars travel in covered carriers and bikes can go with your household goods. Existing scratches and the fuel level are noted on an inspection report at pickup and checked again at delivery."],
+    ["Is the survey free for a move in {$cityName}?",
+     "Yes. If a visit is not practical, the survey can be done on a video call. You walk us through the rooms and we give you a written price based on what we see."],
+];
+?>
+<?= view('Modules\Template\Views\page_hero', [
+    'crumbs'  => [['Locations', site_url('city')], [$stateName, site_url('city/' . $stateSlug)], [$cityName, null]],
+    'heading' => 'Packers and movers in <em>' . $city . '</em>',
+    'lead'    => 'Moving to or from ' . $cityName . ', ' . $stateName . '? We handle the packing, the truck and the paperwork, with a written price before anything is packed.',
+]) ?>
 
-                <!-- 2. Services in This City -->
-                <div style="background: #ffffff; padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 35px;">
-                    <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 25px;">Services Available in <?= esc($cityName) ?></h3>
-                    
-                    <div class="form-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                        <?php foreach ((new \Modules\Services\Models\ServiceModel())->getAll() as $svc): ?>
-                        <a href="<?= site_url('services/' . $svc['slug']) ?>" style="display: block; padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md); color: inherit;">
-                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid <?= esc($svc['icon']) ?>"></i></div>
-                            <h4 style="font-weight: 700; margin-bottom: 8px;"><?= esc($svc['title']) ?></h4>
-                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0;"><?= esc($svc['desc']) ?></p>
+<section class="ag-page">
+    <div class="container ag-layout">
+        <div class="ag-article">
+            <div class="ag-prose ag-article-body">
+                <h2 id="moving">Moving to or from <?= $city ?></h2>
+                <p><?= esc($company3 ?? '') ?> is a packing and moving company based in Airoli, Navi Mumbai, working since <?= esc($startYear ?? '') ?>. We move homes, offices and vehicles between <?= $city ?> and Mumbai, Navi Mumbai, Thane and other cities in India. The way a move is done is the same wherever it starts or ends: we look at the goods first, give the price in writing, pack everything properly, and deliver to your door.</p>
+                <p>If your move starts in <?= $city ?>, call us with the addresses and the date. We will tell you plainly how the pickup will be arranged, what the price includes, and how long the goods are likely to take on the road.</p>
+
+                <h2 id="how">How a move from <?= $city ?> works</h2>
+                <ol class="ag-steps">
+                    <li><b>Tell us about the move</b>What is moving, from where in <?= $city ?>, to where, and when. Photos on WhatsApp help.</li>
+                    <li><b>Free survey and written quote</b>In person or on a video call. The quote lists packing material, labour, transport and any extras.</li>
+                    <li><b>Packing and loading</b>Each carton is numbered and listed on an inventory you sign. Furniture is wrapped and dismantled where needed.</li>
+                    <li><b>Transport and tracking</b>For moves out of <?= $city ?>, you get an expected delivery date and a tracking number.</li>
+                    <li><b>Delivery</b>Goods are unloaded, furniture is placed and put back together, and you check everything against the inventory.</li>
+                </ol>
+
+                <h2 id="local-or-long">Local and long-distance moves</h2>
+                <p>A move within <?= $city ?> is usually packed and delivered in a day, depending on the amount of goods and the buildings at both ends. A move between <?= $city ?> and another city, or another state, takes longer because the goods spend time on the road. For those, the packing is stronger, the load is tied down for the journey, and the paperwork travels with the truck: a consignment note and the inventory list.</p>
+                <p>Transit insurance is available for every move and covers accidental damage, collision, overturning or fire on the road. It is optional and quoted separately. Our <a href="<?= site_url('services/domestic-shifting') ?>">domestic shifting</a> page explains intercity moves in more detail.</p>
+
+                <h2 id="before">Before moving day</h2>
+                <ul class="ag-checks">
+                    <li>Ask your housing society in <?= $city ?>, and at the new address, about shifting hours, lift booking and any permission letter.</li>
+                    <li>Arrange the transfer of your gas connection. Gas cylinders cannot travel in the truck.</li>
+                    <li>Defrost the fridge 24 hours ahead and drain the washing machine.</li>
+                    <li>Keep cash, jewellery, documents and medicines with you, not on the truck.</li>
+                    <li>If a car or bike is going too, keep the fuel under 5 litres and copies of the RC and insurance ready.</li>
+                </ul>
+            </div>
+
+            <div class="ag-block">
+                <h2 class="ag-h2">Services in <em><?= $city ?></em></h2>
+                <div class="ag-grid ag-grid-2">
+                    <?php foreach ($services as $svc): ?>
+                        <a href="<?= site_url('services/' . $svc['slug']) ?>" class="ag-card">
+                            <span class="ag-card-ico"><i class="fa-solid <?= esc($svc['icon']) ?>"></i></span>
+                            <h3 class="ag-h3"><?= esc($svc['title']) ?></h3>
+                            <p><?= esc($svc['blurb']) ?></p>
                         </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <section class="ag-article-faq" id="faq" aria-labelledby="faq-title">
+                <h2 class="ag-h2" id="faq-title">Questions about moving in <?= $city ?></h2>
+                <div class="ag-faq">
+                    <?php foreach ($faqs as $i => [$q, $a]): ?>
+                        <details<?= $i === 0 ? ' open' : '' ?>>
+                            <summary><?= esc($q) ?></summary>
+                            <div><p><?= esc($a) ?></p></div>
+                        </details>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <?php if (!empty($nearbyCities)): ?>
+                <div class="ag-block ag-panel ag-panel-paper ag-panel-flat">
+                    <h2 class="ag-h3">Other cities in <?= $state ?></h2>
+                    <ul class="ag-chips">
+                        <?php foreach ($nearbyCities as $nc):
+                            $nName = is_array($nc) ? ($nc['nm'] ?? 'City') : (string) $nc;
+                        ?>
+                            <li><a href="<?= site_url('city/' . $stateSlug . '/' . city_slug($nName)) ?>" class="ag-chip"><i class="fa-solid fa-location-dot"></i> <?= esc($nName) ?></a></li>
                         <?php endforeach; ?>
-                    </div>
-                </div>
-
-                <!-- 3. Why Choose Us in City -->
-                <div style="background: #ffffff; padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 35px;">
-                    <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 20px;">Why Hire Us in <?= esc($cityName) ?>?</h3>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                            <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-top: 4px;"></i>
-                            <div><strong>Free Pre-Move Survey:</strong> In-person or digital video survey to give you an accurate, upfront estimate with no hidden costs.</div>
-                        </li>
-                        <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                            <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-top: 4px;"></i>
-                            <div><strong>Expert Packing Crew:</strong> Specialized packers trained to handle antique glassware, crockery, smart TVs, and heavy wooden furniture.</div>
-                        </li>
-                        <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                            <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-top: 4px;"></i>
-                            <div><strong>Live GPS Tracking:</strong> Track your consignment throughout transit from <?= esc($cityName) ?> to your destination address.</div>
-                        </li>
                     </ul>
+                    <p class="ag-muted"><a href="<?= site_url('city/' . $stateSlug) ?>" class="ag-textlink">All cities in <?= $state ?> <i class="fa-solid fa-arrow-right"></i></a></p>
                 </div>
-
-                <!-- 4. Nearby Cities -->
-                <?php if (!empty($nearbyCities)): ?>
-                    <div style="background: #ffffff; padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-                        <h4 style="font-weight: 800; font-size: 1.15rem; margin-bottom: 15px; color: var(--dark);">Other Nearby Cities in <?= esc($stateName) ?></h4>
-                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                            <?php foreach ($nearbyCities as $nc): 
-                                $nName = is_array($nc) ? ($nc['nm'] ?? 'City') : (string)$nc;
-                                $nSlug = city_slug($nName);
-                            ?>
-                                <a href="<?= site_url('city/' . $stateSlug . '/' . $nSlug) ?>" style="display: inline-block; padding: 6px 14px; background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 50px; font-size: 0.82rem; font-weight: 600; color: var(--text-main);">
-                                    <?= esc($nName) ?>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-            </div>
-
-            <!-- Sidebar Quick Inquiry Form -->
-            <div>
-                <div style="background: #ffffff; padding: 32px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.04); position: sticky; top: 90px;">
-                    <div style="text-align: center; margin-bottom: 20px;">
-                        <span class="section-badge" style="font-size: 0.78rem;">Fast Quote</span>
-                        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--dark);">Shifting in <?= esc($cityName) ?></h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;">Get exact cost estimate within 15 minutes</p>
-                    </div>
-
-                    <form class="ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="cityquoteresult" onsubmit="return false;">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="mtype" value="Shifting in <?= esc(mb_substr($cityName, 0, 30)) ?>">
-                        
-                        <div style="margin-bottom: 14px;">
-                            <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;">Your Name *</label>
-                            <input type="text" name="name" required placeholder="Full Name" class="form-control">
-                        </div>
-
-                        <div style="margin-bottom: 14px;">
-                            <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;">Phone Number *</label>
-                            <input type="tel" name="phone" required placeholder="Mobile Number" class="form-control">
-                        </div>
-
-                        <div style="margin-bottom: 14px;">
-                            <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;">Moving From</label>
-                            <input type="text" name="mfrom" value="<?= esc($cityName) ?>" class="form-control">
-                        </div>
-
-                        <div style="margin-bottom: 14px;">
-                            <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;">Moving To</label>
-                            <input type="text" name="mto" placeholder="Destination City" class="form-control">
-                        </div>
-
-                        <div style="margin-bottom: 18px;">
-                            <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;">Requirement</label>
-                            <textarea name="message" rows="3" maxlength="180" placeholder="Items (1BHK, 2BHK, Bike, Car...)" class="form-control"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;">
-                            <i class="fa-solid fa-calculator"></i> Get Free Quote
-                        </button>
-                        <div id="cityquoteresult"></div>
-                    </form>
-
-                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); text-align: center;">
-                        <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $whatsapp ?? $phone) ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #059669; font-weight: 700; font-size: 0.9rem;">
-                            <i class="fa-brands fa-whatsapp fa-lg"></i> Direct WhatsApp Inquiry
-                        </a>
-                    </div>
-                </div>
-            </div>
-
+            <?php endif; ?>
         </div>
+
+        <aside class="ag-aside">
+            <div class="ag-panel">
+                <h2 class="ag-h3">Quote for <?= $city ?></h2>
+                <p class="ag-muted">Leave your number and we will call you back with questions and a price.</p>
+                <form class="ag-form ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="cityquoteresult">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="mtype" value="Shifting in <?= esc(mb_substr($cityName, 0, 30)) ?>">
+                    <div class="ag-field"><input type="text" name="name" required placeholder="Your name" class="ag-input" autocomplete="name"></div>
+                    <div class="ag-field"><input type="tel" name="phone" required placeholder="Mobile number" class="ag-input" autocomplete="tel" inputmode="numeric"></div>
+                    <div class="ag-form-row ag-form-row-keep">
+                        <div class="ag-field"><input type="text" name="mfrom" value="<?= $city ?>" placeholder="Moving from" class="ag-input"></div>
+                        <div class="ag-field"><input type="text" name="mto" placeholder="Moving to" class="ag-input"></div>
+                    </div>
+                    <div class="ag-field"><textarea name="message" rows="3" maxlength="180" placeholder="What are you moving? (1BHK, 2BHK, car, bike...)" class="ag-input"></textarea></div>
+                    <button type="submit" class="ag-btn ag-btn-red"><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
+                    <div id="cityquoteresult" class="ag-form-result"></div>
+                </form>
+            </div>
+            <div class="ag-cta-card">
+                <h2 class="ag-h3">Prefer to talk?</h2>
+                <p>Call or send photos of your goods on WhatsApp.</p>
+                <a href="<?= esc($telLink) ?>" class="ag-btn ag-btn-gold"><i class="fa-solid fa-phone"></i> <span><?= esc($phone ?? '') ?></span></a>
+                <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>Ask on WhatsApp</span></a>
+            </div>
+        </aside>
     </div>
 </section>
+
+<script type="application/ld+json"><?= json_encode([
+    '@context'   => 'https://schema.org',
+    '@type'      => 'FAQPage',
+    'mainEntity' => array_map(fn ($f) => [
+        '@type'          => 'Question',
+        'name'           => $f[0],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
+    ], $faqs),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>

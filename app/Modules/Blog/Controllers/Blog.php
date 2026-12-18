@@ -42,7 +42,7 @@ class Blog extends BaseController
 
         $company = $this->comp['company3'] ?? '';
         $data['title']        = "Official Blog & Moving Guides | " . $company;
-        $data['description']  = "Latest moving tips, relocation guides, packing advice, and logistics updates from " . $company . ".";
+        $data['description']  = "Moving tips, packing advice and notes on shifting from " . $company . ".";
         $data['page']         = 'blog';
         $data['module']       = 'blog';
         $data['blogs']        = $blogs;

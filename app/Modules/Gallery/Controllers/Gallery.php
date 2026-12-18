@@ -18,7 +18,7 @@ class Gallery extends BaseController
 
         $company = $this->comp['company3'] ?? '';
         $data['title']       = "Photo Gallery | " . $company;
-        $data['description'] = "Explore visual highlights of our cargo handling, warehouse storage, specialized container fleets, and relocation operations at " . $company . ".";
+        $data['description'] = "Photos of packing, loading and delivery from real moves done by " . $company . ".";
         $data['page']        = 'photo-gallery';
         $data['module']      = 'gallery';
         $data['photos']      = $photos;
@@ -38,7 +38,7 @@ class Gallery extends BaseController
 
         $company = $this->comp['company3'] ?? '';
         $data['title']       = "Video Gallery | " . $company;
-        $data['description'] = "Watch our step-by-step cargo handling processes, transport safety standards, and relocation operations in action at " . $company . ".";
+        $data['description'] = "Short videos of packing and loading on moves done by " . $company . ".";
         $data['page']        = 'video-gallery';
         $data['module']      = 'gallery';
         $data['videos']      = $videos;

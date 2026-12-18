@@ -21,7 +21,7 @@ class Reviews extends BaseController
 
         $company = $this->comp['company3'] ?? '';
         $data['title']       = "Customer Reviews & Ratings | " . $company;
-        $data['description'] = "Detailed feedback and ratings from our satisfied clients. Read genuine reviews about our moving services at " . $company . ".";
+        $data['description'] = "Reviews and star ratings left by customers after moving with " . $company . ".";
         $data['page']        = 'reviews';
         $data['module']      = 'reviews';
         $data['reviews']     = $reviews;

@@ -16,7 +16,7 @@ $steps = [
         <div class="ag-road-wrap">
             <ol class="ag-signs">
                 <?php foreach ($steps as $i => $s): ?>
-                    <li class="ag-sign" data-reveal style="--d:<?= number_format($i * 0.12, 2) ?>s">
+                    <li class="ag-sign" data-reveal>
                         <div class="ag-sign-board">
                             <span class="ag-sign-km">KM <?= $i * 25 ?></span>
                             <i class="fa-solid <?= $s['icon'] ?>"></i>

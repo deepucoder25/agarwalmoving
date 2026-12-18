@@ -1,70 +1,49 @@
-<?php 
-$r = $review; 
+<?php
+$r = $review;
 $starsCount = (int) ($r->stars ?? 5);
 $pDate = !empty($r->posted_date) ? date('M d, Y', strtotime($r->posted_date)) : '';
-$photos = !empty($r->r_img) ? explode(',', $r->r_img) : [];
+$photos = !empty($r->r_img) ? array_filter(array_map('trim', explode(',', $r->r_img))) : [];
 ?>
-<div class="page-banner">
-    <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="bi bi-house-door-fill"></i> Home</a> / 
-            <a href="<?= site_url('reviews') ?>">Reviews</a> / 
-            <span>Customer Testimonial</span>
-        </div>
-        <h1>Customer Review</h1>
-    </div>
-</div>
+<?= view('Modules\Template\Views\page_hero', [
+    'crumbs'  => [['Reviews', site_url('reviews')], ['Review', null]],
+    'heading' => 'Review by <em>' . esc($r->name ?? 'a customer') . '</em>',
+    'lead'    => $pDate !== '' ? 'Posted on ' . $pDate : '',
+]) ?>
 
-<section class="section">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="rating text-warning fs-5">
-                            <?php for ($i = 1; $i <= 5; $i++): ?>
-                                <i class="bi bi-star<?= ($i <= $starsCount) ? '-fill' : '' ?>"></i>
-                            <?php endfor; ?>
-                        </div>
-                        <span class="text-muted small"><?= esc($pDate) ?></span>
-                    </div>
-
-                    <?php if (!empty($r->r_title) || !empty($r->city)): ?>
-                        <h4 class="fw-bold text-primary mb-3">
-                            <i class="bi bi-geo-alt-fill me-1"></i> <?= esc($r->city ?: $r->r_title) ?>
-                        </h4>
-                    <?php endif; ?>
-
-                    <p class="fs-5 text-secondary lh-lg mb-4">
-                        "<?= nl2br(esc($r->r_desc ?? '')) ?>"
-                    </p>
-
-                    <?php if (!empty($photos)): ?>
-                        <div class="d-flex gap-3 mb-4 flex-wrap">
-                            <?php foreach ($photos as $ph): ?>
-                                <?php if (!empty(trim($ph))): ?>
-                                    <img src="<?= base_url(trim($ph)) ?>" class="rounded-3 border shadow-sm" style="max-width: 140px; height: 100px; object-fit: cover;" alt="Review photo">
-                                <?php endif; ?>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="pt-4 border-top d-flex justify-content-between align-items-center flex-wrap gap-3">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold fs-5" style="width: 48px; height: 48px;">
-                                <?= esc(mb_strtoupper(mb_substr($r->name ?? 'C', 0, 1))) ?>
-                            </div>
-                            <div>
-                                <h6 class="fw-bold mb-0 text-dark"><?= esc($r->name ?? 'Customer') ?></h6>
-                                <span class="text-muted small">Verified Client</span>
-                            </div>
-                        </div>
-                        <a href="<?= site_url('reviews') ?>" class="btn btn-outline-primary rounded-pill">
-                            <i class="bi bi-arrow-left me-1"></i> View All Reviews
-                        </a>
-                    </div>
-                </div>
+<section class="ag-page">
+    <div class="container ag-narrow">
+        <article class="ag-panel">
+            <div class="ag-rcard-top">
+                <span class="ag-stars" role="img" aria-label="<?= $starsCount ?> out of 5 stars">
+                    <?php for ($i = 1; $i <= 5; $i++): ?>
+                        <i class="fa-<?= ($i <= $starsCount) ? 'solid' : 'regular' ?> fa-star"></i>
+                    <?php endfor; ?>
+                </span>
+                <small class="ag-muted"><?= esc($pDate) ?></small>
             </div>
-        </div>
+
+            <?php if (!empty($r->r_title) || !empty($r->city)): ?>
+                <h2 class="ag-rcard-place"><i class="fa-solid fa-location-dot"></i><?= esc($r->city ?: $r->r_title) ?></h2>
+            <?php endif; ?>
+
+            <p class="ag-quote-lg"><?= nl2br(esc($r->r_desc ?? '')) ?></p>
+
+            <?php if (!empty($photos)): ?>
+                <div class="ag-rcard-photos ag-rcard-photos-lg">
+                    <?php foreach ($photos as $ph): ?>
+                        <img src="<?= base_url($ph) ?>" alt="Photo shared by <?= esc($r->name ?? 'customer') ?>" loading="lazy">
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="ag-rcard-who ag-rcard-who-split">
+                <span class="ag-avatar ag-avatar-lg" aria-hidden="true"><?= esc(mb_strtoupper(mb_substr($r->name ?? 'C', 0, 1))) ?></span>
+                <div>
+                    <b><?= esc($r->name ?? 'Customer') ?></b>
+                    <small>Customer</small>
+                </div>
+                <a href="<?= site_url('reviews') ?>" class="ag-btn ag-btn-ghost"><i class="fa-solid fa-arrow-left"></i> <span>All reviews</span></a>
+            </div>
+        </article>
     </div>
 </section>

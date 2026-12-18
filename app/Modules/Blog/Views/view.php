@@ -1,94 +1,69 @@
-<?php 
-$post = !empty($query[0]) ? $query[0] : null; 
+<?php
+$post    = $query[0] ?? null;
 $dateStr = !empty($post->date) ? $post->date : (!empty($post->timestamp) ? date('M d, Y', strtotime($post->timestamp)) : '');
-$imgSrc = blog_image_url($post->image ?? null);
+$body    = $post->description ?? '';
+if ($body === strip_tags($body)) {
+    // Plain text keeps its line breaks
+    $body = '<p>' . nl2br(esc($body)) . '</p>';
+} else {
+    // Admin editor (Summernote) HTML: drop its inline styling so the post takes the site's design,
+    // keep a single page <h1> (the hero), and give every <h2> an id for "On this page".
+    $body = preg_replace('~\s(style|class|face|color|size)="[^"]*"~i', '', $body);
+    $body = preg_replace('~</?font\b[^>]*>~i', '', $body);
+    $body = preg_replace('~<(/?)h1\b~i', '<$1h2', $body);
+    $usedIds = [];
+    $body = preg_replace_callback('~<h2\b([^>]*)>(.*?)</h2>~is', function ($m) use (&$usedIds) {
+        $attrs = preg_replace('~\sid="[^"]*"~i', '', $m[1]);
+        $id    = preg_match('~\sid="([a-z0-9-]+)"~', $m[1], $idm) ? $idm[1]
+               : (trim(preg_replace('~[^a-z0-9]+~', '-', strtolower(html_entity_decode(strip_tags($m[2])))), '-') ?: 'section');
+        $base = $id;
+        for ($n = 2; isset($usedIds[$id]); $n++) {
+            $id = $base . '-' . $n;
+        }
+        $usedIds[$id] = true;
+        return '<h2 id="' . $id . '"' . $attrs . '>' . $m[2] . '</h2>';
+    }, $body);
+    // Tables from the editor scroll on small screens like the rest of the site
+    $body = preg_replace('~<table\b(?![^>]*ag-skip)~i', '<div class="ag-table-wrap"><table', $body);
+    $body = preg_replace('~</table>~i', '</table></div>', $body);
+}
+$imgUrl  = !empty($post->image) ? blog_image_url($post->image) : '';
+
+$top = $imgUrl !== ''
+    ? '<figure class="ag-feature-img"><img src="' . esc($imgUrl) . '" alt="' . esc($post->title ?? '') . '" width="1200" height="630" fetchpriority="high"></figure>'
+    : '';
+
+$sidenav = [];
+foreach ($recent_posts ?? [] as $p) {
+    $sidenav[] = [$p->title ?? '', site_url('blog/' . (!empty($p->slug) ? $p->slug : $p->b_id)), 'fa-newspaper', false];
+}
+$sidenav[] = ['All articles', site_url('blog'), 'fa-arrow-left', false];
 ?>
-<div class="page-banner">
-    <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="bi bi-house-door-fill"></i> Home</a> / 
-            <a href="<?= site_url('blog') ?>">Blog</a> / 
-            <span>Article Details</span>
-        </div>
-        <h1><?= esc($post->title ?? 'Blog Article') ?></h1>
-    </div>
-</div>
+<?= view('Modules\Template\Views\page_hero', [
+    'crumbs'  => [['Blog', site_url('blog')], [$post->title ?? 'Article', null]],
+    'heading' => esc($post->title ?? 'Article'),
+    'lead'    => $post->meta_desc ?? '',
+]) ?>
 
-<section class="section">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-lg-8">
-                <article class="card border-0 shadow-sm rounded-4 overflow-hidden p-4 p-md-5 bg-white">
-                    <?php if (!empty($post->image)): ?>
-                        <div class="mb-4 rounded-3 overflow-hidden">
-                            <img src="<?= $imgSrc ?>" 
-                                 alt="<?= esc($post->title ?? '') ?>" 
-                                 class="w-100 img-fluid rounded-3">
-                        </div>
-                    <?php endif; ?>
+<?= view('Modules\Template\Views\article', [
+    'top'          => $top,
+    'body'         => $body,
+    'published'    => $dateStr,
+    'author'       => $post->author ?? '',
+    'sidenav'      => $sidenav,
+    'sideTitle'    => 'More articles',
+    'phone'        => $phone ?? '',
+    'whatsapphtml' => $whatsapphtml ?? '',
+]) ?>
 
-                    <div class="d-flex flex-wrap align-items-center justify-content-between pb-3 mb-4 border-bottom text-muted small">
-                        <div class="d-flex gap-3">
-                            <?php if (!empty($dateStr)): ?>
-                                <span><i class="bi bi-calendar-event text-primary me-1"></i> <?= esc($dateStr) ?></span>
-                            <?php endif; ?>
-                            <?php if (!empty($post->author)): ?>
-                                <span><i class="bi bi-person-circle text-success me-1"></i> <?= esc($post->author) ?></span>
-                            <?php endif; ?>
-                            <?php if (!empty($post->views)): ?>
-                                <span><i class="bi bi-eye text-secondary me-1"></i> <?= (int)$post->views ?> Views</span>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-
-                    <h2 class="fw-bold fs-3 mb-4"><?= esc($post->title ?? '') ?></h2>
-
-                    <div class="blog-content lh-lg text-secondary">
-                        <?php // Admin editor ka HTML as-is; plain text ho to line breaks ?>
-                        <?php $body = $post->description ?? ''; ?>
-                        <?= $body === strip_tags($body) ? nl2br($body) : $body ?>
-                    </div>
-
-                    <div class="mt-5 pt-4 border-top d-flex justify-content-between align-items-center flex-wrap gap-3">
-                        <a href="<?= site_url('blog') ?>" class="btn btn-outline-primary rounded-pill">
-                            <i class="bi bi-arrow-left me-1"></i> Back to All Articles
-                        </a>
-                        <a href="<?= site_url('contact') ?>" class="btn btn-primary rounded-pill">
-                            <i class="bi bi-envelope-fill me-1"></i> Contact Us
-                        </a>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="col-lg-4">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h5 class="fw-bold fs-6 mb-3"><i class="bi bi-fire text-primary me-2"></i> Recent Posts</h5>
-                    <div class="d-flex flex-column gap-3">
-                        <?php if (!empty($recent_posts)): ?>
-                            <?php foreach ($recent_posts as $p): 
-                                $pSlug = !empty($p->slug) ? $p->slug : $p->b_id;
-                                $pDate = !empty($p->date) ? $p->date : (!empty($p->timestamp) ? date('M d, Y', strtotime($p->timestamp)) : '');
-                            ?>
-                                <div class="d-flex gap-3 align-items-center">
-                                    <div class="flex-grow-1">
-                                        <h6 class="fw-bold mb-1 fs-6">
-                                            <a href="<?= site_url('blog/' . $pSlug) ?>" class="text-dark text-decoration-none hover-primary">
-                                                <?= esc($p->title ?? '') ?>
-                                            </a>
-                                        </h6>
-                                        <?php if (!empty($pDate)): ?>
-                                            <span class="text-muted small"><?= esc($pDate) ?></span>
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-                <?= view('Modules\Blog\Views\sidebar') ?>
-            </div>
-        </div>
-    </div>
-</section>
+<script type="application/ld+json"><?= json_encode(array_filter([
+    '@context'      => 'https://schema.org',
+    '@type'         => 'BlogPosting',
+    'headline'      => $post->title ?? '',
+    'description'   => $post->meta_desc ?: mb_substr(trim(strip_tags($body)), 0, 160),
+    'image'         => $imgUrl ?: null,
+    'datePublished' => !empty($post->timestamp) ? date('c', strtotime($post->timestamp)) : null,
+    'author'        => ['@type' => 'Organization', 'name' => $post->author ?: ($company3 ?? '')],
+    'publisher'     => ['@type' => 'Organization', 'name' => $company3 ?? '', 'logo' => ['@type' => 'ImageObject', 'url' => base_url('assets/img/logo/logo.png')]],
+    'mainEntityOfPage' => current_url(),
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>

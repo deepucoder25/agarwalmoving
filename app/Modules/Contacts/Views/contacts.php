@@ -1,130 +1,66 @@
-<div class="page-banner">
-    <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a> / <span>Contact Us</span>
-        </div>
-        <h1>Contact Us For A Free Quote</h1>
-        <p>Have questions about moving dates, packing material, or pricing? Our team is available 24/7 to assist you.</p>
-    </div>
-</div>
+<?php
+$telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
+?>
+<?= view('Modules\Template\Views\page_hero', [
+    'crumbs'  => [['Contact', null]],
+    'heading' => 'Tell us about <em>your move</em>',
+    'lead'    => 'Send the details below, or call. We will ask a few questions about your goods, arrange a survey and send you a written price.',
+]) ?>
 
-<section class="section">
+<section class="ag-page">
     <div class="container">
-
         <?php if (!empty($success)): ?>
-            <div style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 16px 20px; border-radius: var(--radius-md); font-weight: 600; margin-bottom: 30px; display: flex; align-items: center; gap: 12px;">
-                <i class="fa-solid fa-circle-check fa-lg"></i>
-                <div><?= esc($success) ?></div>
-            </div>
+            <div class="ag-alert ag-alert-ok"><i class="fa-solid fa-circle-check"></i><div><?= esc($success) ?></div></div>
         <?php endif; ?>
-
         <?php if (!empty($error)): ?>
-            <div style="background: #fee2e2; color: #991b1b; padding: 16px 20px; border-radius: var(--radius-md); font-weight: 600; margin-bottom: 30px;">
-                <?= esc($error) ?>
-            </div>
+            <div class="ag-alert ag-alert-err"><i class="fa-solid fa-triangle-exclamation"></i><div><?= esc($error) ?></div></div>
         <?php endif; ?>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start;">
-            
-            <!-- Contact Form Card -->
-            <div style="background: #ffffff; padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
-                <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 8px;">Send An Inquiry</h3>
-                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 25px;">Fill out this quick form and we will call you with a detailed estimate.</p>
+        <div class="ag-split">
+            <div class="ag-panel">
+                <h2 class="ag-h2">Send an enquiry</h2>
+                <p class="ag-muted">Fields marked * are needed. The more you tell us, the closer the first estimate will be.</p>
 
-                <form id="contactform" class="ajax-form" data-url="<?= site_url('contacts/contact') ?>" data-result="contactformresults" onsubmit="return false;">
+                <form id="contactform" class="ag-form ajax-form" data-url="<?= site_url('contacts/contact') ?>" data-result="contactformresults">
                     <?= csrf_field() ?>
-                    <div class="form-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
-                        <div class="field-wrap">
-                            <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Your Name *</label>
-                            <input type="text" name="name" required placeholder="Full Name" class="form-control">
-                        </div>
-                        <div class="field-wrap">
-                            <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Phone Number *</label>
-                            <input type="tel" name="phone" required placeholder="Mobile Number (10 digits)" class="form-control">
-                        </div>
+                    <div class="ag-form-row">
+                        <div class="ag-field"><input type="text" name="name" required placeholder="Your name *" class="ag-input" autocomplete="name"></div>
+                        <div class="ag-field"><input type="tel" name="phone" required placeholder="Mobile number (10 digits) *" class="ag-input" autocomplete="tel" inputmode="numeric"></div>
                     </div>
-
-                    <div class="form-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
-                        <div class="field-wrap">
-                            <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Email Address</label>
-                            <input type="email" name="email" placeholder="you@domain.com" class="form-control">
-                        </div>
-                        <div class="field-wrap">
-                            <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Required Service</label>
-                            <select name="service" class="form-control">
+                    <div class="ag-form-row">
+                        <div class="ag-field"><input type="email" name="email" placeholder="Email address" class="ag-input" autocomplete="email"></div>
+                        <div class="ag-field">
+                            <select name="service" class="ag-input">
+                                <option value="">Service you need</option>
                                 <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
-                                <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
+                                    <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
-
-                    <div style="margin-bottom: 22px;" class="field-wrap">
-                        <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Moving Details / Message</label>
-                        <textarea name="message" rows="4" maxlength="180" placeholder="From (city), To (city), preferred date, approx items list..." class="form-control"></textarea>
+                    <div class="ag-field">
+                        <textarea name="message" rows="4" maxlength="180" placeholder="From and to city, date, rough list of items" class="ag-input"></textarea>
                     </div>
-
-                    <button type="submit" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem; width: 100%;">
-                        <i class="bi bi-send-fill"></i> Submit Inquiry Now
-                    </button>
-                    <div id="contactformresults" style="margin-top: 15px;"></div>
+                    <button type="submit" class="ag-btn ag-btn-red"><span>Send enquiry</span> <i class="fa-solid fa-paper-plane"></i></button>
+                    <div id="contactformresults" class="ag-form-result"></div>
                 </form>
             </div>
 
-            <!-- Contact Details & Info -->
-            <div>
-                <div style="background: #ffffff; padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 25px;">
-                    <h4 style="font-weight: 800; font-size: 1.2rem; margin-bottom: 20px; color: var(--dark);">Head Office & Support</h4>
-                    
-                    <div style="display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--dark);">Address</div>
-                            <div style="font-size: 0.9rem; color: var(--text-muted);"><?= esc($site->address) ?></div>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--dark);">Phone / Toll Free</div>
-                            <a href="tel:<?= esc($site->phone) ?>" style="font-size: 0.9rem; color: var(--primary); font-weight: 700;"><?= esc($site->phone) ?></a>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--dark);">Email Support</div>
-                            <a href="mailto:<?= esc($site->email) ?>" style="font-size: 0.9rem; color: var(--primary); font-weight: 700;"><?= esc($site->email) ?></a>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px; align-items: flex-start;">
-                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--dark);">Working Hours</div>
-                            <div style="font-size: 0.9rem; color: var(--text-muted);"><?= esc($site->workingHours) ?></div>
-                        </div>
-                    </div>
+            <div class="ag-aside">
+                <div class="ag-panel ag-panel-paper">
+                    <h2 class="ag-h3">Office and phone</h2>
+                    <ul class="ag-info">
+                        <li><span class="ag-info-ico"><i class="fa-solid fa-location-dot"></i></span><div><b>Address</b><span><?= esc($address ?? '') ?></span></div></li>
+                        <li><span class="ag-info-ico"><i class="fa-solid fa-phone"></i></span><div><b>Phone</b><a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></div></li>
+                        <li><span class="ag-info-ico"><i class="fa-regular fa-envelope"></i></span><div><b>Email</b><a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></div></li>
+                        <li><span class="ag-info-ico"><i class="fa-regular fa-clock"></i></span><div><b>Hours</b><span><?= esc($workingHours ?? '') ?></span></div></li>
+                    </ul>
                 </div>
 
-                <!-- WhatsApp Card -->
-                <div style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 25px; border-radius: var(--radius-lg); text-align: center;">
-                    <i class="fa-brands fa-whatsapp fa-3x" style="margin-bottom: 10px;"></i>
-                    <h4 style="font-weight: 800; font-size: 1.25rem; margin-bottom: 6px;">Chat Directly on WhatsApp</h4>
-                    <p style="font-size: 0.9rem; opacity: 0.92; margin-bottom: 16px;">Get quick quotes, share items photos, and confirm dates instantly.</p>
-                    <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $site->whatsapp) ?>" target="_blank" class="btn" style="background: #ffffff; color: #047857; font-weight: 800; padding: 12px 28px;">
-                        <i class="fa-brands fa-whatsapp"></i> Start WhatsApp Chat
-                    </a>
+                <div class="ag-cta-card">
+                    <h2 class="ag-h3">Prefer WhatsApp?</h2>
+                    <p>Send your moving date and a few photos of your goods. It is often the quickest way to get a first estimate.</p>
+                    <a href="<?= esc($whatsapphtml ?? '#') ?>" target="_blank" rel="noopener" class="ag-btn ag-btn-wa"><i class="fa-brands fa-whatsapp"></i> <span>Start a WhatsApp chat</span></a>
                 </div>
             </div>
         </div>

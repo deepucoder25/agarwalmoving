@@ -21,7 +21,7 @@ class Contacts extends BaseController
     public function index(): string
     {
         $data['title'] = "Contact Us | " . ($this->comp['company3'] ?? 'QuickRelocation');
-        $data['description'] = "Get in touch with " . ($this->comp['company3'] ?? 'QuickRelocation') . " for all your relocation and transportation needs. Call us at " . ($this->comp['phone'] ?? '') . ".";
+        $data['description'] = "Ask for a moving quote from " . ($this->comp['company3'] ?? 'Agarwal Moving') . ". Call " . ($this->comp['phone'] ?? '') . ".";
         $data['page'] = 'contact';
         $data['module'] = 'contacts';
         $data['view_file'] = 'contacts';
@@ -42,7 +42,7 @@ class Contacts extends BaseController
 
         if (!$this->validate($rules)) {
             $errors = $this->validator->getErrors();
-            $errorHtml = "<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'><ul style='margin-bottom:0; padding-left:18px;'>";
+            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><ul>";
             foreach ($errors as $err) {
                 $errorHtml .= "<li>" . esc($err) . "</li>";
             }
@@ -55,7 +55,7 @@ class Contacts extends BaseController
             return $this->response->setBody("1");
         }
 
-        return $this->response->setBody("<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'>Failed to submit booking enquiry. Please try again.</div>");
+        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
     }
 
     /**
@@ -68,7 +68,7 @@ class Contacts extends BaseController
 
         if (!$this->validate($rules)) {
             $errors = $this->validator->getErrors();
-            $errorHtml = "<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'><ul style='margin-bottom:0; padding-left:18px;'>";
+            $errorHtml = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><ul>";
             foreach ($errors as $err) {
                 $errorHtml .= "<li>" . esc($err) . "</li>";
             }
@@ -81,7 +81,7 @@ class Contacts extends BaseController
             return $this->response->setBody("1");
         }
 
-        return $this->response->setBody("<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'>Failed to submit inquiry. Please try again.</div>");
+        return $this->response->setBody("<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Your enquiry could not be sent. Please try again or call us.</div></div>");
     }
 
     private function enquiryRules(): array

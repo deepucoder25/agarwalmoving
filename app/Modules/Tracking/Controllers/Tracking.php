@@ -12,7 +12,7 @@ class Tracking extends BaseController
     {
         $company = $this->comp['company3'] ?? '';
         $data['title']       = "Track Your Shipment | " . $company;
-        $data['description'] = "Track your shipment with tracking number, LR number, or GR number. Get real-time updates of your household shifting or vehicle transportation.";
+        $data['description'] = "Check the status of your move with the tracking ID or LR number from your receipt.";
         $data['page']        = 'tracking';
         $data['module']      = 'tracking';
         $data['view_file']   = 'Modules\Tracking\Views\tracking';

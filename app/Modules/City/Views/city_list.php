@@ -1,48 +1,30 @@
-<div class="page-banner">
-    <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a> / 
-            <a href="<?= site_url('city') ?>">All States</a> / 
-            <span><?= esc($stateName) ?></span>
-        </div>
-        <h1>Packers & Movers in <?= esc($stateName) ?></h1>
-        <p>Verified, background-checked moving services connecting households and offices across <?= esc($stateName) ?>.</p>
-    </div>
-</div>
+<?= view('Modules\Template\Views\page_hero', [
+    'crumbs'  => [['Locations', site_url('city')], [$stateName, null]],
+    'heading' => 'Packers and movers in <em>' . esc($stateName) . '</em>',
+    'lead'    => 'House shifting, office moves and vehicle transport to and from cities in ' . $stateName . '. Choose your city to see the services and ask for a quote.',
+]) ?>
 
-<section class="section">
+<section class="ag-page">
     <div class="container">
-        <div class="section-header">
-            <span class="section-badge"><?= esc($stateName) ?> Moving Hubs</span>
-            <h2 class="section-title">Select Your City in <?= esc($stateName) ?></h2>
-            <p class="section-subtitle">Click your city for instant free price estimates, local shifting charges, and moving coordinators.</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 50px;">
-            <?php foreach ($cities as $c): 
-                $cityName = is_array($c) ? ($c['nm'] ?? 'City') : (string)$c;
-                $citySlug = city_slug($cityName);
+        <h2 class="ag-h2">Cities in <?= esc($stateName) ?></h2>
+        <div class="ag-grid ag-grid-4">
+            <?php foreach ($cities as $c):
+                $cityName = is_array($c) ? ($c['nm'] ?? 'City') : (string) $c;
             ?>
-                <a href="<?= site_url('city/' . $stateSlug . '/' . $citySlug) ?>" style="background: #ffffff; padding: 16px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: all 0.2s ease;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
-                        <span style="font-weight: 700; color: var(--dark); font-size: 0.95rem;"><?= esc($cityName) ?></span>
-                    </div>
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">&rarr;</span>
+                <a href="<?= site_url('city/' . $stateSlug . '/' . city_slug($cityName)) ?>" class="ag-tile">
+                    <span class="ag-tile-text"><b><?= esc($cityName) ?></b></span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
             <?php endforeach; ?>
         </div>
 
-        <!-- Other States Quick Navigation -->
-        <div style="background: #ffffff; padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 20px; color: var(--dark);">Other Major States Across India</h3>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <div class="ag-block ag-panel ag-panel-paper ag-panel-flat">
+            <h2 class="ag-h3">Other states</h2>
+            <ul class="ag-chips">
                 <?php foreach ($allStates as $st): ?>
-                    <a href="<?= site_url('city/' . $st['slug']) ?>" style="display: inline-block; padding: 8px 16px; background: var(--light-bg); border: 1px solid var(--border-color); border-radius: 50px; font-size: 0.88rem; font-weight: 600; color: var(--text-main);">
-                        <?= esc($st['name']) ?>
-                    </a>
+                    <li><a href="<?= site_url('city/' . $st['slug']) ?>" class="ag-chip<?= $st['slug'] === $stateSlug ? ' is-active' : '' ?>"><?= esc($st['name']) ?></a></li>
                 <?php endforeach; ?>
-            </div>
+            </ul>
         </div>
     </div>
 </section>

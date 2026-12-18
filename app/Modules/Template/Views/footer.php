@@ -111,9 +111,7 @@ $socials = [
 <!-- Quote Modal Component (Callable site-wide) -->
 <?= view('Modules\Contacts\Views\quotemodal') ?>
 
-<!-- Bootstrap 5 JS Bundle CDN -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= base_url('assets/js/form.js') ?>"></script>
+<script src="<?= base_url('assets/js/form.js') . '?v=' . filemtime(FCPATH . 'assets/js/form.js') ?>"></script>
 
 </body>
 </html>

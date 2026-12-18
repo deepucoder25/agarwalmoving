@@ -13,19 +13,19 @@ $ribbon  = (new \Modules\Services\Models\ServiceModel())->getAll();
             <p class="ag-hand ag-hello" data-reveal>Moving soon? You're in good hands
                 <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2,6 C20,4 40,12 50,32 M50,32 l-10,-3 M50,32 l2,-10"/></svg>
             </p>
-            <h1 data-reveal style="--d:.1s">
+            <h1 class="ag-d1" data-reveal>
                 We move your
                 <span class="ag-scribble">whole world
                     <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3,16 C60,6 120,4 180,10 S270,20 297,8"/></svg>
                 </span>
                 <br>with real care.
             </h1>
-            <p class="ag-hero-lead" data-reveal style="--d:.2s">
+            <p class="ag-hero-lead ag-d2" data-reveal>
                 Home, office, car and international relocation from Navi Mumbai &amp; Mumbai.
                 Packing, customs paperwork and doorstep delivery, handled by one team that picks up the phone.
             </p>
 
-            <div class="ag-hero-actions" data-reveal style="--d:.3s">
+            <div class="ag-hero-actions ag-d3" data-reveal>
                 <button type="button" class="ag-btn ag-btn-red" data-bs-toggle="modal" data-bs-target="#qteModal">
                     <span>Plan my move</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -35,7 +35,7 @@ $ribbon  = (new \Modules\Services\Models\ServiceModel())->getAll();
                 </a>
             </div>
 
-            <ul class="ag-hero-chips" data-reveal style="--d:.4s">
+            <ul class="ag-hero-chips ag-d4" data-reveal>
                 <li><i class="fa-solid fa-award"></i> Since <?= esc($startYear ?? '') ?></li>
                 <li><i class="fa-solid fa-earth-asia"></i> Domestic &amp; overseas</li>
                 <li><i class="fa-solid fa-shield-halved"></i> Insured transit</li>
@@ -43,9 +43,9 @@ $ribbon  = (new \Modules\Services\Models\ServiceModel())->getAll();
         </div>
 
         <!-- Luggage-tag quote form -->
-        <div class="ag-tag-wrap" data-reveal style="--d:.25s">
+        <div class="ag-tag-wrap ag-d25" data-reveal>
             <span class="ag-tag-string" aria-hidden="true"></span>
-            <form id="heroQuote" class="ag-tag ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="resultHeroQuote" onsubmit="return false;">
+            <form id="heroQuote" class="ag-tag ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="resultHeroQuote">
                 <?= csrf_field() ?>
                 <span class="ag-tag-hole" aria-hidden="true"></span>
                 <span class="ag-stamp" aria-hidden="true">FREE<br><small>QUOTE</small></span>

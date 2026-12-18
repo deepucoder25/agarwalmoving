@@ -66,8 +66,8 @@ class City extends BaseController
         $data = [
             'page'        => 'city',
             'module'      => 'city',
-            'title'       => "All India Service " . $this->comp['company3'],
-            'description' => $this->comp['company3'] . " is best packers and movers service provider across India.",
+            'title'       => "Packers and Movers Across India: States and Cities | " . $this->comp['company3'],
+            'description' => "Cities and states where " . $this->comp['company3'] . " moves homes, offices and vehicles.",
             'view_file'   => 'Modules\City\Views\states',
             'states'      => $this->allStates,
         ];
@@ -87,8 +87,8 @@ class City extends BaseController
         $data = [
             'page'        => 'city',
             'module'      => 'city',
-            'title'       => $this->comp['company3'] . " in " . $stateName,
-            'description' => $this->comp['company3'] . " in " . $stateName . ". Top rated packers and movers services.",
+            'title'       => "Packers and Movers in " . $stateName . ": Cities We Cover | " . $this->comp['company3'],
+            'description' => "Packers and movers in " . $stateName . ": pick your city to see services and get a quote from " . $this->comp['company3'] . ".",
             'view_file'   => 'Modules\City\Views\city_list',
             'stateSlug'   => $stateSlug,
             'stateName'   => $stateName,
@@ -120,13 +120,13 @@ class City extends BaseController
         if ($cityName === null) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
-        $nearbyCities = array_slice($cities, 0, 8);
+        $nearbyCities = array_slice(array_values(array_filter($cities, fn ($c) => $c['nm'] !== $cityName)), 0, 8);
 
         $data = [
             'page'         => 'city',
             'module'       => 'city',
-            'title'        => "Best Packers and Movers in {$cityName}, {$stateName} | " . $this->comp['company3'],
-            'description'  => "Hire top-rated packers and movers in {$cityName}, {$stateName}. " . $this->comp['company3'] . " offers reliable household shifting and vehicle transport services at affordable rates.",
+            'title'        => "Packers and Movers in {$cityName}, {$stateName}: Home & Vehicle Shifting | " . $this->comp['company3'],
+            'description'  => "Packers and movers in {$cityName}, {$stateName}. " . $this->comp['company3'] . " handles home shifting and vehicle transport, with a written quote before packing.",
             'view_file'    => 'Modules\City\Views\city_view',
             'stateSlug'    => $stateSlug,
             'citySlug'     => $citySlug,

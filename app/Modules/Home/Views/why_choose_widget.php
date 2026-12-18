@@ -18,7 +18,7 @@ $advantages = [
         </div>
         <ol class="ag-promises">
             <?php foreach ($advantages as $i => $w): ?>
-                <li class="ag-promise" data-reveal style="--d:<?= number_format($i * 0.06, 2) ?>s">
+                <li class="ag-promise" data-reveal>
                     <span class="ag-promise-no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <div>
                         <h3><?= esc($w['title']) ?></h3>

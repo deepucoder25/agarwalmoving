@@ -1,14 +1,19 @@
-<section style="padding: 80px 0; text-align: center;">
+<section class="ag-404">
     <div class="container">
-        <p aria-hidden="true" style="margin: 0; color: var(--primary); font-size: clamp(5rem, 18vw, 8rem); font-weight: 800; line-height: 1;">404</p>
-        <h1 style="margin: 20px 0 12px;">Page not found</h1>
-        <p style="max-width: 520px; margin: 0 auto 28px; color: #5d6678; line-height: 1.7; overflow-wrap: anywhere;">
+        <p class="ag-404-code" aria-hidden="true">404</p>
+        <h1>Page not found</h1>
+        <p>
             <?php if (ENVIRONMENT !== 'production') : ?>
                 <?= nl2br(esc($errorMessage ?? '')) ?>
             <?php else : ?>
-                <?= esc(lang('Errors.sorryCannotFind')) ?>
+                The page you asked for is not here. It may have moved, or the link may be wrong.
             <?php endif; ?>
         </p>
-        <a href="<?= site_url('/') ?>" class="btn btn-secondary">Go to homepage</a>
+        <a href="<?= site_url('/') ?>" class="ag-btn ag-btn-red"><span>Go to the homepage</span> <i class="fa-solid fa-house"></i></a>
+        <ul class="ag-chips">
+            <li><a class="ag-chip" href="<?= site_url('services') ?>"><i class="fa-solid fa-truck"></i> Services</a></li>
+            <li><a class="ag-chip" href="<?= site_url('tracking') ?>"><i class="fa-solid fa-location-crosshairs"></i> Track shipment</a></li>
+            <li><a class="ag-chip" href="<?= site_url('contact') ?>"><i class="fa-solid fa-phone"></i> Contact us</a></li>
+        </ul>
     </div>
 </section>

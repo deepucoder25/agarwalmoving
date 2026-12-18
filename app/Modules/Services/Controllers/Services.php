@@ -12,7 +12,7 @@ class Services extends BaseController
     {
         $serviceModel = new ServiceModel();
 
-        $data['title']       = "Our Relocation Services | " . $this->comp['company3'];
+        $data['title']       = "Packers and Movers Services in Navi Mumbai & Mumbai | " . $this->comp['company3'];
         $data['description'] = "Home relocation, domestic & international moving, office & corporate shifting, car transport, cargo, luggage delivery and storage from " . $this->comp['company3'] . ".";
         $data['page']        = 'services';
         $data['module']      = 'services';
@@ -31,8 +31,9 @@ class Services extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
-        $data['title']       = $service['title'] . " | " . $this->comp['company3'];
-        $data['description'] = $service['desc'] . " Reliable service provided by " . $this->comp['company3'] . ".";
+        $seo = $serviceModel->getSeo($service['slug']);
+        $data['title']       = ($seo[0] ?? $service['title']) . " | " . $this->comp['company3'];
+        $data['description'] = $seo[1] ?? ($service['desc'] . " From " . $this->comp['company3'] . ", Navi Mumbai.");
         $data['page']        = 'services';
         $data['module']      = 'services';
         $data['view_file']   = 'Modules\Services\Views\service_detail';

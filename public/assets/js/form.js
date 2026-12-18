@@ -1,40 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Inject custom validation styles
-    if (!document.getElementById("validation-custom-styles")) {
-        const style = document.createElement("style");
-        style.id = "validation-custom-styles";
-        style.innerHTML = `
-            .input-error-highlight {
-                border: 2px solid #ff3333 !important;
-                box-shadow: 0 0 10px rgba(255, 51, 51, 0.5) !important;
-                transition: all 0.3s ease-in-out !important;
-            }
-            .field-error-msg {
-                color: #ff3333 !important;
-                font-size: 0.75rem !important;
-                font-weight: bold !important;
-                margin-top: 5px !important;
-                margin-bottom: 5px !important;
-                text-align: left !important;
-                padding-left: 10px !important;
-                display: flex !important;
-                align-items: center !important;
-                gap: 5px !important;
-                animation: fieldErrorFadeIn 0.3s ease-out !important;
-            }
-            .field-wrap .field-ico {
-                top: 14px !important;
-            }
-            .field-wrap.top-ico .field-ico {
-                top: 14px !important;
-            }
-            @keyframes fieldErrorFadeIn {
-                from { opacity: 0; transform: translateY(-5px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(style);
-    }
 
     // Attach submit handler to ALL forms with class .ajax-form
     document.querySelectorAll(".ajax-form").forEach(form => {
@@ -63,17 +27,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 const errorDiv = document.createElement("div");
                 errorDiv.className = "field-error-msg";
-                errorDiv.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${message}`;
+                errorDiv.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${message}`;
                 
                 // Find the wrapper (either .field-wrap, .form-group, or parent)
                 const wrapper = inputEl.closest(".field-wrap") || inputEl.closest(".form-group") || inputEl.parentElement;
-                
-                // Force wrap if wrapper is a flex container
-                const computedStyle = window.getComputedStyle(wrapper);
-                if (computedStyle.display === "flex") {
-                    wrapper.style.flexWrap = "wrap";
-                }
-                
                 // Append inside the wrapper
                 wrapper.appendChild(errorDiv);
             }
@@ -113,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Show loader
             if (resultBox) {
-                resultBox.innerHTML = "<p style='color:orange; font-weight:bold; font-size:0.9rem; padding: 10px;'>Please wait...</p>";
+                resultBox.innerHTML = "<p class='ag-form-wait'>Sending, please wait...</p>";
             }
 
             fetch(url, {
@@ -128,11 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(data => {
 
                 if (data.trim() === "1") {
-                    data = `
-                        <div class='alert alert-success' style='margin-top: 15px;'>
-                        <p style='color:green; font-weight:bold; margin-bottom: 0;'>Thank you! Your request has been submitted successfully.</p>
-                        </div>
-                    `;
+                    data = "<div class='ag-alert ag-alert-ok'><i class='fa-solid fa-circle-check'></i><div>Thank you. We have your request and will call you shortly.</div></div>";
                     form.reset();
                 }
 
@@ -143,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .catch(err => {
                 if (resultBox) {
-                    resultBox.innerHTML = "<p style='color:red; font-weight:bold;'>Something went wrong! Please refresh the page and try again.</p>";
+                    resultBox.innerHTML = "<div class='ag-alert ag-alert-err'><i class='fa-solid fa-triangle-exclamation'></i><div>Something went wrong. Please refresh the page and try again, or call us.</div></div>";
                 }
             });
 
@@ -199,6 +152,180 @@ document.addEventListener("DOMContentLoaded", function () {
     on(W, 'resize', kick, { passive: true });
     onScroll();
 
+    /* Reset buttons also clear the form's result and field errors */
+    $$('[data-clear-result]').forEach(function (b) {
+        on(b, 'click', function () {
+            var r = doc.getElementById(b.getAttribute('data-clear-result'));
+            if (r) r.innerHTML = '';
+            if (b.form) {
+                $$('.field-error-msg', b.form).forEach(function (m) { m.parentNode.removeChild(m); });
+                $$('.input-error-highlight', b.form).forEach(function (m) { m.classList.remove('input-error-highlight'); });
+            }
+        });
+    });
+
+    /* Modals: data-bs-toggle="modal" opens, data-bs-dismiss="modal", backdrop or Esc closes */
+    var openModal = null, lastFocus = null, backdrop = null;
+    function modalOpen(m) {
+        if (!m || openModal === m) return;
+        if (openModal) modalClose(openModal, true);
+        lastFocus = doc.activeElement;
+        openModal = m;
+        backdrop = doc.createElement('div');
+        backdrop.className = 'modal-backdrop fade';
+        body.appendChild(backdrop);
+        body.classList.add('modal-open');
+        m.classList.add('is-open');
+        placeAll(fields.filter(function (f) { return m.contains(f.el); }));   // its labels were measured while hidden
+        m.removeAttribute('aria-hidden');
+        m.setAttribute('aria-modal', 'true');
+        m.setAttribute('role', 'dialog');
+        void m.offsetWidth;
+        m.classList.add('show');
+        backdrop.classList.add('show');
+        setTimeout(function () { var f = m.querySelector('input:not([type="hidden"]), select, textarea, button'); if (f) f.focus(); }, reduce ? 0 : 200);
+    }
+    function modalClose(m, quick) {
+        if (!m || openModal !== m) return;
+        openModal = null;
+        m.classList.remove('show');
+        var bd = backdrop; backdrop = null;
+        if (bd) bd.classList.remove('show');
+        setTimeout(function () {
+            m.classList.remove('is-open');
+            m.setAttribute('aria-hidden', 'true');
+            m.removeAttribute('aria-modal');
+            if (bd && bd.parentNode) bd.parentNode.removeChild(bd);
+            if (!openModal) body.classList.remove('modal-open');
+        }, quick || reduce ? 0 : 300);
+        if (!quick && lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    on(doc, 'click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-bs-toggle="modal"]') : null;
+        if (t) { e.preventDefault(); modalOpen(doc.querySelector(t.getAttribute('data-bs-target') || t.getAttribute('href'))); return; }
+        if (!openModal) return;
+        if (e.target === openModal || (e.target.closest && e.target.closest('[data-bs-dismiss="modal"]'))) modalClose(openModal);
+    });
+    on(doc, 'keydown', function (e) { if (e.key === 'Escape' && openModal) modalClose(openModal); });
+
+    /* Close buttons for alerts: data-hide="id" */
+    on(doc, 'click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-hide]') : null;
+        var t = b && doc.getElementById(b.getAttribute('data-hide'));
+        if (t) t.classList.add('is-hidden');
+    });
+
+    /* Review form: posts with photos, then adds the new card to the list */
+    function esc(v) { var d = doc.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; }
+    function alertHtml(tone, icon, msg) { return '<div class="ag-alert ag-alert-' + tone + '"><i class="fa-solid ' + icon + '"></i><div>' + msg + '</div></div>'; }
+    function reviewCard(r) {
+        var n = parseInt(r.stars, 10) || 5, stars = '', mail = '';
+        for (var i = 1; i <= 5; i++) stars += '<i class="fa-' + (i <= n ? 'solid' : 'regular') + ' fa-star"></i>';
+        if (r.email) {
+            var p = String(r.email).split('@'), u = p[0], dm = p[1] || '';
+            mail = u.length > 3 ? u.substr(0, 2) + new Array(u.length - 2).join('*') + u.slice(-1) + '@' + dm : '***@' + dm;
+        }
+        var el = doc.createElement('article');
+        el.className = 'ag-card ag-rcard is-new';
+        el.setAttribute('data-stars', n);
+        el.innerHTML =
+            '<div class="ag-rcard-top"><span class="ag-stars" role="img" aria-label="' + n + ' out of 5 stars">' + stars + '</span><span class="ag-rcard-new">Just now</span></div>' +
+            (r.city ? '<h3 class="ag-rcard-place"><i class="fa-solid fa-location-dot"></i>' + esc(r.city) + '</h3>' : '') +
+            '<p class="ag-rcard-text">' + esc(r.r_desc) + '</p>' +
+            '<div class="ag-rcard-who"><span class="ag-avatar" aria-hidden="true">' + esc((r.name || 'C').charAt(0).toUpperCase()) + '</span>' +
+            '<div><b>' + esc(r.name || 'Customer') + '</b><small>' + esc(mail) + '</small></div></div>';
+        return el;
+    }
+    $$('form.ag-review-form').forEach(function (form) {
+        var box = doc.getElementById(form.getAttribute('data-result'));
+        var btn = form.querySelector('[type="submit"]');
+        on(form, 'submit', function (e) {
+            e.preventDefault();
+            var need = ['name', 'email', 'review'].filter(function (k) { var f = form.elements[k]; return !f || !f.value.trim(); });
+            if (need.length) { box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', 'Please fill in your name, email and review.'); return; }
+            var fd = new FormData(form);
+            fd.append('ajax', '1');
+            btn.disabled = true;
+            box.innerHTML = '<p class="ag-form-wait">Sending your review...</p>';
+            fetch(form.getAttribute('data-url'), { method: 'POST', body: fd, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (res) { return res.json(); })
+                .then(function (d) {
+                    btn.disabled = false;
+                    if (d.status !== 'success') { box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', esc(d.message || 'Your review could not be sent.')); return; }
+                    var msg = esc(d.message || 'Thank you. Your review has been posted.');
+                    box.innerHTML = alertHtml('ok', 'fa-circle-check', msg);
+                    var page = doc.getElementById('pageSuccessAlert'), txt = doc.getElementById('pageSuccessText');
+                    if (page && txt) { txt.innerHTML = msg; page.classList.remove('is-hidden'); }
+                    var list = doc.getElementById('reviewsList'), empty = doc.getElementById('initialEmptyAlert');
+                    if (empty) empty.classList.add('is-hidden');
+                    if (list && d.review) list.insertBefore(reviewCard(d.review), list.firstChild);
+                    form.reset();
+                    setTimeout(function () {
+                        modalClose(doc.getElementById('reviewModal'));
+                        box.innerHTML = '';
+                    }, 1400);
+                })
+                .catch(function () {
+                    btn.disabled = false;
+                    box.innerHTML = alertHtml('err', 'fa-triangle-exclamation', 'Your review could not be sent. Please try again.');
+                });
+        });
+    });
+
+    /* Shipment tracking */
+    var track = doc.getElementById('trackingForm');
+    if (track) {
+        var tLoad = doc.getElementById('trackingLoader'), tErr = doc.getElementById('trackingError'),
+            tRes = doc.getElementById('trackingResult'), tBtn = track.querySelector('[type="submit"]');
+        var setText = function (id, v) { var el = doc.getElementById(id); if (el) el.textContent = v || '-'; };
+        var showErr = function (msg) { tErr.textContent = msg; tErr.classList.remove('is-hidden'); };
+        on(track, 'submit', function (e) {
+            e.preventDefault();
+            var val = track.elements.trackingNumber.value.trim();
+            if (!val) { showErr('Please enter your tracking ID or LR number.'); return; }
+            tLoad.classList.remove('is-hidden');
+            tErr.classList.add('is-hidden');
+            tRes.classList.add('is-hidden');
+            tBtn.disabled = true;
+            fetch(track.getAttribute('data-url'), { method: 'POST', body: new FormData(track), headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (res) { return res.json(); })
+                .then(function (d) {
+                    tLoad.classList.add('is-hidden');
+                    tBtn.disabled = false;
+                    if (d.status !== 'success' || !d.main) { showErr(d.message || 'We could not find that number.'); return; }
+                    var m = d.main;
+                    setText('resLrNo', m.lr_no || m.tracking_id || val);
+                    setText('resCustomer', m.c_name);
+                    setText('resFrom', m.ship_from);
+                    setText('resTo', m.ship_to);
+                    setText('resDeliveryDate', m.ex_del_date);
+                    var tl = doc.getElementById('timelineList'), steps = d.timeline || [];
+                    tl.innerHTML = '';
+                    if (!steps.length) tl.innerHTML = '<li class="is-last"><p>We have your booking. Updates will show here once the goods are on the move.</p></li>';
+                    steps.forEach(function (s, i) {
+                        var li = doc.createElement('li');
+                        if (i === steps.length - 1) li.className = 'is-last';
+                        li.innerHTML = '<div class="ag-tl-top"><b>' + esc(s.place || 'Update') + '</b><small>' + esc((s.date || '') + ' ' + (s.time || '')) + '</small></div>' +
+                            '<p>' + esc(s.remarks || 'Status updated.') + '</p>';
+                        tl.appendChild(li);
+                    });
+                    tRes.classList.remove('is-hidden');
+                })
+                .catch(function () {
+                    tLoad.classList.add('is-hidden');
+                    tBtn.disabled = false;
+                    showErr('Tracking details could not be loaded. Please try again.');
+                });
+        });
+    }
+
+    /* Broken images fall back to their data-fallback picture */
+    $$('img[data-fallback]').forEach(function (img) {
+        function swap() { var f = img.getAttribute('data-fallback'); img.removeAttribute('data-fallback'); if (f) img.src = f; }
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) swap();
+        else on(img, 'error', swap);
+    });
+
     /* Back to top */
     $$('.ag-to-top').forEach(function (a) {
         on(a, 'click', function (e) { e.preventDefault(); W.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
@@ -222,7 +349,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var notes = box.querySelector('.ag-notes-track').children;
         if (notes.length < 2) return;
         var sec = box.closest('section') || doc;
-        var pos = 0, hover = false, held = false, last = 0, visible = true, dragX = 0, dragStart = 0, moved = false;
+        var pos = 0, hover = false, held = false, last = 0, visible = !('IntersectionObserver' in W), dragX = 0, dragStart = 0, moved = false;
         function half() { return notes[notes.length / 2].offsetLeft - notes[0].offsetLeft; }
         function step() { return notes[1].offsetLeft - notes[0].offsetLeft; }
         function idle() { return Date.now() - last > 3000; }
@@ -279,9 +406,10 @@ document.addEventListener("DOMContentLoaded", function () {
         s = (s || '').replace(/\s+/g, ' ').trim();
         return s && s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s;
     }
-    function place(f) {
-        var el = f.el, cs = W.getComputedStyle(el), s = f.label.style;
-        if (!el.offsetWidth) return;                              // hidden (closed modal): ResizeObserver retries
+    function measure(f) {                                         // reads only
+        var el = f.el;
+        if (!el.offsetWidth) return null;                         // hidden (closed modal): ResizeObserver retries
+        var cs = W.getComputedStyle(el);
         var x = el.offsetLeft + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
         var y = el.tagName === 'TEXTAREA'
             ? el.offsetTop + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4) / 2
@@ -289,15 +417,27 @@ document.addEventListener("DOMContentLoaded", function () {
         var bg = cs.backgroundColor, ph = f.color;
         if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') bg = '#fff';
         if (!ph) { try { ph = W.getComputedStyle(el, '::placeholder').color; } catch (e) {} }
-        s.setProperty('--fl-x', x + 'px');
-        s.setProperty('--fl-y', y + 'px');
-        s.setProperty('--fl-top', el.offsetTop + 'px');
-        s.setProperty('--fl-bg', bg);
-        if (ph && ph !== 'transparent' && ph !== 'rgba(0, 0, 0, 0)') s.setProperty('--fl-color', ph);
-        s.fontFamily = cs.fontFamily;
-        s.fontSize = cs.fontSize;
-        s.maxWidth = Math.max(40, el.offsetWidth - (x - el.offsetLeft) - 14) + 'px';
+        return { x: x, y: y, top: el.offsetTop, bg: bg, ph: ph, ff: cs.fontFamily, fs: cs.fontSize, mw: Math.max(40, el.offsetWidth - (x - el.offsetLeft) - 14) };
     }
+    function apply(f, v) {                                        // writes only
+        if (!v) return;
+        var s = f.label.style;
+        s.setProperty('--fl-x', v.x + 'px');
+        s.setProperty('--fl-y', v.y + 'px');
+        s.setProperty('--fl-top', v.top + 'px');
+        s.setProperty('--fl-bg', v.bg);
+        if (v.ph && v.ph !== 'transparent' && v.ph !== 'rgba(0, 0, 0, 0)') s.setProperty('--fl-color', v.ph);
+        s.fontFamily = v.ff;
+        s.fontSize = v.fs;
+        s.maxWidth = v.mw + 'px';
+    }
+    function placeAll(list) {                                     // all reads first, then all writes: one layout pass
+        var vals = list.map(measure);
+        list.forEach(function (f, i) { apply(f, vals[i]); });
+    }
+    var flRO = 'ResizeObserver' in W ? new ResizeObserver(function (entries) {
+        placeAll(entries.map(function (en) { return en.target.agFl; }).filter(Boolean));
+    }) : null;
     function state(f) {
         f.box.classList.toggle('ag-fl-filled', f.el.value !== '');
         f.box.classList.toggle('ag-fl-focus', doc.activeElement === f.el);
@@ -312,7 +452,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!text) return;
 
         var box = el.parentElement, label = doc.createElement('span');
-        if (W.getComputedStyle(box).position === 'static') box.style.position = 'relative';
         label.className = 'ag-fl-label';
         label.setAttribute('aria-hidden', 'true');
         label.textContent = text;
@@ -327,7 +466,9 @@ document.addEventListener("DOMContentLoaded", function () {
         ['focus', 'blur', 'input', 'change'].forEach(function (ev) { on(el, ev, function () { state(f); }); });
         if (el.form && !el.form.agFl) { el.form.agFl = true; on(el.form, 'reset', function () { setTimeout(function () { fields.forEach(state); }); }); }
         fields.push(f);
-        place(f); state(f);
-        if ('ResizeObserver' in W) new ResizeObserver(function () { place(f); }).observe(el);
+        state(f);
+        el.agFl = f;
+        if (flRO) flRO.observe(el);                              // first callback places every label in one batch
     });
+    if (!flRO) placeAll(fields);
 })();

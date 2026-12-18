@@ -9,8 +9,8 @@ class About extends BaseController
 {
     public function index(): string
     {
-        $data['title']       = "About Us | " . $this->comp['company3'];
-        $data['description'] = "Learn more about " . $this->comp['company3'] . ", our legacy, infrastructure, expert team, mission, and vision in the packing and moving industry.";
+        $data['title']       = "About Us: Packers and Movers in Navi Mumbai since " . $this->comp['startYear'] . " | " . $this->comp['company3'];
+        $data['description'] = $this->comp['company3'] . " has packed and moved homes, offices and vehicles from Navi Mumbai since " . $this->comp['startYear'] . ". How we started and how a move with us works.";
         $data['page']        = 'about';
         $data['module']      = 'about';
         $data['view_file']   = 'Modules\About\Views\about';
@@ -20,8 +20,8 @@ class About extends BaseController
 
     public function choose(): string
     {
-        $data['title']       = "Why Choose Us | " . $this->comp['company3'];
-        $data['description'] = "Discover why customers trust " . $this->comp['company3'] . " for safe, reliable, and transparently priced shifting, vehicle transport, and corporate relocation services.";
+        $data['title']       = "Why Choose Us: Written Prices, Insured Moves | " . $this->comp['company3'];
+        $data['description'] = "What you get on every move with " . $this->comp['company3'] . ", how to compare moving quotes, and warning signs to watch for when hiring any mover.";
         $data['page']        = 'why-choose-us';
         $data['module']      = 'about';
         $data['view_file']   = 'Modules\About\Views\why_choose_us';
@@ -31,8 +31,8 @@ class About extends BaseController
 
     public function faqs(): string
     {
-        $data['title']       = "Frequently Asked Questions (FAQs) | " . $this->comp['company3'];
-        $data['description'] = "Get answers to common queries about packing and shifting charges, transit insurance, delivery timeline, tracking, and restricted items at " . $this->comp['company3'] . ".";
+        $data['title']       = "Packers and Movers FAQs: Price, Insurance, Moving Day | " . $this->comp['company3'];
+        $data['description'] = "Answers on moving charges, the free survey, payment, moving day, transit insurance, items we cannot carry, storage, car transport and moving abroad.";
         $data['page']        = 'faqs';
         $data['module']      = 'about';
         $data['view_file']   = 'Modules\About\Views\faqs';
@@ -40,15 +40,10 @@ class About extends BaseController
         return Template::layout2($data);
     }
 
-    public function testimonials(): string
+    public function testimonials()
     {
-        $data['title']       = "Customer Reviews & Testimonials | " . $this->comp['company3'];
-        $data['description'] = "Read genuine client testimonials and feedback about " . $this->comp['company3'] . " home shifting, vehicle transportation, and office relocation services.";
-        $data['page']        = 'testimonials';
-        $data['module']      = 'about';
-        $data['view_file']   = 'Modules\About\Views\testimonials';
-
-        return Template::layout2($data);
+        // Customer feedback lives on the Reviews page (real, approved reviews from the database)
+        return redirect()->to(site_url('reviews'), 301);
     }
 
     public function privacy(): string

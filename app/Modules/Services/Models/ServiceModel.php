@@ -114,6 +114,29 @@ class ServiceModel extends Model
     ];
 
     /**
+     * Search titles and descriptions for each service page: [title, description].
+     */
+    protected array $seo = [
+        'home-relocation'               => ['Home Shifting in Mumbai & Navi Mumbai: Packers and Movers', 'House shifting from Navi Mumbai and Mumbai: how packing, loading and delivery work, what decides the price, and a checklist for moving day.'],
+        'domestic-shifting'             => ['Intercity Household Shifting from Mumbai Across India', 'Moving from Mumbai to Pune, Bengaluru, Delhi or any city: road and rail options, transit, paperwork and delivery explained.'],
+        'fragile-item-moving'           => ['Fragile Item Packing and Moving: Glass, TV, Mirrors', 'How crockery, glassware, mirrors, TVs and appliances are packed and loaded so they arrive in one piece, and what to do if something breaks.'],
+        'fine-art-moving'               => ['Fine Art and Painting Movers in Mumbai', 'Packing paintings, prints, sculptures and antiques: acid-free wrap, wooden crates, damp protection and insurance for artworks.'],
+        'office-relocation'             => ['Office Relocation in Mumbai & Navi Mumbai', 'Office shifting with weekend moves, desk-by-desk labelling, IT care and a planning timeline that keeps downtime short.'],
+        'corporate-shifting'            => ['Corporate Relocation and Employee Shifting Services', 'Employee relocation for HR teams: one coordinator, quotes that follow your relocation policy, company billing and clear updates.'],
+        'car-transportation'            => ['Car and Bike Transport in Covered Carriers from Mumbai', 'Send your car or bike to another city in a covered carrier: preparation, inspection report, documents and re-registration explained.'],
+        'international-moving-services' => ['International Movers from Mumbai: Sea and Air Freight', 'Moving abroad from Mumbai: export packing, customs documents, sea or air freight, what not to send, and moving back to India.'],
+        'courier-and-cargo-services'    => ['Courier and Cargo Services from Navi Mumbai', 'Send parcels, single items and commercial cargo within India and abroad, with doorstep pickup, secure packing and tracking.'],
+        'luggage-delivery'              => ['Luggage Delivery for Students and Job Moves', 'Send your bags ahead instead of paying excess baggage: doorstep pickup, secure packing and delivery to hostels, PGs and new homes.'],
+        'warehouse-storage-services'    => ['Household and Business Storage in Navi Mumbai', 'Short and long-term storage for household goods, office furniture, stock and records, with packing, inventory and delivery.'],
+    ];
+
+    /** [title, description] for a service page, or null. */
+    public function getSeo(string $slug): ?array
+    {
+        return $this->seo[$slug] ?? null;
+    }
+
+    /**
      * Old URLs from the previous service list, kept working.
      */
     protected array $aliases = [

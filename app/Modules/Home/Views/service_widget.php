@@ -8,7 +8,7 @@
 
         <div class="ag-svc-grid">
             <?php foreach ($services as $i => $srv): ?>
-                <a href="<?= site_url('services/' . $srv['slug']) ?>" class="ag-svc" data-reveal style="--d:<?= number_format(($i % 4) * 0.06, 2) ?>s">
+                <a href="<?= site_url('services/' . $srv['slug']) ?>" class="ag-svc" data-reveal>
                     <div class="ag-svc-head">
                         <span class="ag-svc-icon"><i class="fa-solid <?= esc($srv['icon']) ?>"></i></span>
                         <h3><?= esc($srv['title']) ?></h3>

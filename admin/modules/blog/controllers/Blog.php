@@ -153,8 +153,8 @@ class Blog extends MX_Controller
                 {
                     $config['width'] = $this->input->post('width');
                 }else{
-                    if ($image['image_width']>720)
-                        $config['width'] =720;
+                    if ($image['image_width']>1200)
+                        $config['width'] = 1200;
                 }
                 // image manipulation resizing 1
                 $config['source_image'] = './assets/temp/' . $image['file_name'];
