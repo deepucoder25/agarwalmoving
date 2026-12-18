@@ -8,9 +8,11 @@ use Modules\Template\Controllers\Template;
 class City extends BaseController
 {
     // Sirf Mumbai aur Maharashtra dikhte hain. Baaki states comment hain: wapas lane ke liye line uncomment karein.
-    private $allStates = [
+    private static array $allStates = [
         // ['slug' => 'delhi',           'name' => 'Delhi',           'code' => 'DL', 'cities_count' => '40+'],
-        ['slug' => 'mumbai',          'name' => 'Mumbai',          'code' => 'MUM',
+        // 'areas' => true: is list ke naam ek shahar ke local area hain (URL /packers-movers-in-malad).
+        // Baaki states ki cities main city hain (URL /packers-and-movers-in-pune).
+        ['slug' => 'mumbai',          'name' => 'Mumbai',          'code' => 'MUM', 'areas' => true,
          'blurb' => 'House, flat and office shifting across Mumbai: western suburbs, central and harbour line, and the island city.'],
         ['slug' => 'maharashtra',     'name' => 'Maharashtra',     'code' => 'MH',
          'blurb' => 'Moves between Mumbai or Navi Mumbai and other cities in the state, by road, with packing and vehicle transport.',
@@ -39,11 +41,131 @@ class City extends BaseController
     ];
 
     /**
+     * Active state = listed (not commented) in $allStates. Active states and their cities use SEO URLs:
+     *   state / main city list   /packers-and-movers-in-mumbai, /packers-and-movers-in-maharashtra
+     *   main city (Maharashtra)  /packers-and-movers-in-pune
+     *   local area (Mumbai)      /packers-movers-in-malad
+     * Inactive (commented) states keep the old /city/... URLs.
+     */
+    public static function isActive(string $stateSlug): bool
+    {
+        return in_array($stateSlug, array_column(self::$allStates, 'slug'), true);
+    }
+
+    /** True for a state whose list holds local areas (Mumbai) */
+    public static function isAreaState(string $stateSlug): bool
+    {
+        foreach (self::$allStates as $st) {
+            if ($st['slug'] === $stateSlug) {
+                return !empty($st['areas']);
+            }
+        }
+
+        return false;
+    }
+
+    /** URL path (no domain) of a city page, from its state and slug */
+    public static function cityPath(string $stateSlug, string $citySlug): string
+    {
+        if (!self::isActive($stateSlug)) {
+            return 'city/' . $stateSlug . '/' . $citySlug;
+        }
+
+        return (self::isAreaState($stateSlug) ? 'packers-movers-in-' : 'packers-and-movers-in-') . $citySlug;
+    }
+
+    /**
+     * /packers-and-movers-in-{slug}: a state / main city list first, else a main city (e.g. Pune).
+     */
+    public function statePage(string $slug)
+    {
+        $slug = strtolower(trim($slug));
+        if (self::isActive($slug)) {
+            return $this->state($slug);
+        }
+        $stateSlug = $this->findState($slug, false);
+        if ($stateSlug !== null) {
+            return $this->cityDetail($stateSlug, $slug);
+        }
+        $stateSlug = $this->findState($slug, true); // a Mumbai area typed in the main-city form
+        if ($stateSlug !== null) {
+            return redirect()->to(site_url(self::cityPath($stateSlug, $slug)), 301);
+        }
+        if (preg_match('/^[a-z-]+$/', $slug) && is_file(APPPATH . "Modules/City/Views/data/{$slug}.php")) {
+            return redirect()->to(site_url('city/' . $slug), 301); // inactive state
+        }
+
+        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+
+    /**
+     * /packers-movers-in-{area}: local areas only (Mumbai). A main city typed here moves to its own URL.
+     */
+    public function local(string $citySlug)
+    {
+        $citySlug  = strtolower(trim($citySlug));
+        $stateSlug = $this->findState($citySlug, true);
+        if ($stateSlug !== null) {
+            return $this->cityDetail($stateSlug, $citySlug);
+        }
+        $stateSlug = $this->findState($citySlug, false);
+        if ($stateSlug !== null) {
+            return redirect()->to(site_url(self::cityPath($stateSlug, $citySlug)), 301);
+        }
+
+        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+
+    /**
+     * Old /city/{state} and /{state}: active states move to the new URL (301), others stay here.
+     */
+    public function legacyState(string $stateSlug)
+    {
+        $stateSlug = strtolower(trim($stateSlug));
+        if (self::isActive($stateSlug)) {
+            return redirect()->to(state_url($stateSlug), 301);
+        }
+
+        return $this->state($stateSlug);
+    }
+
+    /**
+     * Old /city/{state}/{city}: moves to the new URL (301) when that URL opens the same page.
+     */
+    public function legacyCity(string $stateSlug, string $citySlug)
+    {
+        $stateSlug = strtolower(trim($stateSlug));
+        $citySlug  = strtolower(trim($citySlug));
+        if (self::isActive($stateSlug) && $this->findState($citySlug, self::isAreaState($stateSlug)) === $stateSlug) {
+            return redirect()->to(site_url(self::cityPath($stateSlug, $citySlug)), 301);
+        }
+
+        return $this->cityDetail($stateSlug, $citySlug);
+    }
+
+    /** First active state of the given kind (area list or main cities) whose list has this slug, or null */
+    private function findState(string $citySlug, bool $areas): ?string
+    {
+        foreach (self::$allStates as $st) {
+            if (!empty($st['areas']) !== $areas) {
+                continue;
+            }
+            foreach ($this->citiesOf($st['slug']) as $c) {
+                if (city_slug($c['nm']) === $citySlug) {
+                    return $st['slug'];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * State ke cities: Views/data/<state>.php se. Anjaan state par 404.
      */
     private function citiesOf(string $stateSlug): array
     {
-        $known    = in_array($stateSlug, array_column($this->allStates, 'slug'), true);
+        $known    = in_array($stateSlug, array_column(self::$allStates, 'slug'), true);
         $dataFile = APPPATH . "Modules/City/Views/data/{$stateSlug}.php";
         $hasFile  = preg_match('/^[a-z-]+$/', $stateSlug) && !in_array($stateSlug, ['cities', 'states'], true) && is_file($dataFile);
 
@@ -80,7 +202,7 @@ class City extends BaseController
                 $all = array_column($this->citiesOf($st['slug']), 'nm');
                 // featured na ho to data file ke saare active naam (Mumbai)
                 return $st + ['cities_count' => count($all), 'places' => $st['featured'] ?? $all];
-            }, $this->allStates),
+            }, self::$allStates),
         ];
 
         return Template::layout2($data);
@@ -104,7 +226,7 @@ class City extends BaseController
             'stateSlug'   => $stateSlug,
             'stateName'   => $stateName,
             'cities'      => $cities,
-            'allStates'   => $this->allStates,
+            'allStates'   => self::$allStates,
         ];
 
         return Template::layout2($data);

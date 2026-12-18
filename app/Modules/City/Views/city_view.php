@@ -69,7 +69,7 @@ $faqs = array_merge($faqs, [
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => site_url('/')],
         ['@type' => 'ListItem', 'position' => 2, 'name' => 'Locations', 'item' => site_url('city')],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $stateName, 'item' => site_url('city/' . $stateSlug)],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $stateName, 'item' => state_url($stateSlug)],
         ['@type' => 'ListItem', 'position' => 4, 'name' => $cityName, 'item' => (string) current_url()],
     ],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
@@ -272,14 +272,14 @@ $faqs = array_merge($faqs, [
                     <span class="ag-eyebrow">Nearby</span>
                     <h2 class="ag-cv-title">Other <?= $placeWord ?> in <em><?= $state ?></em></h2>
                 </div>
-                <a href="<?= site_url('city/' . $stateSlug) ?>" class="ag-textlink">All <?= $placeWord ?> in <?= $state ?> <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="<?= state_url($stateSlug) ?>" class="ag-textlink">All <?= $placeWord ?> in <?= $state ?> <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="ag-loc<?= $inMumbai ? '' : ' ag-loc-alt' ?>">
                 <ul class="ag-loc-boxes">
                     <?php foreach ($nearbyCities as $nc):
                         $nName = is_array($nc) ? ($nc['nm'] ?? 'City') : (string) $nc;
                     ?>
-                        <li><a href="<?= site_url('city/' . $stateSlug . '/' . city_slug($nName)) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($nName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
+                        <li><a href="<?= city_url($stateSlug, $nName) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($nName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>

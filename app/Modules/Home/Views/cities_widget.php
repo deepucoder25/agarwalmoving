@@ -27,7 +27,7 @@ $more = ['maharashtra' => 'Maharashtra', 'kerala' => 'Kerala', 'punjab' => 'Punj
                 <span>FROM</span><span>DESTINATION</span><span class="ag-hide-sm">MODE</span><span>STATUS</span>
             </div>
             <?php foreach ($routes as $i => $rt): ?>
-                <a href="<?= site_url('city/' . $rt['slug']) ?>" class="ag-board-row">
+                <a href="<?= state_url($rt['slug']) ?>" class="ag-board-row">
                     <span class="ag-board-from">NAVI MUMBAI</span>
                     <span class="ag-flap" data-flap="<?= esc(strtoupper($rt['name'])) ?>"><?= esc(strtoupper($rt['name'])) ?></span>
                     <span class="ag-board-mode ag-hide-sm"><?= esc($rt['mode']) ?></span>
@@ -39,7 +39,7 @@ $more = ['maharashtra' => 'Maharashtra', 'kerala' => 'Kerala', 'punjab' => 'Punj
         <div class="ag-board-more" data-reveal>
             <span class="ag-hand">also going to &rarr;</span>
             <?php foreach ($more as $slug => $name): ?>
-                <a href="<?= site_url('city/' . $slug) ?>"><?= esc($name) ?></a>
+                <a href="<?= state_url($slug) ?>"><?= esc($name) ?></a>
             <?php endforeach; ?>
             <a href="<?= site_url('city') ?>" class="ag-board-all">All locations <i class="fa-solid fa-arrow-right"></i></a>
         </div>

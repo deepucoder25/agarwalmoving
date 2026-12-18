@@ -50,8 +50,12 @@ foreach (['domestic-shifting', 'fragile-item-moving', 'fine-art-moving', 'corpor
 // Branch / City Routes (Packers & Movers)
 $routes->get('our-branches', '\Modules\City\Controllers\City::index');
 $routes->get('city', '\Modules\City\Controllers\City::index');
-$routes->get('city/(:segment)', '\Modules\City\Controllers\City::state/$1');
-$routes->get('city/(:segment)/(:segment)', '\Modules\City\Controllers\City::cityDetail/$1/$2');
+// SEO URLs: /packers-and-movers-in-mumbai (state / main city) and /packers-movers-in-malad (local city)
+$routes->get('packers-and-movers-in-(:segment)', '\Modules\City\Controllers\City::statePage/$1');
+$routes->get('packers-movers-in-(:segment)', '\Modules\City\Controllers\City::local/$1');
+// Old URLs: 301 to the new ones for active states, served as before for the rest
+$routes->get('city/(:segment)', '\Modules\City\Controllers\City::legacyState/$1');
+$routes->get('city/(:segment)/(:segment)', '\Modules\City\Controllers\City::legacyCity/$1/$2');
 
 // State Direct Routes (CI3 Pattern)
 $states = [
@@ -71,7 +75,7 @@ $states = [
     'tamil-nadu'
 ];
 foreach ($states as $st) {
-    $routes->get($st, '\Modules\City\Controllers\City::state/' . $st);
+    $routes->get($st, '\Modules\City\Controllers\City::legacyState/' . $st);
 }
 
 // Gallery Routes (Exact CI3 Pattern)

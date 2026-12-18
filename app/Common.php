@@ -43,6 +43,27 @@ if (!function_exists('blog_image_sm_url')) {
     }
 }
 
+if (!function_exists('state_url')) {
+    /** State / main city page: /packers-and-movers-in-mumbai (active states), else the old /city/{state} */
+    function state_url(string $stateSlug): string
+    {
+        return \Modules\City\Controllers\City::isActive($stateSlug)
+            ? site_url('packers-and-movers-in-' . $stateSlug)
+            : site_url('city/' . $stateSlug);
+    }
+}
+
+if (!function_exists('city_url')) {
+    /**
+     * City page: Mumbai area /packers-movers-in-malad, main city /packers-and-movers-in-pune,
+     * inactive state /city/{state}/{city}
+     */
+    function city_url(string $stateSlug, string $cityName): string
+    {
+        return site_url(\Modules\City\Controllers\City::cityPath($stateSlug, city_slug($cityName)));
+    }
+}
+
 if (!function_exists('city_slug')) {
     /** City name se URL-safe slug: "Ara (Bhojpur)" => "ara-bhojpur" */
     function city_slug(string $name): string

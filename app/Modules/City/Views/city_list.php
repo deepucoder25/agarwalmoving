@@ -13,7 +13,7 @@
                 <?php foreach ($cities as $c):
                     $cityName = is_array($c) ? ($c['nm'] ?? 'City') : (string) $c;
                 ?>
-                    <li><a href="<?= site_url('city/' . $stateSlug . '/' . city_slug($cityName)) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($cityName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
+                    <li><a href="<?= city_url($stateSlug, $cityName) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($cityName) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>
@@ -22,7 +22,7 @@
             <h2 class="ag-h3">Other locations</h2>
             <ul class="ag-chips">
                 <?php foreach ($allStates as $st): ?>
-                    <li><a href="<?= site_url('city/' . $st['slug']) ?>" class="ag-chip<?= $st['slug'] === $stateSlug ? ' is-active" aria-current="page' : '' ?>"><?= esc($st['name']) ?></a></li>
+                    <li><a href="<?= state_url($st['slug']) ?>" class="ag-chip<?= $st['slug'] === $stateSlug ? ' is-active" aria-current="page' : '' ?>"><?= esc($st['name']) ?></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>

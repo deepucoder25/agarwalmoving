@@ -19,13 +19,13 @@
                         <p><?= esc($st['blurb'] ?? '') ?></p>
                     </div>
                     <?php if ($st['cities_count'] > count($places)): ?>
-                        <a href="<?= site_url('city/' . $st['slug']) ?>" class="ag-textlink ag-loc-all">See all <?= (int) $st['cities_count'] ?> <?= $word ?> <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="<?= state_url($st['slug']) ?>" class="ag-textlink ag-loc-all">See all <?= (int) $st['cities_count'] ?> <?= $word ?> <i class="fa-solid fa-arrow-right"></i></a>
                     <?php endif; ?>
                 </div>
 
                 <ul class="ag-loc-boxes">
                     <?php foreach ($places as $p): ?>
-                        <li><a href="<?= site_url('city/' . $st['slug'] . '/' . city_slug($p)) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($p) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
+                        <li><a href="<?= city_url($st['slug'], $p) ?>"><span class="ag-loc-pin"><i class="fa-solid fa-location-dot"></i></span><span class="ag-loc-txt"><?= esc($p) ?></span><i class="fa-solid fa-arrow-right ag-loc-go" aria-hidden="true"></i></a></li>
                     <?php endforeach; ?>
                 </ul>
             </section>
