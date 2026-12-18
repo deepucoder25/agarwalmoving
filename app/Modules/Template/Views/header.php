@@ -33,7 +33,7 @@
     <meta name="og_title" property="og:title" content="<?= esc($title ?? '') ?>">
     <meta property="og:type" content="website">
     <meta name="og_site_name" property="og:site_name" content="<?= esc($company3 ?? '') ?>" />
-    <meta property="og:image" content="<?= esc($img ?? '') ?>" />
+    <meta property="og:image" content="<?= esc(!empty($img) ? $img : base_url('assets/img/logo/logo.png')) ?>" />
     <meta name="og_url" property="og:url" content="<?= esc($url ?? '') ?>" />
     <meta property="og:description" content="<?= esc($description ?? '') ?>" />
     <meta name="robots" content="<?= esc($robots ?? 'index, follow') ?>" />
@@ -150,7 +150,12 @@
     <!-- Font Awesome (fa-solid / fa-brands icons) -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
-    <!-- Custom Main Stylesheet -->
+    <!-- Fonts: display + body + handwritten accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
 <body>

@@ -13,7 +13,7 @@ class Services extends BaseController
         $serviceModel = new ServiceModel();
 
         $data['title']       = "Our Relocation Services | " . $this->comp['company3'];
-        $data['description'] = "Explore safe, reliable and affordable packing, moving, car transport, and warehouse services from " . $this->comp['company3'] . ".";
+        $data['description'] = "Home relocation, domestic & international moving, office & corporate shifting, car transport, cargo, luggage delivery and storage from " . $this->comp['company3'] . ".";
         $data['page']        = 'services';
         $data['module']      = 'services';
         $data['view_file']   = 'Modules\Services\Views\services';
@@ -45,7 +45,7 @@ class Services extends BaseController
     // CI3 method shortcuts
     public function homeShifting(): string
     {
-        return $this->detail('household-moving');
+        return $this->detail('home-relocation');
     }
 
     public function office(): string
@@ -55,26 +55,26 @@ class Services extends BaseController
 
     public function bike(): string
     {
-        return $this->detail('vehicle-transportation');
+        return $this->detail('car-transportation');
     }
 
     public function car(): string
     {
-        return $this->detail('vehicle-transportation');
+        return $this->detail('car-transportation');
     }
 
     public function packingMoving(): string
     {
-        return $this->detail('packing-moving');
+        return $this->detail('home-relocation');
     }
 
     public function loadingUnloading(): string
     {
-        return $this->detail('loading-unloading');
+        return $this->detail('home-relocation');
     }
 
     public function storage(): string
     {
-        return $this->detail('warehouse-storage');
+        return $this->detail('warehouse-storage-services');
     }
 }

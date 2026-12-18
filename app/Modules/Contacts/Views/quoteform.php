@@ -35,10 +35,9 @@
               <span class="select-label-custom">Select Service</span>
               <select name="mtype" class="form-select-custom">
                 <option value="" disabled selected>Select Service</option>
-                <option>Household Relocation</option>
-                <option>Office Relocation</option>
-                <option>Car/Bike Shifting</option>
-                <option>Warehousing</option>
+                <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
+                <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
+                <?php endforeach; ?>
               </select>
             </div>
             

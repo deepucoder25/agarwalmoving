@@ -1,89 +1,112 @@
-<footer class="site-footer">
+<?php
+$telLink = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
+$waLink  = $whatsapphtml ?? ('https://wa.me/' . preg_replace('/[^0-9]/', '', $whatsapp ?? ''));
+$footSrv = (new \Modules\Services\Models\ServiceModel())->getAll();
+$socials = [
+    'facebookhtml'  => 'fa-facebook-f',
+    'instagramhtml' => 'fa-instagram',
+    'twitterhtml'   => 'fa-x-twitter',
+    'linkedinhtml'  => 'fa-linkedin-in',
+    'youtubehtml'   => 'fa-youtube',
+    'waLink'        => 'fa-whatsapp',
+];
+?>
+<!-- Ticket CTA -->
+<section class="ag-ticket-zone">
     <div class="container">
-        <div class="footer-grid">
-            <!-- Brand -->
-            <div>
-                <div class="brand-logo" style="color: #fff; margin-bottom: 14px;">
-                    <div class="brand-icon"><i class="bi bi-box-seam"></i></div>
-                    <div><?= esc($company3 ?? '') ?></div>
-                </div>
-                <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; color: #94a3b8;"><?= esc($tagline ?? ($site->comp['tagline'] ?? '')) ?></p>
-                <div style="display: flex; gap: 10px;">
-                    <?php if (!empty($facebookhtml) && $facebookhtml !== '#'): ?>
-                        <a href="<?= esc($facebookhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-facebook"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($twitterhtml) && $twitterhtml !== '#'): ?>
-                        <a href="<?= esc($twitterhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-twitter-x"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($instagramhtml) && $instagramhtml !== '#'): ?>
-                        <a href="<?= esc($instagramhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-instagram"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($linkedinhtml) && $linkedinhtml !== '#'): ?>
-                        <a href="<?= esc($linkedinhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-linkedin"></i></a>
-                    <?php endif; ?>
-                </div>
+        <div class="ag-ticket" data-reveal>
+            <div class="ag-ticket-main">
+                <span class="ag-hand ag-ticket-note">no pressure, just a chat</span>
+                <h2>Ready when you are.</h2>
+                <p>Tell us where you're headed. We'll plan the rest: packing, paperwork, the truck and the timing.</p>
             </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Navigation</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('/') ?>" style="color: #cbd5e1;">Home</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('about') ?>" style="color: #cbd5e1;">About Us</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('why-choose-us') ?>" style="color: #cbd5e1;">Why Choose Us</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services') ?>" style="color: #cbd5e1;">All Services</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city') ?>" style="color: #cbd5e1;">All States & Cities</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('privacy-policy') ?>" style="color: #cbd5e1;">Privacy Policy</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('terms-and-conditions') ?>" style="color: #cbd5e1;">Terms & Conditions</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('contact') ?>" style="color: #cbd5e1;">Contact Us</a></p>
-            </div>
-
-            <!-- Services -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Services</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/household-moving') ?>" style="color: #cbd5e1;">Household Moving</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/office-relocation') ?>" style="color: #cbd5e1;">Office Shifting</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/vehicle-transportation') ?>" style="color: #cbd5e1;">Car & Bike Moving</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/warehouse-storage') ?>" style="color: #cbd5e1;">Warehouse Storage</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/packing-moving') ?>" style="color: #cbd5e1;">Packaging & Crating</a></p>
-            </div>
-
-            <!-- Top City Hubs -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Top Locations</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/delhi') ?>" style="color: #cbd5e1;">Delhi NCR</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/maharashtra') ?>" style="color: #cbd5e1;">Maharashtra</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/uttar-pradesh') ?>" style="color: #cbd5e1;">Uttar Pradesh</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/bihar') ?>" style="color: #cbd5e1;">Bihar Hub</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/karnataka') ?>" style="color: #cbd5e1;">Karnataka</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/west-bengal') ?>" style="color: #cbd5e1;">West Bengal</a></p>
-            </div>
-
-            <!-- Head Office -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Head Office</h4>
-                <p style="margin-bottom: 10px; font-size: 0.9rem; color: #cbd5e1;"><?= esc($address ?? '') ?></p>
-                <p style="margin-bottom: 10px;"><a <?= $phonehtml ?? '' ?> style="color: #ff4d4d; font-weight: 700;"><?= esc($phone ?? '') ?></a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= esc($mailhtml ?? '') ?>" style="color: #cbd5e1;"><?= esc($mail ?? '') ?></a></p>
-                <?php if (!empty($whatsapphtml)): ?>
-                <p style="margin-top: 15px;">
-                    <a href="<?= esc($whatsapphtml) ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-decoration: none;">
-                        <i class="bi bi-whatsapp"></i> WhatsApp Chat
-                    </a>
-                </p>
-                <?php endif; ?>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div>&copy; <?= date('Y') ?> <?= esc($company3 ?? '') ?>. All rights reserved.</div>
-            <div class="footer-legal-links" style="display: flex; gap: 15px; align-items: center;">
-                <a href="<?= site_url('privacy-policy') ?>" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Privacy Policy</a>
-                <span style="color: rgba(255,255,255,0.25);">|</span>
-                <a href="<?= site_url('terms-and-conditions') ?>" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Terms & Conditions</a>
+            <div class="ag-ticket-stub">
+                <a href="<?= esc($telLink) ?>" class="ag-ticket-phone"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
+                <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal"><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
             </div>
         </div>
     </div>
+</section>
+
+<footer class="ag-footer">
+    <div class="container ag-footer-grid">
+        <div class="ag-footer-about">
+            <a href="<?= site_url('/') ?>" class="ag-logo ag-logo-light">
+                <picture class="ag-logo-img">
+                    <img src="<?= base_url('assets/img/logo/logo.png') ?>" width="160" height="160" alt="<?= esc($company3 ?? '') ?> logo" loading="lazy">
+                </picture>
+            </a>
+            <p>Packing, moving and storage for homes and businesses, in India and abroad. On the road since <?= esc($startYear ?? '') ?>.</p>
+            <div class="ag-socials">
+                <?php foreach ($socials as $key => $icon): ?>
+                    <?php $url = $$key ?? '#'; $isSet = !empty($url) && $url !== '#'; ?>
+                    <a href="<?= esc($isSet ? $url : '#') ?>"<?= $isSet ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= esc(ucfirst(str_replace('html', '', $key))) ?>"><i class="fa-brands <?= $icon ?>"></i></a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <div>
+            <h3>Company</h3>
+            <ul class="ag-footer-list">
+                <li><a href="<?= site_url('about') ?>">About us</a></li>
+                <li><a href="<?= site_url('why-choose-us') ?>">Why choose us</a></li>
+                <li><a href="<?= site_url('reviews') ?>">Reviews</a></li>
+                <li><a href="<?= site_url('blog') ?>">Blog</a></li>
+                <li><a href="<?= site_url('photo-gallery') ?>">Gallery</a></li>
+                <li><a href="<?= site_url('faqs') ?>">FAQs</a></li>
+                <li><a href="<?= site_url('contact') ?>">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <ul class="ag-footer-list">
+                <?php foreach ($footSrv as $srv): ?>
+                    <li><a href="<?= site_url('services/' . $srv['slug']) ?>"><?= esc($srv['title']) ?></a></li>
+                <?php endforeach; ?>
+                <li><a href="<?= site_url('tracking') ?>">Track shipment</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Visit / Call</h3>
+            <address class="ag-footer-contact">
+                <p><i class="fa-solid fa-location-dot"></i> <?= esc($address ?? '') ?></p>
+                <p><i class="fa-solid fa-phone"></i> <a href="<?= esc($telLink) ?>"><?= esc($phone ?? '') ?></a></p>
+                <p><i class="fa-regular fa-envelope"></i> <a href="<?= esc($mailhtml ?? '') ?>"><?= esc($mail ?? '') ?></a></p>
+                <p><i class="fa-regular fa-clock"></i> <?= esc($workingHours ?? '') ?></p>
+            </address>
+        </div>
+    </div>
+
+    <div class="ag-wordmark" aria-hidden="true">AGARWAL MOVING</div>
+
+    <div class="ag-footer-bottom">
+        <div class="container ag-footer-bottom-inner">
+            <span>&copy; <?= date('Y') ?> <?= esc($company3 ?? '') ?>. All rights reserved.</span>
+            <span>
+                <a href="<?= site_url('privacy-policy') ?>">Privacy</a>
+                <a href="<?= site_url('terms-and-conditions') ?>">Terms</a>
+                <a href="#top" class="ag-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+            </span>
+        </div>
+    </div>
 </footer>
+
+<!-- Floating contact -->
+<div class="ag-floaters ag-floaters-left">
+    <a href="<?= esc($waLink) ?>" target="_blank" rel="noopener" class="ag-fl ag-fl-wa" aria-label="Chat on WhatsApp">
+        <span class="ag-fl-tip">Chat on WhatsApp</span><i class="fa-brands fa-whatsapp"></i>
+    </a>
+</div>
+<div class="ag-floaters">
+    <button type="button" class="ag-fl ag-fl-quote" aria-label="Get Quote" data-bs-toggle="modal" data-bs-target="#qteModal">
+        <span class="ag-fl-tip">Get free quote</span><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+    </button>
+    <a href="<?= esc($telLink) ?>" class="ag-fl ag-fl-call" aria-label="Call us">
+        <span class="ag-fl-tip">Call now</span><i class="fa-solid fa-phone"></i>
+    </a>
+</div>
 
 <!-- Quote Modal Component (Callable site-wide) -->
 <?= view('Modules\Contacts\Views\quotemodal') ?>

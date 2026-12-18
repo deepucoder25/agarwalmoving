@@ -50,6 +50,19 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="form-icon">
+                                <i class="fa-solid fa-truck-fast"></i>
+                                <select class="form-control" name="mtype">
+                                    <option value="">Choose a service</option>
+                                    <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
+                                        <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="form-group">
                     <div class="form-icon">

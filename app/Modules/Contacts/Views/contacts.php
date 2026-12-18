@@ -52,11 +52,9 @@
                         <div class="field-wrap">
                             <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px;">Required Service</label>
                             <select name="service" class="form-control">
-                                <option value="Household Moving">Household Moving</option>
-                                <option value="Office Relocation">Office Relocation</option>
-                                <option value="Vehicle Transport">Vehicle Transport</option>
-                                <option value="Warehouse Storage">Warehouse Storage</option>
-                                <option value="Packing & Unpacking">Packing & Unpacking</option>
+                                <?php foreach ((new \Modules\Services\Models\ServiceModel())->getTitles() as $svcTitle): ?>
+                                <option value="<?= esc($svcTitle) ?>"><?= esc($svcTitle) ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>

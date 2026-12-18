@@ -1,49 +1,80 @@
-<!-- Top Notification Bar -->
-<div class="site-topbar">
-    <div class="container topbar-flex">
-        <div>
-            <span><i class="fa-solid fa-phone"></i> <a <?= $phonehtml ?> style="color: #cbd5e1; font-weight: 600;"><?= esc($phone) ?></a></span> &nbsp;&bull;&nbsp; 
-            <span><i class="fa-solid fa-envelope"></i> <a href="<?= esc($mailhtml) ?>" style="color: #cbd5e1;"><?= esc($mail) ?></a></span> &nbsp;&bull;&nbsp; 
-            <span><i class="fa-solid fa-clock"></i> <?= esc($site->workingHours) ?></span>
-        </div>
-        <div>
-            <a href="<?= site_url('admin/login') ?>" style="color: #cbd5e1; font-size: 0.8rem; margin-right: 15px;"><i class="fa-solid fa-lock"></i> Admin</a>
-            <a href="<?= site_url('contact') ?>" style="color: #fff; font-weight: 700;">Get Free Estimate &rarr;</a>
+<?php
+$navServices = (new \Modules\Services\Models\ServiceModel())->getAll();
+$telLink     = 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? '');
+$page        = $page ?? '';
+$isActive    = static fn(bool $cond): string => $cond ? 'is-active' : '';
+?>
+<a class="ag-skip" href="#main">Skip to content</a>
+
+<!-- Top strip -->
+<div class="ag-strip">
+    <div class="container ag-strip-inner">
+        <p class="ag-strip-note"><span class="ag-dot"></span> Open 24x7 &middot; Airoli, Navi Mumbai</p>
+        <div class="ag-strip-links">
+            <a href="<?= esc($telLink) ?>"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
+            <a href="<?= esc($mailhtml ?? '') ?>" class="ag-hide-sm"><i class="fa-regular fa-envelope"></i> <?= esc($mail ?? '') ?></a>
+            <a href="<?= site_url('tracking') ?>" class="ag-hide-sm"><i class="fa-solid fa-location-crosshairs"></i> Track</a>
+            <?php if (!empty($facebookhtml) && $facebookhtml !== '#'): ?>
+                <a href="<?= esc($facebookhtml) ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <?php endif; ?>
+            <?php if (!empty($instagramhtml) && $instagramhtml !== '#'): ?>
+                <a href="<?= esc($instagramhtml) ?>" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <?php endif; ?>
         </div>
     </div>
 </div>
 
-<!-- Main Sticky Navigation Bar -->
-<nav class="site-navbar">
-    <div class="container navbar-flex">
-        <a href="<?= site_url('/') ?>" class="brand-logo">
-            <div class="brand-icon"><i class="fa-solid fa-cube"></i></div>
-            <div><?= esc($company3) ?></div>
+<!-- Navbar -->
+<header class="ag-nav" id="agNav">
+    <div class="container ag-nav-inner">
+        <a href="<?= site_url('/') ?>" class="ag-logo" aria-label="<?= esc($company3 ?? '') ?> home">
+            <picture class="ag-logo-img">
+                <img src="<?= base_url('assets/img/logo/logo.png') ?>" width="160" height="160" alt="<?= esc($company3 ?? '') ?> logo" fetchpriority="high">
+            </picture>
         </a>
 
-        <button class="mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+        <nav class="ag-menu" id="agMenu" aria-label="Main menu">
+            <div class="ag-menu-top">
+                <span class="ag-hand">Where to?</span>
+                <button type="button" class="ag-menu-x" aria-label="Close menu" data-ag-close><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul>
+                <li><a href="<?= site_url('/') ?>" class="<?= $isActive($page === 'home') ?>">Home</a></li>
+                <li><a href="<?= site_url('about') ?>" class="<?= $isActive($page === 'about') ?>">About</a></li>
+                <li class="ag-drop-wrap">
+                    <a href="<?= site_url('services') ?>" class="<?= $isActive(strpos($page, 'service') === 0) ?>" aria-haspopup="true">Services <i class="fa-solid fa-angle-down"></i></a>
+                    <div class="ag-drop">
+                        <p class="ag-drop-title">What are you moving?</p>
+                        <ul>
+                            <?php foreach ($navServices as $srv): ?>
+                                <li>
+                                    <a href="<?= site_url('services/' . $srv['slug']) ?>">
+                                        <i class="fa-solid <?= esc($srv['icon']) ?>"></i>
+                                        <span><?= esc($srv['title']) ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="<?= site_url('city') ?>" class="<?= $isActive($page === 'city') ?>">Locations</a></li>
+                <li><a href="<?= site_url('tracking') ?>" class="<?= $isActive($page === 'tracking') ?>">Tracking</a></li>
+                <li><a href="<?= site_url('reviews') ?>" class="<?= $isActive($page === 'reviews') ?>">Reviews</a></li>
+                <li><a href="<?= site_url('blog') ?>" class="<?= $isActive(strpos($page, 'blog') === 0) ?>">Blog</a></li>
+                <li><a href="<?= site_url('photo-gallery') ?>" class="<?= $isActive(strpos($page, 'gallery') !== false) ?>">Gallery</a></li>
+                <li><a href="<?= site_url('contact') ?>" class="<?= $isActive($page === 'contact') ?>">Contact</a></li>
+            </ul>
+            <a href="<?= esc($telLink) ?>" class="ag-menu-call"><i class="fa-solid fa-phone"></i> <?= esc($phone ?? '') ?></a>
+        </nav>
 
-        <ul class="nav-links">
-            <li><a href="<?= site_url('/') ?>" class="<?= ($page === 'home') ? 'active' : '' ?>">Home</a></li>
-            <li><a href="<?= site_url('about') ?>" class="<?= ($page === 'about') ? 'active' : '' ?>">About Us</a></li>
-            <li><a href="<?= site_url('services') ?>" class="<?= ($page === 'services') ? 'active' : '' ?>">Services</a></li>
-            <li><a href="<?= site_url('city') ?>" class="<?= ($page === 'city') ? 'active' : '' ?>">Cities / States</a></li>
-            <li><a href="<?= site_url('tracking') ?>" class="<?= ($page === 'tracking') ? 'active' : '' ?>">Tracking</a></li>
-            <li><a href="<?= site_url('blog') ?>" class="<?= (strpos($page, 'blog') === 0) ? 'active' : '' ?>">Blog</a></li>
-            <li><a href="<?= site_url('reviews') ?>" class="<?= ($page === 'reviews') ? 'active' : '' ?>">Reviews</a></li>
-            <li><a href="<?= site_url('photo-gallery') ?>" class="<?= (strpos($page, 'gallery') !== false) ? 'active' : '' ?>">Gallery</a></li>
-            <li><a href="<?= site_url('contact') ?>" class="<?= ($page === 'contact') ? 'active' : '' ?>">Contact Us</a></li>
-        </ul>
-
-        <div class="nav-actions" style="display: flex; gap: 12px; align-items: center;">
-            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $phone) ?>" class="btn" style="background: var(--primary-light); color: var(--primary); padding: 9px 18px; font-size: 0.88rem; font-weight: 700;">
-                <i class="fa-solid fa-phone"></i> Call Now
-            </a>
-            <a href="<?= site_url('contact') ?>" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.88rem;">
-                <i class="fa-solid fa-paper-plane"></i> Get Quote
-            </a>
+        <div class="ag-nav-cta">
+            <button type="button" class="ag-btn ag-btn-red ag-btn-sm" data-bs-toggle="modal" data-bs-target="#qteModal">
+                <span>Free Quote</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button type="button" class="ag-burger" aria-label="Open menu" aria-controls="agMenu" data-ag-open>
+                <span></span><span></span>
+            </button>
         </div>
     </div>
-</nav>
+</header>
+<div class="ag-scrim" data-ag-close></div>

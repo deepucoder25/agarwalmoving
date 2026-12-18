@@ -1,32 +1,32 @@
 <?php
 $advantages = [
-    ['icon' => 'fa-shield-halved', 'title' => '100% Insured Transit', 'desc' => 'Comprehensive transit insurance policy for complete peace of mind throughout the journey.'],
-    ['icon' => 'fa-clock', 'title' => 'On-Time Guarantee', 'desc' => 'Strict schedule compliance with live GPS updates and committed delivery windows.'],
-    ['icon' => 'fa-tags', 'title' => 'Transparent Rates', 'desc' => 'Zero hidden charges, upfront transparent quotes with no surprise toll or packaging costs.'],
-    ['icon' => 'fa-user-tie', 'title' => 'Trained & Verified Crew', 'desc' => 'Background-checked movers who handle delicate electronics, antiques, and heavy furniture.'],
-    ['icon' => 'fa-truck-fast', 'title' => 'Nationwide Container Fleet', 'desc' => 'Modern fleet of weatherproof enclosed container trucks connecting 500+ Indian cities.'],
-    ['icon' => 'fa-headset', 'title' => '24x7 Personal Support', 'desc' => 'A dedicated relocation officer assigned to guide you from pickup survey until final unboxing.'],
+    ['title' => 'Insured transit',         'desc' => 'Transit insurance options so your belongings are covered on the road and overseas.'],
+    ['title' => 'Dates we actually keep',  'desc' => 'Committed pickup and delivery dates, with updates at every stage of the move.'],
+    ['title' => 'Prices in writing',       'desc' => 'A clear written quote up front. No surprise packing or handling charges later.'],
+    ['title' => 'Careful, trained crew',   'desc' => 'Packers who know how to handle TVs, glassware, wardrobes and heavy furniture.'],
+    ['title' => 'Customs, sorted',         'desc' => 'For overseas moves we take care of documentation, customs and air or sea freight.'],
+    ['title' => 'A real person, 24x7',     'desc' => 'Call any time for bookings and updates and talk to our team, not a bot.'],
 ];
 ?>
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">Core Advantages</span>
-            <h2 class="section-title">Why Choose Us For Your Move?</h2>
-            <p class="section-subtitle">We combine proven field experience with modern logistics practices for a safe shifting experience.</p>
+<section class="ag-sec ag-why-sec">
+    <div class="container ag-why-grid">
+        <div class="ag-why-side">
+            <span class="ag-eyebrow ag-eyebrow-gold" data-reveal>04 &mdash; Why us</span>
+            <h2 data-reveal>Six promises<br>we <em>keep</em>.</h2>
+            <p class="ag-hand ag-why-note" data-reveal>the honest bits &darr;</p>
+            <button type="button" class="ag-btn ag-btn-gold" data-bs-toggle="modal" data-bs-target="#qteModal" data-reveal><span>Get free quote</span> <i class="fa-solid fa-arrow-right"></i></button>
         </div>
-        <div class="card-grid">
-            <?php foreach ($advantages as $w): ?>
-                <div style="background: #ffffff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; gap: 18px; align-items: flex-start;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
-                        <i class="fa-solid <?= $w['icon'] ?>"></i>
-                    </div>
+        <ol class="ag-promises">
+            <?php foreach ($advantages as $i => $w): ?>
+                <li class="ag-promise" data-reveal style="--d:<?= number_format($i * 0.06, 2) ?>s">
+                    <span class="ag-promise-no"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <div>
-                        <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px;"><?= $w['title'] ?></h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;"><?= $w['desc'] ?></p>
+                        <h3><?= esc($w['title']) ?></h3>
+                        <p><?= esc($w['desc']) ?></p>
                     </div>
-                </div>
+                    <i class="fa-solid fa-arrow-right ag-promise-arrow" aria-hidden="true"></i>
+                </li>
             <?php endforeach; ?>
-        </div>
+        </ol>
     </div>
 </section>

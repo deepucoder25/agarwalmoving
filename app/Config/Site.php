@@ -12,13 +12,13 @@ class Site extends BaseConfig
      * Sirf is EK jagah details change kijiye, pure project (Controller, Views, Header, Footer, Schema) me apply ho jayega!
      */
     public $comp = [
-        'company3'      => 'Agarwal International Movers',
-        'companydomain' => 'agarwalinternationalmovers.com',
+        'company3'      => 'Agarwal Moving',
+        'companydomain' => 'agarwalmoving.in',
         'phone'         => '+91 8107481397',
         'phonehtml'     => 'href="tel:+918107481397"',
         'mail'          => 'agarwalmovingmumbai@gmail.com',
         'mailhtml'      => 'mailto:agarwalmovingmumbai@gmail.com',
-        'replyToMail'   => 'info@agarwalinternationalmovers.com',
+        'replyToMail'   => 'info@agarwalmoving.in',
         'whatsapp'      => '918107481397',
         'whatsapphtml'  => 'https://wa.me/918107481397',
         'address'       => 'Plot No. 88, Shop No. 2, Kalash CHS Ltd, 50B, Sector 20 B, Airoli, Navi Mumbai, Maharashtra 400708, India',
@@ -43,9 +43,9 @@ class Site extends BaseConfig
 
         'tagline'       => 'Home, Office, Car & International Moves from Navi Mumbai',
         'workingHours'  => '24x7 Customer Care',
-        'facebookhtml'  => 'https://www.facebook.com/agarwal.international.movers.and.packers',
+        'facebookhtml'  => '#',
         'twitterhtml'   => '#',
-        'instagramhtml' => 'https://www.instagram.com/agarwalinternationalmovers/',
+        'instagramhtml' => '#',
         'linkedinhtml'  => '#',
         'youtubehtml'   => '#',
     ];

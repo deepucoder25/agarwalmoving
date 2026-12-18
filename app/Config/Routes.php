@@ -35,13 +35,17 @@ $routes->get('contacts/quotemodal', '\Modules\Contacts\Controllers\Contacts::quo
 $routes->get('our-services', '\Modules\Services\Controllers\Services::index');
 $routes->get('services', '\Modules\Services\Controllers\Services::index');
 $routes->get('services/(:segment)', '\Modules\Services\Controllers\Services::detail/$1');
-$routes->get('home-relocation', '\Modules\Services\Controllers\Services::detail/household-moving');
+$routes->get('home-relocation', '\Modules\Services\Controllers\Services::detail/home-relocation');
 $routes->get('office-relocation', '\Modules\Services\Controllers\Services::detail/office-relocation');
-$routes->get('bike-transportation', '\Modules\Services\Controllers\Services::detail/vehicle-transportation');
-$routes->get('car-transportation', '\Modules\Services\Controllers\Services::detail/vehicle-transportation');
-$routes->get('packing-and-moving', '\Modules\Services\Controllers\Services::detail/packing-moving');
-$routes->get('loading-unloading', '\Modules\Services\Controllers\Services::detail/loading-unloading');
-$routes->get('storage-services', '\Modules\Services\Controllers\Services::detail/warehouse-storage');
+$routes->get('bike-transportation', '\Modules\Services\Controllers\Services::detail/car-transportation');
+$routes->get('car-transportation', '\Modules\Services\Controllers\Services::detail/car-transportation');
+$routes->get('packing-and-moving', '\Modules\Services\Controllers\Services::detail/home-relocation');
+$routes->get('loading-unloading', '\Modules\Services\Controllers\Services::detail/home-relocation');
+$routes->get('storage-services', '\Modules\Services\Controllers\Services::detail/warehouse-storage-services');
+// Short URLs for the current service list
+foreach (['domestic-shifting', 'fragile-item-moving', 'fine-art-moving', 'corporate-shifting', 'international-moving-services', 'courier-and-cargo-services', 'luggage-delivery', 'warehouse-storage-services'] as $svc) {
+    $routes->get($svc, '\Modules\Services\Controllers\Services::detail/' . $svc);
+}
 
 // Branch / City Routes (Packers & Movers)
 $routes->get('our-branches', '\Modules\City\Controllers\City::index');

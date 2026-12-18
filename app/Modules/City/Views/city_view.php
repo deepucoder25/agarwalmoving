@@ -46,26 +46,13 @@
                     <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 25px;">Services Available in <?= esc($cityName) ?></h3>
                     
                     <div class="form-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                        <div style="padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid fa-house-chimney"></i></div>
-                            <h4 style="font-weight: 700; margin-bottom: 8px;">Household Shifting</h4>
-                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">Complete residential moving with multi-layer bubble wrap, cartons, and delicate electronics safety.</p>
-                        </div>
-                        <div style="padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid fa-briefcase"></i></div>
-                            <h4 style="font-weight: 700; margin-bottom: 8px;">Office Corporate Shifting</h4>
-                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">Low downtime corporate workplace relocation, server equipment, and modular furniture setup.</p>
-                        </div>
-                        <div style="padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid fa-car"></i></div>
-                            <h4 style="font-weight: 700; margin-bottom: 8px;">Car & Bike Transport</h4>
-                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">Covered container trailers and customized wooden crating for two-wheelers with door-to-door transit.</p>
-                        </div>
-                        <div style="padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid fa-warehouse"></i></div>
-                            <h4 style="font-weight: 700; margin-bottom: 8px;">Warehouse & Storage</h4>
-                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">24x7 CCTV guarded, moisture-controlled storage facilities with monthly flexible leasing terms.</p>
-                        </div>
+                        <?php foreach ((new \Modules\Services\Models\ServiceModel())->getAll() as $svc): ?>
+                        <a href="<?= site_url('services/' . $svc['slug']) ?>" style="display: block; padding: 20px; border: 1px solid var(--border-color); border-radius: var(--radius-md); color: inherit;">
+                            <div style="color: var(--primary); font-size: 1.4rem; margin-bottom: 10px;"><i class="fa-solid <?= esc($svc['icon']) ?>"></i></div>
+                            <h4 style="font-weight: 700; margin-bottom: 8px;"><?= esc($svc['title']) ?></h4>
+                            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin: 0;"><?= esc($svc['desc']) ?></p>
+                        </a>
+                        <?php endforeach; ?>
                     </div>
                 </div>
 

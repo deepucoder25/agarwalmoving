@@ -1,42 +1,39 @@
-<section class="section" style="background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-    <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; align-items: center;">
-            <div style="background: linear-gradient(135deg, #e0000f, #101010); border-radius: 20px; padding: 45px 35px; color: #fff;">
-                <span style="display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;">About Our Brand</span>
-                <h3 style="font-size: 2rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px;">Reliable & Careful Moving For 15+ Years</h3>
-                <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
-                    We believe moving should be exciting, not exhausting. Our trained crew, hydraulic lifters, and certified bubble packaging ensure zero-scratch delivery every time.
-                </p>
-                <div style="display: flex; gap: 30px;">
-                    <div>
-                        <div style="font-size: 1.8rem; font-weight: 800; color: #ff8080;">25,000+</div>
-                        <div style="font-size: 0.82rem; color: #94a3b8;">Happy Customers</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 1.8rem; font-weight: 800; color: #f0d870;">500+</div>
-                        <div style="font-size: 0.82rem; color: #94a3b8;">Cities Connected</div>
-                    </div>
+<?php
+$years = (int) preg_replace('/\D/', '', (string) ($experience ?? '0'));
+?>
+<section class="ag-sec ag-story">
+    <div class="container ag-story-grid">
+        <div class="ag-story-art" data-reveal>
+            <div class="ag-postcard">
+                <div class="ag-postcard-img">
+                    <i class="fa-solid fa-truck-moving ag-truck-drive"></i>
+                    <span class="ag-road-line"></span>
                 </div>
+                <p class="ag-hand">on the road since <?= esc($startYear ?? '') ?> &rarr;</p>
             </div>
-            <div>
-                <span class="section-badge">Our Mission & Values</span>
-                <h2 class="section-title" style="margin-bottom: 16px;">Dedicated To Complete Customer Satisfaction</h2>
-                <p style="color: var(--text-muted); font-size: 0.98rem; line-height: 1.8; margin-bottom: 20px;">
-                    Whether moving a single room or shifting an entire commercial headquarters, our dedicated relocation coordinators manage every milestone smoothly.
-                </p>
-                <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
-                    <li style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-weight: 600;">
-                        <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Free in-home or virtual pre-move survey
-                    </li>
-                    <li style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-weight: 600;">
-                        <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> High grade corrugated bubble wrapping
-                    </li>
-                    <li style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-weight: 600;">
-                        <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> On-time guaranteed doorstep delivery
-                    </li>
-                </ul>
-                <a href="<?= site_url('about') ?>" class="btn btn-primary">Read More About Us &rarr;</a>
+            <div class="ag-passport" aria-hidden="true">
+                <span>EST.</span>
+                <b><?= esc($startYear ?? '') ?></b>
+                <span>NAVI MUMBAI</span>
             </div>
+            <span class="ag-tape" aria-hidden="true"></span>
+        </div>
+
+        <div class="ag-story-copy">
+            <span class="ag-eyebrow" data-reveal>02 &mdash; Our story</span>
+            <h2 data-reveal>Started with one truck.<br><em>Now we cross borders.</em></h2>
+            <p data-reveal>
+                Our journey in the moving industry began in <?= esc($startYear ?? '') ?>. Since then we've helped families and
+                companies move across the city, across India and overseas, from our base in Airoli, Navi Mumbai.
+            </p>
+
+            <ol class="ag-timeline" data-reveal>
+                <li><b><?= esc($startYear ?? '') ?></b><span>Started local household shifting in Mumbai &amp; Navi Mumbai</span></li>
+                <li><b>Growth</b><span>Added office moves, vehicle transport, storage and pan-India routes</span></li>
+                <li><b>Today</b><span><?= esc($company3 ?? '') ?>: domestic &amp; international relocation</span></li>
+            </ol>
+
+            <a href="<?= site_url('about') ?>" class="ag-textlink" data-reveal>Read the full story <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
