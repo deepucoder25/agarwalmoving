@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agarwal Moving: main stylesheet
+   Agarwal International Moving: main stylesheet
    (single file: base styles + site theme. Prefix for theme classes: ag-)
    ========================================================================== */
 
@@ -106,7 +106,7 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ==========================================================================
-   Agarwal Moving: Theme ("paper, stamps & road")
+   Agarwal International Moving: Theme ("paper, stamps & road")
    Loaded after style.css. Prefix: ag-
    ========================================================================== */
 :root {
@@ -1067,7 +1067,7 @@ main + .ag-ticket-zone { background: transparent; }
   text-align: center;
   line-height: .8;
   letter-spacing: -.05em;
-  font-size: clamp(2.2rem, 9vw, 8.5rem);
+  font-size: clamp(2.2rem, 4.9vw, 4.7rem);
   white-space: nowrap;
   margin: 40px 0 -10px;
   color: transparent;
@@ -1856,7 +1856,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Footer wordmark: full glyphs visible (background-clip paints only inside the box) */
 .ag-wordmark { line-height: 1; padding: .06em .04em .1em; margin: 34px 0 0; overflow: hidden; }
 @media (max-width: 767px) {
-  .ag-wordmark { font-size: 8.6vw; letter-spacing: -.04em; margin-top: 26px; -webkit-text-stroke-width: 1px; }
+  .ag-wordmark { font-size: 4.7vw; letter-spacing: -.04em; margin-top: 26px; -webkit-text-stroke-width: 1px; }
 }
 
 /* ---------- Floating labels (built by form.js) ---------- */

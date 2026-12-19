@@ -41,6 +41,16 @@ class Reviews extends MX_Controller
         if ($this->input->post('admin_reply') !== null) $data['admin_reply'] = $this->input->post('admin_reply');
         if ($this->input->post('status') !== null) $data['status'] = $this->input->post('status');
 
+        $posted = $this->input->post('posted_date');
+        if ($posted !== null) {
+            $dt = DateTime::createFromFormat('Y-m-d H:i:s', $posted);
+            if (!$dt || $dt->format('Y-m-d H:i:s') !== $posted) {
+                echo "invalid Request";
+                return;
+            }
+            $data['posted_date'] = $posted;
+        }
+
         if (empty($data)) {
             echo "invalid Request";
             return;

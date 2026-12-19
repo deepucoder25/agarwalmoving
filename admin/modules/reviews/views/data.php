@@ -174,9 +174,15 @@
                     </div>
                 </div>
 
-                <div class="field-group">
-                    <label class="field-label">Review Title</label>
-                    <input type="text" class="input-3d-control" ng-model="editForm.r_title" placeholder="Brief headline">
+                <div class="modal-row-2">
+                    <div class="field-group">
+                        <label class="field-label">Review Title</label>
+                        <input type="text" class="input-3d-control" ng-model="editForm.r_title" placeholder="Brief headline">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Review Date</label>
+                        <input type="date" class="input-3d-control" ng-model="editDate.value">
+                    </div>
                 </div>
 
                 <div class="field-group">

@@ -79,7 +79,7 @@ $socials = [
         </div>
     </div>
 
-    <div class="ag-wordmark" aria-hidden="true">AGARWAL MOVING</div>
+    <div class="ag-wordmark" aria-hidden="true"><?= esc(strtoupper($company3 ?? '')) ?></div>
 
     <div class="ag-footer-bottom">
         <div class="container ag-footer-bottom-inner">

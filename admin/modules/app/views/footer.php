@@ -24,6 +24,10 @@
 	.modal{
 	    background: rgba(14, 14, 14, 0.81);
 	}
+	/* .modal already has a dark background; the body-level backdrop sits above #hoeapp-wrapper and blocks clicks */
+	.modal-backdrop{
+	    display: none !important;
+	}
 	</style>
 </body>
 </html>

@@ -6,6 +6,7 @@ app.controller('ctrl_reviews',function($scope,$http){
 		$scope.datadb=data;
 	})
 	$scope.editForm={};
+	$scope.editDate={value:null, time:''};
 	$scope.update=function(rid,st){
 		$http.get("reviews/save?id="+rid+"&status="+st).success(function(data){
 			console.log(data);
@@ -17,19 +18,31 @@ app.controller('ctrl_reviews',function($scope,$http){
 			r_id: r.r_id,
 			name: r.unm,
 			email: r.email,
-			stars: r.rt,
+			stars: String(r.rt),
 			r_title: r.t,
 			r_desc: r.cmt,
 			r_type: r.ty,
 			admin_reply: r.ar,
-			status: r.st
+			status: String(r.st)
+		};
+		// date input needs a Date object; the original time is kept and added back on save
+		var d=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}:\d{2}))?/.exec(r.pd || r.tm || '');
+		$scope.editDate={
+			value: d ? new Date(+d[1], d[2]-1, +d[3]) : null,
+			time: (d && d[4]) || '00:00:00'
 		};
 		$("#reviewEditModal").modal("show");
 	}
 	$scope.saveEdit=function(){
+		var dt=$scope.editDate.value;
+		if(!dt){
+			alert("Please select a valid review date.");
+			return;
+		}
 		var fd = new FormData();
+		fd.append('posted_date', ('000'+dt.getFullYear()).slice(-4)+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)+' '+$scope.editDate.time);
 		angular.forEach($scope.editForm, function(val, key){
-			fd.append(key, val);
+			fd.append(key, (val === null || val === undefined) ? "" : val);
 		});
 		$http.post("reviews/update_data", fd, {
 			transformRequest: angular.identity,

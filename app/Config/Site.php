@@ -12,7 +12,7 @@ class Site extends BaseConfig
      * Sirf is EK jagah details change kijiye, pure project (Controller, Views, Header, Footer, Schema) me apply ho jayega!
      */
     public $comp = [
-        'company3'      => 'Agarwal Moving',
+        'company3'      => 'Agarwal International Moving',
         'companydomain' => 'agarwalmoving.in',
         'phone'         => '+91 8107481397',
         'phonehtml'     => 'href="tel:+918107481397"',

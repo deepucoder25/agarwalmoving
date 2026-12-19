@@ -20,8 +20,8 @@ class Contacts extends BaseController
      */
     public function index(): string
     {
-        $data['title'] = "Contact Us | " . ($this->comp['company3'] ?? 'QuickRelocation');
-        $data['description'] = "Ask for a moving quote from " . ($this->comp['company3'] ?? 'Agarwal Moving') . ". Call " . ($this->comp['phone'] ?? '') . ".";
+        $data['title'] = "Contact Us | " . ($this->comp['company3'] ?? 'Agarwal International Moving');
+        $data['description'] = "Ask for a moving quote from " . ($this->comp['company3'] ?? 'Agarwal International Moving') . ". Call " . ($this->comp['phone'] ?? '') . ".";
         $data['page'] = 'contact';
         $data['module'] = 'contacts';
         $data['view_file'] = 'contacts';
