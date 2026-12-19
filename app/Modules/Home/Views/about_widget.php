@@ -7,8 +7,8 @@ $years = (int) preg_replace('/\D/', '', (string) ($experience ?? '0'));
             <div class="ag-postcard">
                 <div class="ag-postcard-img ag-postcard-photo">
                     <picture>
-                        <source media="(max-width: 575px)" srcset="<?= base_url('assets/img/moves/crew-loading-packed-furniture-into-truck-sm.webp') ?>" width="520" height="390">
-                        <img src="<?= base_url('assets/img/moves/crew-loading-packed-furniture-into-truck.webp') ?>" alt="Our crew loading packed furniture into a container truck" width="899" height="674" loading="lazy" decoding="async">
+                        <source media="(max-width: 575px)" srcset="<?= base_url('assets/img/crew-loading-packed-furniture-into-truck-sm.webp') ?>" width="520" height="390">
+                        <img src="<?= base_url('assets/img/crew-loading-packed-furniture-into-truck.webp') ?>" alt="Our crew loading packed furniture into a container truck" width="899" height="674" loading="lazy" decoding="async">
                     </picture>
                 </div>
                 <p class="ag-hand">on the road since <?= esc($startYear ?? '') ?> &rarr;</p>

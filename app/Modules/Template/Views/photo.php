@@ -1,6 +1,6 @@
 <?php
 /**
- * Responsive photo from public/assets/img/moves/.
+ * Responsive photo from public/assets/img/.
  * Each photo has two files: {name}.webp (desktop, under 100 KB) and {name}-sm.webp (mobile, under 50 KB).
  *
  * $name     file name without extension, e.g. "packed-refrigerator-loaded-in-truck"
@@ -8,7 +8,7 @@
  * $caption  optional caption under the photo
  * $class    optional extra class on the <figure>
  */
-$base = 'assets/img/moves/' . $name;
+$base = 'assets/img/' . $name;
 $desk = FCPATH . $base . '.webp';
 if (!is_file($desk)) {
     return;

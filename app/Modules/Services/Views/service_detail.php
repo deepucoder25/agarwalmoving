@@ -20,7 +20,7 @@ if ($keyfacts) {
     $body = $facts . '</ul>' . $body;
 }
 
-// Photo at the top of each service page: [file in assets/img/moves, alt text, caption]
+// Photo at the top of each service page: [file in assets/img, alt text, caption]
 $photos = [
     'home-relocation'               => ['packed-household-goods-before-loading', 'Cartons, wrapped furniture and mattresses packed in a room, ready to be loaded', 'A home packed and ready for loading: cartons, wrapped furniture and mattresses.'],
     'domestic-shifting'             => ['household-goods-loaded-in-container', 'Household cartons and wrapped furniture loaded inside a closed container truck', 'Goods loaded in a closed container for a move to another city.'],
