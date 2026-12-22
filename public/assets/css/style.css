@@ -1067,11 +1067,11 @@ main + .ag-ticket-zone { background: transparent; }
   text-align: center;
   line-height: .8;
   letter-spacing: -.02em;
-  font-size: clamp(2.2rem, 5.7vw, 8.5rem);
+  font-size: 4.8vw;
+  font-variation-settings: 'opsz' 96; /* same letter proportions at every size, so the full name always fits */
   white-space: nowrap;
   margin: 40px 0 -10px;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(255,255,255,.16);
   background: linear-gradient(90deg, var(--ag-red) 0%, var(--ag-gold) 50%, var(--ag-red) 100%) 0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1856,7 +1856,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Footer wordmark: full glyphs visible (background-clip paints only inside the box) */
 .ag-wordmark { line-height: 1; padding: .06em .04em .1em; margin: calc(34px + .35em) 0 0; overflow: hidden; transform: scaleY(1.35); transform-origin: bottom; }
 @media (max-width: 767px) {
-  .ag-wordmark { font-size: 5.4vw; letter-spacing: -.02em; margin-top: calc(26px + .35em); -webkit-text-stroke-width: 1px; }
+  .ag-wordmark { margin-top: calc(26px + .35em); }
 }
 
 /* ---------- Floating labels (built by form.js) ---------- */

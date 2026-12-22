@@ -6,93 +6,120 @@ use CodeIgniter\Model;
 
 class Contacts_mdl extends Model
 {
+    private $emailConfig;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->emailConfig = [
+            'protocol' => 'smtp',
+            'SMTPHost' => 'server.groveus.org',
+            'SMTPPort' => 587,
+            'SMTPUser' => 'info@agarwalmoving.in',
+            'SMTPPass' => 'i_YB8^#|gAfNb9s8',
+            'mailType' => 'html',
+            'charset' => 'utf-8',
+            'CRLF' => "\r\n",
+            'newline' => "\r\n"
+        ];
+    }
+
     public function bookings(): bool
     {
-        $msg = $this->post('message');
-        if ($this->post('mtype') !== '') {
-            $msg = trim('Service: ' . $this->post('mtype') . '. ' . $msg);
+        $request = service('request');
+        $name = $request->getPost('name') ?: 'Customer';
+        $email = $request->getPost('email') ?: '';
+        $phone = $request->getPost('phone');
+        $mfrom = $request->getPost('mfrom') ?: 'Newtown, Kolkata';
+        $mto = $request->getPost('mto') ?: '';
+        $mtype = $request->getPost('mtype') ?: 'Not selected';
+        $msg = $request->getPost('message');
+
+        try {
+            if ($this->db) {
+                $this->db->table('bookings')->insert([
+                    'name' => $name,
+                    'email' => $email,
+                    'phone' => $phone,
+                    'mfrom' => $mfrom,
+                    'mto' => $mto,
+                    'msg' => $msg
+                ]);
+            }
+        } catch (\Throwable $e) {
+            log_message('warning', 'Bookings DB Error: ' . $e->getMessage());
         }
 
-        $row = [
-            'name'  => $this->post('name'),
-            'email' => $this->post('email'),
-            'phone' => $this->post('phone'),
-            'mfrom' => $this->post('mfrom'),
-            'mto'   => $this->post('mto'),
-            'msg'   => $msg,
-        ];
-
-        // Insert booking data into the database (Config/Database.php se auto-connect)
-        if (!$this->db->table('bookings')->insert($row)) {
-            return false;
-        }
-
-        $this->notifyAdmin('New Booking Enquiry Received', $row);
+        $this->sendEmail(
+            'New Booking / Quote Enquiry',
+            "<h3>New Moving Quote Enquiry</h3>
+            <p><strong>Name:</strong> " . esc($name) . "</p>
+            <p><strong>Phone:</strong> " . esc($phone) . "</p>
+            <p><strong>Email:</strong> " . esc($email) . "</p>
+            <p><strong>Service:</strong> " . esc($mtype) . "</p>
+            <p><strong>Moving From:</strong> " . esc($mfrom) . "</p>
+            <p><strong>Moving To:</strong> " . esc($mto) . "</p>
+            <p><strong>Message / Goods:</strong> " . nl2br(esc($msg)) . "</p>"
+        );
 
         return true;
     }
 
-    /**
-     * Contact page form. Saved in the same `bookings` table as the quote forms, so every
-     * enquiry shows up in one place in the admin (Bookings). "[Contact page]" marks where it came from.
-     */
     public function contact(): bool
     {
-        $msg = $this->post('message');
-        if ($this->post('service') !== '') {
-            $msg = trim('Service: ' . $this->post('service') . '. ' . $msg);
+        $request = service('request');
+        $name = $request->getPost('name');
+        $email = $request->getPost('email');
+        $phone = $request->getPost('phone');
+        $service = $request->getPost('service') ?: 'Not selected';
+        $qry = $request->getPost('message');
+
+        try {
+            if ($this->db) {
+                $this->db->table('contacts')->insert([
+                    'name' => $name,
+                    'phone' => $phone,
+                    'message' => $qry,
+                    'email' => $email
+                ]);
+            }
+        } catch (\Throwable $e) {
+            log_message('warning', 'Contacts DB Error: ' . $e->getMessage());
         }
 
-        $row = [
-            'name'  => $this->post('name'),
-            'email' => $this->post('email'),
-            'phone' => $this->post('phone'),
-            'msg'   => trim('[Contact page] ' . $msg),
-        ];
-
-        if (!$this->db->table('bookings')->insert($row)) {
-            return false;
-        }
-
-        $this->notifyAdmin('New Contact Enquiry Received', $row);
+        $this->sendEmail(
+            'New Contact Enquiry',
+            "<h3>New Contact Message</h3>
+            <p><strong>Name:</strong> " . esc($name) . "</p>
+            <p><strong>Phone:</strong> " . esc($phone) . "</p>
+            <p><strong>Email:</strong> " . esc($email) . "</p>
+            <p><strong>Service:</strong> " . esc($service) . "</p>
+            <p><strong>Message:</strong> " . nl2br(esc($qry)) . "</p>"
+        );
 
         return true;
     }
 
-    private function post(string $key): string
+    private function sendEmail(string $subject, string $message): bool
     {
-        $value = service('request')->getPost($key);
+        try {
+            $email = service('email');
+            $email->initialize($this->emailConfig);
 
-        return is_string($value) ? trim($value) : '';
-    }
+            $email->setFrom($this->emailConfig['SMTPUser'], 'Agarwal international Movers Pvt Ltd');
+            $email->setTo('info@agarwalmoving.in');
+            $email->setSubject($subject);
+            $email->setMessage($message);
 
-    /**
-     * Admin notification email.
-     * app/Config/Email.php me fromEmail, recipients aur SMTP details bharne par chalu hoga.
-     */
-    private function notifyAdmin(string $subject, array $row): void
-    {
-        $config = config('Email');
-        if ($config->fromEmail === '' || $config->recipients === '') {
-            return;
-        }
-
-        $body = "<div style='padding:30px;background:#e6e6e6;font-size:18px'>";
-        foreach ($row as $label => $value) {
-            $body .= esc(ucfirst($label)) . ': <b>' . esc($value) . '</b><br><br>';
-        }
-        $body .= '</div>';
-
-        $email = service('email');
-        $email->setFrom($config->fromEmail, $config->fromName);
-        $email->setTo($config->recipients);
-        $email->setSubject($subject);
-        $email->setMailType('html');
-        $email->setMessage($body);
-
-        // Email fail ho to bhi enquiry save rehti hai
-        if (!$email->send()) {
-            log_message('error', 'Enquiry notification email could not be sent.');
+            if (!$email->send()) {
+                log_message('error', 'Email Send Error: ' . $email->printDebugger(['headers']));
+                return false;
+            }
+            return true;
+        } catch (\Throwable $e) {
+            log_message('error', 'Email Exception: ' . $e->getMessage());
+            return false;
         }
     }
 }
+
