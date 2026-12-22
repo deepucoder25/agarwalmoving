@@ -591,58 +591,69 @@ class CI3_Loader_Bridge
         $this->controller = $controller;
     }
 
+    /**
+     * admin/modules ke andar path dhoondta hai, folder/file names ka case ignore karke
+     * (Windows par case matter nahi karta, Linux server par karta hai).
+     */
+    public static function resolvePath(string $relative): ?string
+    {
+        $dir = rtrim(ROOTPATH, '/\\') . '/admin/modules';
+        $segments = array_values(array_filter(explode('/', str_replace('\\', '/', $relative)), 'strlen'));
+        foreach ($segments as $i => $seg) {
+            $exact = $dir . '/' . $seg;
+            if (file_exists($exact)) {
+                $dir = $exact;
+                continue;
+            }
+            $found = null;
+            foreach (@scandir($dir) ?: [] as $entry) {
+                if (strcasecmp($entry, $seg) === 0) {
+                    $found = $dir . '/' . $entry;
+                    break;
+                }
+            }
+            if ($found === null) {
+                return null;
+            }
+            $dir = $found;
+        }
+        return is_file($dir) ? $dir : null;
+    }
+
     public function view($view, $vars = [], $return = false)
     {
         $currentModule = $this->controller->moduleName ?? '';
-        $normalizedView = str_replace('\\', '/', $view);
+        $normalizedView = trim(str_replace('\\', '/', $view), '/');
         $parts = explode('/', $normalizedView);
 
         $candidates = [];
 
         // 1. If format is "module/file" (e.g. "dashboard/ctrl_dashboard.js", "dashboard/admin", "contact/booking")
         if (count($parts) >= 2) {
-            $mod = strtolower($parts[0]);
-            $subPath = implode('/', array_slice($parts, 1));
-            $modUc = ucfirst($mod);
-
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/views/{$subPath}";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/views/{$subPath}.php";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/views/{$subPath}";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/views/{$subPath}.php";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/Views/{$subPath}";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/Views/{$subPath}.php";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/Views/{$subPath}";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/Views/{$subPath}.php";
+            $candidates[] = $parts[0] . '/views/' . implode('/', array_slice($parts, 1));
         }
 
         // 2. Search in current module's views folder
         if (!empty($currentModule)) {
-            $mod = strtolower($currentModule);
-            $modUc = ucfirst($mod);
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/views/{$normalizedView}";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/views/{$normalizedView}.php";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/views/{$normalizedView}";
-            $candidates[] = ROOTPATH . "admin/modules/{$modUc}/views/{$normalizedView}.php";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/Views/{$normalizedView}";
-            $candidates[] = ROOTPATH . "admin/modules/{$mod}/Views/{$normalizedView}.php";
+            $candidates[] = $currentModule . '/views/' . $normalizedView;
         }
 
         // 3. Search in app module views
-        $candidates[] = ROOTPATH . "admin/modules/app/views/{$normalizedView}";
-        $candidates[] = ROOTPATH . "admin/modules/app/views/{$normalizedView}.php";
-        $candidates[] = ROOTPATH . "admin/modules/app/Views/{$normalizedView}";
-        $candidates[] = ROOTPATH . "admin/modules/app/Views/{$normalizedView}.php";
+        $candidates[] = 'app/views/' . $normalizedView;
 
         // 4. Fallback search directly in admin/modules
-        $candidates[] = ROOTPATH . "admin/modules/{$normalizedView}";
-        $candidates[] = ROOTPATH . "admin/modules/{$normalizedView}.php";
+        $candidates[] = $normalizedView;
 
         $target = null;
         foreach ($candidates as $c) {
-            if (file_exists($c)) {
-                $target = $c;
+            $target = self::resolvePath($c) ?? self::resolvePath($c . '.php');
+            if ($target) {
                 break;
             }
+        }
+
+        if (!$target) {
+            log_message('error', "Admin view not found: {$view} (module: {$currentModule})");
         }
 
         if ($target && file_exists($target)) {
@@ -669,20 +680,7 @@ class CI3_Loader_Bridge
         $module = $this->controller->moduleName ?? strtolower(get_class($this->controller));
         $modelName = $name ?? strtolower($model);
         
-        $candidates = [
-            ROOTPATH . "admin/modules/{$module}/models/" . ucfirst($model) . ".php",
-            ROOTPATH . "admin/modules/{$module}/models/" . $model . ".php",
-            ROOTPATH . "admin/modules/{$module}/Models/" . ucfirst($model) . ".php",
-            ROOTPATH . "admin/modules/" . ucfirst($module) . "/models/" . ucfirst($model) . ".php",
-        ];
-
-        $modelFile = null;
-        foreach ($candidates as $c) {
-            if (file_exists($c)) {
-                $modelFile = $c;
-                break;
-            }
-        }
+        $modelFile = self::resolvePath("{$module}/models/{$model}.php");
 
         if ($modelFile && file_exists($modelFile)) {
             require_once $modelFile;
@@ -713,8 +711,8 @@ class CI3_Loader_Bridge
 
     public function module($mod)
     {
-        $modFile = ROOTPATH . "admin/modules/{$mod}/controllers/" . ucfirst($mod) . ".php";
-        if (file_exists($modFile)) {
+        $modFile = CI3_Loader_Bridge::resolvePath("{$mod}/controllers/{$mod}.php");
+        if ($modFile) {
             require_once $modFile;
             $class = ucfirst($mod);
             if (class_exists($class, false)) {
