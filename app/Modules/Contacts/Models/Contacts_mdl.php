@@ -107,7 +107,7 @@ class Contacts_mdl extends Model
             $email->initialize($this->emailConfig);
 
             $email->setFrom($this->emailConfig['SMTPUser'], 'Agarwal international Movers Pvt Ltd');
-            $email->setTo('info@agarwalmoving.in');
+            $email->setTo('agarwalinternationalmovepack@gmail.com');
             $email->setSubject($subject);
             $email->setMessage($message);
 
